@@ -267,6 +267,7 @@ I read both specs and checked that the Decisions tables match my answers before 
 
 **How I verified it:**
 I read the build report. The AI's own Play Mode check through the CLI passed: hits, heals, the flash timing, death, the reload, the mid-air death, changing maxHealth and restartDelay, and all 23 movement checks again, with 0 errors and 0 warnings in the Console. I didn't play-test it myself yet.
+On 29 Nov I played it myself from the main menu to the Ending: no errors, everything works, and yes, the health went down when the enemies hit me.
 
 **Time spent:** About 15 minutes
 

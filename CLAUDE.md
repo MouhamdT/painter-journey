@@ -25,11 +25,15 @@
 - Rigidbody2D.linearVelocity, not velocity. linearDamping, not drag.
 - Read input with the Input System (UnityEngine.InputSystem). Input.GetAxis compiles but throws at runtime in this project.
 - OnTriggerEnter2D needs a Rigidbody2D on one of the two objects.
+- Physics runs in 0.02 s steps. A jump height or a timer worked out on paper can be one step off in Play Mode, so measure it in Play Mode and correct it there.
+- Before simulating keys in Play Mode, focus the Game view, and restart Play Mode before each test.
 
 ## Never do
 - Never edit .unity, .prefab or .asset files as text. Scene and asset changes go through Unity CLI commands. No Editor connection? List the steps for me instead.
 - Never add features that aren't in the spec or my request. Suggest them at the end instead.
 - Never commit or push. I do that.
+- Never open another scene before saving the one you just changed.
+- After a Windows build, switch the build target back to macOS.
 
 ## When you finish a task
 Report: the files you changed, the scene objects and assets you created, how each acceptance criterion is met, and what I should test in Play Mode.
