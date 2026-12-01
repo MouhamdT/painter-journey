@@ -607,5 +607,6 @@ I opened the Ending in Play Mode myself and read through the diff before committ
 
 **How I verified it:**
 The AI made the build itself and checked the build report and the files in the output folder; the game couldn't be started on the Mac, because the build is a Windows program. I went through the changed files in GitHub Desktop before committing.
+On 1 Dec my friend downloaded the zip from the GitHub Release and ran the build on their Windows PC while I watched. We played from the main menu through the room, the painting and the Ending: everything worked, with no crashes or errors.
 
 **Time spent:** About 20 minutes (two builds, checks and Dev Log)
