@@ -6,11 +6,11 @@ using UnityEngine;
 namespace PainterJourney.Enemies
 {
     /// <summary>
-    /// A paint blob fired by the Shooter. It flies in a straight line at the velocity it was
+    /// A paint blob fired by the Shooter or the boss. It flies in a straight line at the velocity it was
     /// launched with and disappears when it touches the player (who takes its damage) or a
     /// RoomBounds (the floor, the walls, the ceiling). It flies through everything else,
     /// such as the platform and the enemies. The brush stroke swats it: it disappears and
-    /// nobody takes damage. It has no numbers of its own: the Shooter passes them in Launch.
+    /// nobody takes damage. It has no numbers of its own: whoever fires it passes them in Launch.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(BoxCollider2D))]
@@ -26,7 +26,7 @@ namespace PainterJourney.Enemies
             rb = GetComponent<Rigidbody2D>();
         }
 
-        /// <summary>Sets the blob's size, velocity and damage. The Shooter calls this right after Instantiate.</summary>
+        /// <summary>Sets the blob's size, velocity and damage. Whoever fires it calls this right after Instantiate.</summary>
         public void Launch(Vector2 velocity, float size, int blobDamage)
         {
             transform.localScale = new Vector3(size, size, 1f);

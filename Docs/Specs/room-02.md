@@ -36,7 +36,7 @@ Room 2 comes after the first painting screen. It's harder than Room 1 because th
 | HP in Room 2 | The player starts with 3 HP, because every room starts fresh |
 | Death | Restarts the room the player is in. Room 1 and its part of the painting aren't lost |
 | Painting, part 2 | Panel 2 gets the same sky and grass as panel 1, plus a small house from simple shapes: cream walls (#F0DFB8), a brick-red roof (#B5523B) and a brown door (#5A3E2B). The same brush wipe uncovers it. Panel 1 is already in colour |
-| Ending | Every painted panel in colour and the number of parts, "4 of 5" since the room-04 spec |
+| Ending | Every painted panel in colour and the number of parts, "5 of 5" since the boss spec |
 | Opening a screen directly | PaintingReveal and Ending opened on their own in the Editor show `PaintingConfig.revealedPart` (1), as before |
 
 ## Acceptance criteria
@@ -44,7 +44,7 @@ Room 2 comes after the first painting screen. It's harder than Room 1 because th
 To start here quickly, open `Assets/_Game/Scenes/Room02.unity` and press Play.
 
 1. When I open Room02 and press Play, I see the whole room with a hole in the floor from x = −5 to −2, three platforms (the high one touches the right wall), one Chaser, two Shooters and a closed door. The player is at x = −9 with 3 HP.
-2. With the player at the left edge (x = −5), when I hold D and Space for a full jump, the player lands on the low platform and loses no HP from the Chaser.
+2. With the player at the left edge (x = −5), when I hold D and W for a full jump, the player lands on the low platform and loses no HP from the Chaser.
 3. With the player on the low platform, when I jump right, I can land on the step, and a full jump from the step lands on the high platform.
 4. With the player at 3 HP, when it falls into the gap, about 0.7 s later it is back at x = −9 with 2 HP and flashes red.
 5. With the player at 1 HP, when it falls into the gap, it dies, and Room02 (not Room01) restarts about 1 s later with 3 HP, all three enemies and a closed door.
@@ -72,7 +72,7 @@ To start here quickly, open `Assets/_Game/Scenes/Room02.unity` and press Play.
 - **The Chaser is killed in the air:** it disappears there.
 - **The player falls while the Chaser is on the left floor:** the player still comes back at x = −9, and the Chaser keeps chasing. If it stands right there, its touch counts.
 - **The player lands on the Chaser after a short jump:** it costs 1 HP, as any touch does.
-- **Space held into Room02 from the painting screen:** the player doesn't jump until Space is pressed again.
+- **Space held into Room02 from the painting screen:** the player doesn't swing the brush until Space is pressed again.
 
 ## Examples
 

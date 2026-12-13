@@ -14,7 +14,7 @@ The player has 3 HP, sees them as 3 pips on screen, sees a clear red flash when 
 
 | Element | Decision |
 |---|---|
-| A hit | Costs 1 HP. Enemies later call `TakeDamage(1)` |
+| A hit | Costs 1 HP. Enemies later call `TakeDamage(1)`. Nobody is protected after a hit, except the boss (`Protect`, boss spec) |
 | Testing damage | Two test-only items in the ⋮ menu of the Health component: "Take 1 damage" and "Heal 1". No hazards or debug keys |
 | Invulnerability after a hit | None (rejected in Session 1). Every hit counts, even during the flash |
 | Knockback | None in this spec |
@@ -32,7 +32,7 @@ How to test damage: in Play Mode select Player, click the ⋮ menu on its Health
 2. With the player at 3 HP, when I choose "Take 1 damage", the right-most pip turns dark grey, HP shows 2 and the player turns red for about 0.15 s, then back to grey.
 3. With the player at 2 HP, when I choose "Take 1 damage", the middle pip turns dark grey too, HP shows 1 and the player flashes red again.
 4. With the player at 1 HP, when I choose "Take 1 damage", all three pips are dark grey, HP shows 0 and the player turns dark (not red) and stops where it is.
-5. During the 1.0 s after death, when I hold A, D or Space, the player doesn't move, jump or flip.
+5. During the 1.0 s after death, when I hold A, D, W or Space, the player doesn't move, jump, attack or flip.
 6. After the player dies, when I wait, Room01 reloads about 1.0 s later: the player stands at x = −6, y = −3.25 facing right in its normal colour, with three full pips and HP 3.
 7. While the player is in the air during a full jump at 1 HP, when I choose "Take 1 damage", the player freezes in mid-air (it doesn't fall) and Room01 reloads about 1.0 s later.
 8. With the player at 1 HP, when I choose "Heal 1", HP shows 2, the middle pip turns orange again and the player doesn't flash.

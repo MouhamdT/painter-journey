@@ -6,7 +6,7 @@ namespace PainterJourney.Player
 {
     /// <summary>
     /// Runs left and right and jumps. Instant start and stop, full air control,
-    /// a jump that can be cut short by releasing Space, and no sticking to walls.
+    /// a jump that can be cut short by releasing W, and no sticking to walls.
     /// A moving platform carries it along, and its speed stays with the player until it lands.
     /// Listens to its Health: a short red flash on a hit, and at 0 HP it turns dark,
     /// freezes in place and ignores input. Falling out of the room costs HP and puts it back
@@ -143,7 +143,7 @@ namespace PainterJourney.Player
                 jumpedSincePhysicsStep = true;
             }
 
-            // Releasing Space while rising cuts the upward speed once.
+            // Releasing W while rising cuts the upward speed once.
             if (canCutJump && velocity.y <= 0f)
             {
                 canCutJump = false;

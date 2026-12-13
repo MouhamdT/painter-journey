@@ -29,8 +29,8 @@ Every feature goes through these four steps, in this order. One feature, one bra
 - Every gameplay number (speed, jump force, damage, HP, enemy stats) lives in a ScriptableObject config in Assets/_Game/Config/. No tuning numbers in [SerializeField] fields on MonoBehaviours.
 - Health.cs is the only place HP changes: TakeDamage(int) and Heal(int). The player and the enemies both use it.
 - Game code never references UI. UI listens to events such as Health.Changed.
-- One scene per screen: MainMenu, Room01, Room02, Room03, Room04, PaintingReveal, Ending, all in Assets/_Game/Scenes/ and in the build list in that order.
-- Input goes through Assets/Settings/InputSystem_Actions.inputactions, with actions for Move (A/D), Jump (Space), Attack (J) and Pause (Esc). Pause is only a binding in HA02: no pause menu yet.
+- One scene per screen: MainMenu, Room01, Room02, Room03, Room04, BossRoom, PaintingReveal, Ending, all in Assets/_Game/Scenes/ and in the build list in that order.
+- Input goes through Assets/Settings/InputSystem_Actions.inputactions, with actions for Move (A/D), Jump (W), Attack (Space or J), Continue (Space, on the painting screen) and Pause (Esc). Pause is only a binding in HA02: no pause menu yet.
 
 ## Conventions
 - Recognise the player by its component: TryGetComponent<PlayerController>(). Never by tag or name.

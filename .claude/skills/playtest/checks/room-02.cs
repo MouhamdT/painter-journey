@@ -25,14 +25,14 @@ void Place(float x, float y) { body.position = new Vector2(x, y); body.transform
 void ShootersOff() { foreach (var s in All<Shooter>()) s.enabled = false; }
 string At(Vector2 p) => $"({p.x:F2}, {p.y:F2})";
 
-// Holds D and Space from a start x on the left floor and reports where the feet land.
+// Holds D and W from a start x on the left floor and reports where the feet land.
 IEnumerator JumpFrom(float x, System.Action<Vector2> landed)
 {
     yield return Fresh();
     ShootersOff();
     Place(x, -3.25f);
     yield return Wait(0.1f);
-    Hold(Key.D); Hold(Key.Space);
+    Hold(Key.D); Hold(Key.W);
     yield return Wait(0.3f);
     yield return Until(() => Mathf.Abs(body.linearVelocity.y) < 0.01f || body.position.y < -4.5f, 2f);
     landed(body.position);
@@ -111,13 +111,13 @@ IEnumerator Run()
     ShootersOff();
     Place(1f, -0.75f);
     yield return Wait(0.1f);
-    Hold(Key.D); Hold(Key.Space);
+    Hold(Key.D); Hold(Key.W);
     yield return Until(() => body.position.x > 5.2f, 2f);
     ReleaseAll();
     yield return Wait(0.8f);
     Check("C3: a jump from the low platform lands on the step", Near(body.position.y, -0.75f, 0.05f) && body.position.x > 4f && body.position.x < 7.5f, "lands at " + At(body.position));
     yield return Wait(0.1f);
-    Hold(Key.D); Hold(Key.Space);
+    Hold(Key.D); Hold(Key.W);
     yield return Wait(0.9f);
     ReleaseAll();
     yield return Wait(0.3f);
@@ -279,7 +279,7 @@ IEnumerator Run()
     yield return Wait(0.1f);
     Place(-5f, -3.25f);
     yield return Until(() => legs.position.x <= -1.49f, 4f);
-    Hold(Key.D); Hold(Key.Space);
+    Hold(Key.D); Hold(Key.W);
     yield return Wait(0.3f);
     yield return Until(() => Mathf.Abs(body.linearVelocity.y) < 0.01f || body.position.y < -4.5f, 2f);
     Check("Example 1: I can jump over the Chaser at its edge, onto the low platform", hp.Current == 3 && Near(body.position.y, -0.75f, 0.05f), $"HP {hp.Current} at {At(body.position)}");
@@ -328,13 +328,13 @@ IEnumerator Run()
     var walker = Comp<Chaser>().GetComponent<Health>();
     Place(0f, -0.75f);
     yield return Wait(0.1f);
-    for (int i = 0; i < 2; i++) { yield return Tap(Key.J); yield return Wait(0.15f); }
+    for (int i = 0; i < 2; i++) { yield return Tap(Key.Space); yield return Wait(0.15f); }
     Place(8.5f, 1.75f);
     yield return Wait(0.1f);
-    for (int i = 0; i < 2; i++) { yield return Tap(Key.J); yield return Wait(0.15f); }
+    for (int i = 0; i < 2; i++) { yield return Tap(Key.Space); yield return Wait(0.15f); }
     Check("C11: two swings kill each Shooter", low.IsDead && high.IsDead, $"low HP {low.Current}, high HP {high.Current}");
     Place(walker.transform.position.x - 1.9f, -3.25f);
-    for (int i = 0; i < 12 && !walker.IsDead; i++) { yield return Tap(Key.J); yield return Wait(0.1f); }
+    for (int i = 0; i < 12 && !walker.IsDead; i++) { yield return Tap(Key.Space); yield return Wait(0.1f); }
     yield return Wait(0.7f);
     Check("C11: the door opens after all three are killed with the brush", walker.IsDead && glow.enabled, $"Chaser HP {walker.Current}, glow {glow.enabled}");
 

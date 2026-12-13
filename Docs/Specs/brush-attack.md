@@ -2,7 +2,7 @@
 
 ## Goal
 
-The player can swing the brush with J to damage what's in front of it, and sees exactly where the brush reaches. It's the player's only way to fight, so it has to be quick and readable: short reach, so you have to get close (tense), and an exact visible hit box (fair). A test dummy in Room01 gives it something to hit before the enemies exist.
+The player can swing the brush with Space or J to damage what's in front of it, and sees exactly where the brush reaches. It's the player's only way to fight, so it has to be quick and readable: short reach, so you have to get close (tense), and an exact visible hit box (fair). A test dummy in Room01 gives it something to hit before the enemies exist.
 
 ## Decisions
 
@@ -28,7 +28,7 @@ The player can swing the brush with J to damage what's in front of it, and sees 
 | Hits per swing | Each target with a `Health` is hit at most once per swing, also if it stays inside the box for the whole 0.1 s. A target that enters the box during the 0.1 s is hit too |
 | The player's own Health | Never hit by its own swing |
 | Stroke visual | A flat blue rectangle (#4A90D9), exactly the hit box (1.5 × 1.2), shown for the 0.1 s, drawn in front of the player and the dummy |
-| Keys | Keyboard: J only. The left mouse button and Enter bindings are removed from the `Attack` action. The gamepad, joystick, touch and XR bindings stay but aren't tested |
+| Keys | Keyboard: Space or J. Both do the same, so every check below with J is also true for Space. (It was J only until the boss was done. Then the jump moved to W.) The left mouse button and Enter bindings are removed from the `Attack` action. The gamepad, joystick, touch and XR bindings stay but aren't tested |
 | While dead | J does nothing during the death pause |
 | Test dummy | A grey block (#8A8A8A), 1 wide × 1.5 tall, standing on the floor at x = −2 (centre y = −3.25). It has `Health` with 3 HP, flashes red (#D84A4A) for 0.15 s when hit and disappears at 0 HP. The player walks through it (trigger collider, no Rigidbody, no gravity). It never hurts the player. The enemy-type-a spec removes it |
 
@@ -106,7 +106,7 @@ What to create or change:
 - The stroke: a child object with a SpriteRenderer using the placeholder square, scaled to the hit box, shown only while a swing is active, with a sorting order above the player and the dummy.
 - Hit detection: an `OverlapBox` each physics step while the swing is active, with a ContactFilter2D that includes triggers. Find targets with `TryGetComponent<Health>`, skip the player's own Health and hit each Health once per swing.
 - The test dummy in `Assets/_Game/Scripts/Enemies/` (namespace `PainterJourney.Enemies`), for example `TestDummy.cs`, with its own `DummyConfig` ScriptableObject in `Assets/_Game/Config/DummyConfig.asset`. It listens to its Health for the red flash and for disappearing at 0 HP (deactivate the GameObject). Add the SpriteRenderer before the BoxCollider2D, and set Is Trigger on.
-- `Assets/Settings/InputSystem_Actions.inputactions`: remove the `<Mouse>/leftButton` and `<Keyboard>/enter` bindings from `Player/Attack`, through Unity (the Input System API or the Editor, then save and reimport). Read the bindings back afterwards to confirm J is still there and the other two are gone.
+- `Assets/Settings/InputSystem_Actions.inputactions`: remove the `<Mouse>/leftButton` and `<Keyboard>/enter` bindings from `Player/Attack`, through Unity (the Input System API or the Editor, then save and reimport). Read the bindings back afterwards to confirm J is still there and the other two are gone. (Space was added later, see Keys.)
 
 Rules from CLAUDE.md that matter here:
 - Scene and asset changes go only through the Unity CLI.

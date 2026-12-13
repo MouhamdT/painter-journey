@@ -69,7 +69,7 @@ bool Is(Color c, float r, float g, float b) => Near(c.r, r / 255f, 0.05f) && Nea
 
 IEnumerator JumpTo(Key side, System.Func<float> stopX)
 {
-    Hold(side); Hold(Key.Space);
+    Hold(side); Hold(Key.W);
     yield return Until(() => side == Key.D ? body.position.x >= stopX() : body.position.x <= stopX(), 1f);
     Release(side);
     yield return Wait(0.2f);
@@ -281,12 +281,12 @@ IEnumerator Run()
     ShootersOff();
     Place(-0.6f, 1.75f);
     yield return Wait(0.1f);
-    for (int i = 0; i < 2; i++) { yield return Tap(Key.J); yield return Wait(0.15f); }
+    for (int i = 0; i < 2; i++) { yield return Tap(Key.Space); yield return Wait(0.15f); }
     Place(8.4f, 4.25f);
     yield return Wait(0.1f);
-    for (int i = 0; i < 2; i++) { yield return Tap(Key.J); yield return Wait(0.15f); }
+    for (int i = 0; i < 2; i++) { yield return Tap(Key.Space); yield return Wait(0.15f); }
     Place(chaser.transform.position.x - 1.9f, -3.25f);
-    for (int i = 0; i < 12 && !chaser.IsDead; i++) { yield return Tap(Key.J); yield return Wait(0.1f); }
+    for (int i = 0; i < 12 && !chaser.IsDead; i++) { yield return Tap(Key.Space); yield return Wait(0.1f); }
     yield return Wait(0.7f);
     glow = Comp<Door>().GetComponent<SpriteRenderer>();
     Check("The brush kills all three, and the door opens", middle.IsDead && high.IsDead && chaser.IsDead && glow.enabled, $"HP {middle.Current} {high.Current} {chaser.Current}, glow {glow.enabled}");

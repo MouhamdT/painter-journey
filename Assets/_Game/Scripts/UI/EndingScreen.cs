@@ -7,7 +7,8 @@ namespace PainterJourney.UI
 {
     /// <summary>
     /// The Ending's text and its two actions. On opening it writes "N of M parts painted" from
-    /// RunProgress and PaintingConfig, and shows the art of those parts. MainMenu and QuitGame are
+    /// RunProgress and PaintingConfig, and shows the art of those parts. When every part is painted,
+    /// the title says that the painting is finished. MainMenu and QuitGame are
     /// hooked to the buttons' OnClick in the Inspector,
     /// and the EventSystem in the scene handles the selection, the keyboard and the mouse, as on
     /// the main menu.
@@ -17,7 +18,11 @@ namespace PainterJourney.UI
         // The first scene in the build list. Not a tuning value.
         private const string MenuScene = "MainMenu";
 
+        // The title after the whole game. The scene has the title for an unfinished painting.
+        private const string FinishedTitle = "The painting is finished";
+
         [SerializeField] private PaintingConfig config;
+        [SerializeField] private TMP_Text titleText;
         [SerializeField] private TMP_Text progressText;
         [Tooltip("The coloured art of each part, left to right. Only the painted parts show.")]
         [SerializeField] private GameObject[] partArt;
@@ -28,6 +33,11 @@ namespace PainterJourney.UI
         {
             int painted = config.PartToShow(RunProgress.PartsPainted);
             progressText.text = $"{painted} of {config.totalParts} parts painted";
+            if (painted >= config.totalParts)
+            {
+                titleText.text = FinishedTitle;
+            }
+
             for (int i = 0; i < partArt.Length; i++)
             {
                 partArt[i].SetActive(i < painted);

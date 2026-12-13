@@ -11,13 +11,13 @@ namespace PainterJourney.Player
         [Tooltip("Horizontal speed in units per second, on the ground and in the air.")]
         public float moveSpeed = 7f;
 
-        [Tooltip("How many units the feet rise when Space is held for a full jump.")]
+        [Tooltip("How many units the feet rise when W is held for a full jump.")]
         public float jumpHeight = 3.5f;
 
         [Tooltip("Gravity scale applied to the player's Rigidbody2D.")]
         public float gravityScale = 3f;
 
-        [Tooltip("Upward speed is multiplied by this once when Space is released while rising.")]
+        [Tooltip("Upward speed is multiplied by this once when W is released while rising.")]
         [Range(0f, 1f)]
         public float jumpCutMultiplier = 0.65f;
 

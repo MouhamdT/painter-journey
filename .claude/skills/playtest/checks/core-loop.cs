@@ -1,4 +1,4 @@
-// The whole game: MainMenu, Room01 to Room04 with the painting after each one, Ending,
+// The whole game: MainMenu, Room01 to Room04 and BossRoom with the painting after each one, Ending,
 // and back to a new run.
 // Run it from MainMenu. Every expected number comes from the specs in Docs/Specs/.
 bool Shows(string words)
@@ -25,6 +25,16 @@ void KillAll()
             if (!target.GetComponent<PlayerController>()) target.TakeDamage(99);
 }
 
+// True if the brush was swung during the last WatchBrush.
+bool swung = false;
+IEnumerator WatchBrush(float seconds)
+{
+    var stroke = Comp<PlayerController>().transform.Find("BrushStroke").GetComponent<SpriteRenderer>();
+    swung = false;
+    float end = Time.time + seconds;
+    while (Time.time < end) { swung |= stroke.enabled; yield return null; }
+}
+
 IEnumerator Run()
 {
     yield return Wait(0.5f); // Start ignores presses for the first 0.3 s
@@ -41,10 +51,13 @@ IEnumerator Run()
     Check("Room: starts at x -6 with 3 HP", Near(body.position.x, -6f, 0.02f) && hp.Current == 3, $"x {body.position.x:F2}, HP {hp.Current}");
 
     float floorY = body.position.y, peakY = floorY;
-    Hold(Key.Space);
+    yield return Tap(Key.Space);
+    yield return Wait(0.1f);
+    Check("Keys: Space doesn't jump", Near(body.position.y, floorY, 0.02f), $"y {body.position.y:F2}");
+    Hold(Key.W);
     float end = Time.time + 1.3f;
     while (Time.time < end) { peakY = Mathf.Max(peakY, body.position.y); yield return null; }
-    Release(Key.Space);
+    Release(Key.W);
     Check("Movement: a held jump is 3.5 units high", Near(peakY - floorY, 3.5f, 0.1f), $"{peakY - floorY:F2} units");
 
     // Switch the Shooter off first, so its blobs can't disturb the other checks.
@@ -65,9 +78,14 @@ IEnumerator Run()
     float chaserTop = -10f, giveUp = Time.time + 4f;
     while (chaser.transform.position.x - body.position.x >= 1.7f && Time.time < giveUp) { chaserTop = Mathf.Max(chaserTop, chaser.transform.position.y); yield return null; }
     Check("Room 1: the Chaser comes closer and stays on the floor", chaser.transform.position.x < 5f && Near(chaserTop, -3.5f, 0.01f), $"x {chaser.transform.position.x:F2}, highest y {chaserTop:F2}");
-    yield return Tap(Key.J);
+    yield return Tap(Key.Space);
     yield return Wait(0.15f);
-    Check("Brush: one swing takes 1 HP from the Chaser", chaserHp.Current == chaserHp.Max - 1, $"HP {chaserHp.Current} of {chaserHp.Max}");
+    Check("Brush: one swing with Space takes 1 HP from the Chaser", chaserHp.Current == chaserHp.Max - 1, $"HP {chaserHp.Current} of {chaserHp.Max}");
+    var brush = player.transform.Find("BrushStroke").GetComponent<SpriteRenderer>();
+    Hold(Key.J);
+    yield return Until(() => brush.enabled, 0.5f);
+    Check("Keys: J still swings the brush too", brush.enabled, "stroke " + brush.enabled);
+    ReleaseAll();
 
     // Door
     Check("Door: stays closed while the Chaser lives", !glow.enabled, "glow " + glow.enabled);
@@ -93,17 +111,17 @@ IEnumerator Run()
     Check("Reveal: Space after the wipe loads Room02", Scene() == "Room02", "scene " + Scene());
 
     // Room 2: Space is still held from the painting screen
-    yield return Wait(0.3f);
+    yield return WatchBrush(0.3f);
     body = Comp<PlayerController>().GetComponent<Rigidbody2D>();
     hp = body.GetComponent<Health>();
-    Check("Room 2: starts with 3 HP, and the held Space doesn't jump", hp.Current == 3 && Near(body.position.y, -3.25f, 0.02f), $"HP {hp.Current}, y {body.position.y:F2}");
+    Check("Room 2: starts with 3 HP, and the held Space doesn't swing the brush", hp.Current == 3 && !swung, $"HP {hp.Current}, swung {swung}");
     Release(Key.Space);
     KillAll();
     Hold(Key.D);
     yield return Until(() => body.position.x > -5.9f, 3f);
-    Hold(Key.Space);
+    Hold(Key.W);
     yield return Wait(0.5f);
-    Release(Key.Space);
+    Release(Key.W);
     yield return Until(() => Scene() == "PaintingReveal", 6f);
     ReleaseAll();
     Check("Room 2: over the gap and through the door to the painting", Scene() == "PaintingReveal", "scene " + Scene());
@@ -127,10 +145,10 @@ IEnumerator Run()
     Check("Reveal: Space after the second wipe loads Room03", Scene() == "Room03", "scene " + Scene());
 
     // Room 3: the climb itself is checked in room-03, so here the player starts at the top
-    yield return Wait(0.3f);
+    yield return WatchBrush(0.3f);
     body = Comp<PlayerController>().GetComponent<Rigidbody2D>();
     hp = body.GetComponent<Health>();
-    Check("Room 3: starts with 3 HP, and the held Space doesn't jump", hp.Current == 3 && Near(body.position.y, -3.25f, 0.02f), $"HP {hp.Current}, y {body.position.y:F2}");
+    Check("Room 3: starts with 3 HP, and the held Space doesn't swing the brush", hp.Current == 3 && !swung, $"HP {hp.Current}, swung {swung}");
     Release(Key.Space);
     KillAll();
     body.position = new Vector2(8f, 5f);
@@ -146,10 +164,10 @@ IEnumerator Run()
     Check("Reveal: Space after the third wipe loads Room04", Scene() == "Room04", "scene " + Scene());
 
     // Room 4: the dark itself is checked in room-04
-    yield return Wait(0.3f);
+    yield return WatchBrush(0.3f);
     body = Comp<PlayerController>().GetComponent<Rigidbody2D>();
     hp = body.GetComponent<Health>();
-    Check("Room 4: starts with 3 HP, and the held Space doesn't jump", hp.Current == 3 && Near(body.position.y, -3.25f, 0.02f), $"HP {hp.Current}, y {body.position.y:F2}");
+    Check("Room 4: starts with 3 HP, and the held Space doesn't swing the brush", hp.Current == 3 && !swung, $"HP {hp.Current}, swung {swung}");
     Release(Key.Space);
     KillAll();
     Hold(Key.D);
@@ -158,13 +176,35 @@ IEnumerator Run()
     Check("Room 4: through the door to the painting", Scene() == "PaintingReveal", "scene " + Scene());
     yield return Wait(2.3f);
     Check("Reveal: the fourth one says \"Part 4 of 5\"", Shows("Part 4 of 5"), "found " + Shows("Part 4 of 5"));
+    yield return Tap(Key.W);
+    yield return Tap(Key.J);
+    Check("Keys: W and J don't leave the painting", Scene() == "PaintingReveal", "scene " + Scene());
     Check("Reveal: parts 1 to 4 are in colour", Parts() == "1 2 3 4", "parts " + Parts());
+    Hold(Key.Space);
+    yield return Until(() => Scene() != "PaintingReveal", 5f);
+    Check("Reveal: Space after the fourth wipe loads BossRoom", Scene() == "BossRoom", "scene " + Scene());
+
+    // The boss: the fight itself is checked in boss
+    yield return WatchBrush(0.3f);
+    body = Comp<PlayerController>().GetComponent<Rigidbody2D>();
+    hp = body.GetComponent<Health>();
+    Check("Boss: starts with 3 HP, and the held Space doesn't swing the brush", hp.Current == 3 && !swung, $"HP {hp.Current}, swung {swung}");
+    Release(Key.Space);
+    KillAll();
+    Hold(Key.D);
+    yield return Until(() => Scene() == "PaintingReveal", 6f);
+    ReleaseAll();
+    Check("Boss: through the door to the painting", Scene() == "PaintingReveal", "scene " + Scene());
+    yield return Wait(2.3f);
+    Check("Reveal: the fifth one says \"Part 5 of 5\"", Shows("Part 5 of 5"), "found " + Shows("Part 5 of 5"));
+    Check("Reveal: all five parts are in colour", Parts() == "1 2 3 4 5", "parts " + Parts());
     yield return Tap(Key.Space);
     yield return Until(() => Scene() == "Ending", 5f);
-    Check("Reveal: Space after the fourth wipe loads Ending", Scene() == "Ending", "scene " + Scene());
+    Check("Reveal: Space after the fifth wipe loads Ending", Scene() == "Ending", "scene " + Scene());
     yield return Wait(0.5f);
-    Check("Ending: shows \"4 of 5 parts painted\"", Shows("4 of 5 parts painted"), "found " + Shows("4 of 5 parts painted"));
-    Check("Ending: parts 1 to 4 are in colour", Parts() == "1 2 3 4", "parts " + Parts());
+    Check("Ending: shows \"5 of 5 parts painted\"", Shows("5 of 5 parts painted"), "found " + Shows("5 of 5 parts painted"));
+    Check("Ending: the title says \"The painting is finished\"", Shows("The painting is finished"), "found " + Shows("The painting is finished"));
+    Check("Ending: all five parts are in colour", Parts() == "1 2 3 4 5", "parts " + Parts());
 
     // A new run starts over
     yield return Tap(Key.Enter);
