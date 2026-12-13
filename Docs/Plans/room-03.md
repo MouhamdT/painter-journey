@@ -58,5 +58,6 @@ I asked the agent to choose the ideas for this room, with the concept of the gam
 | What does a fall cost? | Only time. The player lands on the floor | Losing HP and the climb together would be too much |
 | Does the player keep the platform's speed in a jump? | Yes | Without it, a jump straight up would miss the platform |
 | What is new about the enemies? | One Shooter rides on a platform | A moving target, with the two enemy types the game already has |
+| How high are the upper levels? | 0.25 to 0.75 lower than first planned | In the first build the player's head hit the ceiling and the last jump was cut short |
 | Do platforms move up and down? | No, only sideways | A platform coming down could squeeze the player |
 | What does part 3 of the painting show? | A big tree with red apples | It stands next to the house and adds something new |

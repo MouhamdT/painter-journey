@@ -12,8 +12,16 @@ namespace PainterJourney.Rooms
         [Min(0f)]
         public float doorOpenDelay = 0.5f;
 
+        [Tooltip("Units per second a moving platform travels.")]
+        [Min(0f)]
+        public float platformSpeed = 3f;
+
+        [Tooltip("Seconds a moving platform stands still at each end.")]
+        [Min(0f)]
+        public float platformWait = 0.5f;
+
         [Tooltip("The scene names of the rooms, in the order they are played. Room 1 paints part 1, and so on.")]
-        public string[] rooms = { "Room01", "Room02" };
+        public string[] rooms = { "Room01", "Room02", "Room03" };
 
         /// <summary>The room's number, starting at 1, or 0 if the scene isn't in the list.</summary>
         public int NumberOf(string sceneName)

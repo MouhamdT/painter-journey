@@ -7,6 +7,7 @@ namespace PainterJourney.Player
     /// <summary>
     /// Runs left and right and jumps. Instant start and stop, full air control,
     /// a jump that can be cut short by releasing Space, and no sticking to walls.
+    /// A moving platform carries it along, and its speed stays with the player until it lands.
     /// Listens to its Health: a short red flash on a hit, and at 0 HP it turns dark,
     /// freezes in place and ignores input. Falling out of the room costs HP and puts it back
     /// at the start. All numbers come from PlayerConfig.
@@ -46,6 +47,7 @@ namespace PainterJourney.Player
         private int facing = 1;
         private bool canCutJump;
         private bool jumpedSincePhysicsStep;
+        private float platformSpeed;
 
         /// <summary>The side the player faces: 1 = right, -1 = left.</summary>
         public int Facing => facing;
@@ -108,7 +110,13 @@ namespace PainterJourney.Player
                 return;
             }
 
-            ReadContacts(out bool grounded, out bool wallLeft, out bool wallRight);
+            ReadContacts(out bool grounded, out bool wallLeft, out bool wallRight, out float groundSpeed);
+
+            // In the air it keeps the speed of the platform it left. Normal ground sets it to 0.
+            if (grounded)
+            {
+                platformSpeed = groundSpeed;
+            }
 
             int direction = ReadMoveDirection();
             if (direction != 0)
@@ -119,10 +127,10 @@ namespace PainterJourney.Player
             Vector2 velocity = rb.linearVelocity;
 
             // Instant start and stop, the same on the ground and in the air.
-            velocity.x = direction * config.moveSpeed;
+            velocity.x = direction * config.moveSpeed + platformSpeed;
 
             // Pushing into a wall: stand still against it instead of pressing into it.
-            if ((direction > 0 && wallRight) || (direction < 0 && wallLeft))
+            if ((velocity.x > 0f && wallRight) || (velocity.x < 0f && wallLeft))
             {
                 velocity.x = 0f;
             }
@@ -212,8 +220,9 @@ namespace PainterJourney.Player
             return 0;
         }
 
-        private void ReadContacts(out bool grounded, out bool wallLeft, out bool wallRight)
+        private void ReadContacts(out bool grounded, out bool wallLeft, out bool wallRight, out float groundSpeed)
         {
+            groundSpeed = 0f;
             grounded = false;
             wallLeft = false;
             wallRight = false;
@@ -225,6 +234,13 @@ namespace PainterJourney.Player
                 if (normal.y >= GroundNormalMinY)
                 {
                     grounded = true;
+
+                    // Normal ground has no Rigidbody2D. A moving platform does.
+                    Rigidbody2D ground = contacts[i].rigidbody;
+                    if (ground != null)
+                    {
+                        groundSpeed = ground.linearVelocity.x;
+                    }
                 }
                 else if (normal.x >= WallNormalMinX)
                 {
@@ -251,6 +267,7 @@ namespace PainterJourney.Player
             transform.position = startPosition;
             rb.linearVelocity = Vector2.zero;
             canCutJump = false;
+            platformSpeed = 0f;
             SetFacing(1);
         }
     }

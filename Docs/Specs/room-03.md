@@ -2,7 +2,7 @@
 
 ## Goal
 
-Room 3 turns the fight upwards. The door is high above the floor, and the only way up is over two platforms that never stop moving. Every jump needs good timing while the Shooters aim at you, which keeps the player "tense but in control" (Docs/HLD.md). A missed jump costs time, not health, so it stays fair. Clearing the room paints part 3, a big tree.
+Room 3 turns the fight upwards. The door is high above the floor, and the only way up is over two platforms that never stop moving. Every jump needs good timing while the Shooters aim at you, which keeps the player "tense but in control" (Docs/HLD.md). A missed jump costs time, not health, so it stays fair. Only a living Chaser makes the floor dangerous. Clearing the room paints part 3, a big tree.
 
 ## Decisions
 
@@ -14,16 +14,16 @@ Room 3 turns the fight upwards. The door is high above the floor, and the only w
 | Element | Decision |
 |---|---|
 | Scene | `Assets/_Game/Scenes/Room03.unity`, a copy of Room02 with the same size (22 × 11.5 inside) and the same fixed camera |
-| Floor | One piece, top at y = −4, no gap. A fall always ends on the floor and costs no HP |
+| Floor | One piece, top at y = −4, no gap. A fall always ends on the floor, and the fall itself costs no HP. Landing on a living Chaser costs 1 HP, like any touch |
 | Player start | x = −9 on the floor |
-| Right ledge | x 7 to 11, top at y = −1.25. The first step up. Nobody stands on it |
-| Platform 1 | 3 wide, top at y = 1.0. Its centre moves between x = 4.1 and −4.1. It starts at the right end |
-| Left ledge | x −11 to −7, top at y = 1.5 |
-| Platform 2 | 3 wide, top at y = 4.25. Its centre moves between x = −4.1 and 4.1. It starts at the left end, so the two platforms always move in opposite directions |
-| Top ledge | x 7 to 11, top at y = 4.75, with the door at its right end |
-| Door | In the right wall: x 11 to 12, y 4.75 to 6.75 |
-| The way up | Floor → right ledge → platform 1 → left ledge → platform 2 → top ledge. No jump skips from platform 1 to the top ledge (3.75 up, and a full jump is 3.5) |
-| Enemies | One Chaser on the floor at x = 4. Shooter 1 on the left ledge at (−9.5, 2). Shooter 2 rides on platform 2, 1 unit right of its centre |
+| Right ledge | x 7 to 11, top at y = −1.5. The first step up. Nobody stands on it |
+| Platform 1 | 3 wide, top at y = 0.5. Its centre moves between x = 4.1 and −4.1. It starts at the right end |
+| Left ledge | x −11 to −7, top at y = 1.0 |
+| Platform 2 | 3 wide, top at y = 3.5. Its centre moves between x = −4.1 and 4.1. It starts at the left end, so the two platforms always move in opposite directions |
+| Top ledge | x 7 to 11, top at y = 4.25, with the door at its right end |
+| Door | In the right wall: x 11 to 12, y 4.25 to 6.25 |
+| The way up | Floor → right ledge → platform 1 → left ledge → platform 2 → top ledge. No jump skips from platform 1 to the top ledge (3.75 up, and a full jump is 3.5). A well-timed jump from platform 1 to platform 2 when they come close is allowed. It saves time after a fall, but the door still needs the Shooter on the left ledge dead |
+| Enemies | One Chaser on the floor at x = 4. Shooter 1 on the left ledge at (−9.5, 1.5). Shooter 2 rides on platform 2, 1 unit right of its centre |
 | Riding | A player on a moving platform moves with it. Standing still on it means staying on the same spot of the platform. Running adds the two speeds |
 | Jumping from a platform | The player keeps the platform's speed until it lands, so a jump straight up comes down on the same spot, unless the platform stopped or turned in the meantime |
 | Platforms and shots | Blobs fly through platforms and ledges, as in Rooms 1 and 2 |
@@ -45,9 +45,9 @@ To start here quickly, open `Assets/_Game/Scenes/Room03.unity` and press Play.
 6. With the player on a platform that moves right, when I hold D, the player moves at 10 units/s. When I hold A, it moves left at 4 units/s.
 7. With the player on a moving platform, when I press Space without A or D, the player lands on the same spot of the platform (within 0.2 units).
 8. With platform 1 at its left end, a jump lands on the left ledge. With platform 2 at its left end, a full jump from the left ledge lands on it.
-9. With platform 2 at its right end, a jump lands on the top ledge.
+9. With platform 2 at its right end, a jump from anywhere on its right two thirds lands on the top ledge. The ceiling stops the jump early, but there is room for it.
 10. With the player on platform 1, no full jump reaches the top ledge.
-11. When the player falls from platform 2, it lands on the floor with the same HP.
+11. With the Chaser dead, when the player falls from platform 2, it lands on the floor with the same HP. With the Chaser alive under the player, the landing costs 1 HP.
 12. When I watch Shooter 2, it stays on the same spot of platform 2, and its blobs start at its own position.
 13. With the player next to Shooter 2 on platform 2, two swings kill it while the platform moves.
 14. With only two of the three enemies dead, when I wait 2 s, the door stays closed. 0.5 s after the last one dies, it opens.

@@ -19,7 +19,7 @@ The Shooter is the ranged threat in Room01. It stands on the platform and fires 
 | Element | Decision |
 |---|---|
 | Look | A 1 × 1 square in dark teal-grey (#3F5A5A), red (#D84A4A) during its hit flash. Blobs are 0.4 × 0.4 squares in bright orange-red (#E0603A) |
-| Position | Standing on the middle of the platform: x = 3, centre y = −1.0 (its bottom on the platform top at −1.5). It never moves |
+| Position | Standing on the middle of the platform: x = 3, centre y = −1.0 (its bottom on the platform top at −1.5). It never moves by itself. In Room03 one Shooter rides on a moving platform (room-03 spec) |
 | Firing | The first blob comes 2.0 s after the room starts, then one every 2.0 s, wherever the player is, until the Shooter dies |
 | Aim | Each blob starts at the Shooter's centre and flies in a straight line toward the player's centre as it was at the moment of firing, at 3.5 units/s. It doesn't follow the player afterwards |
 | A blob hits the player | The player loses 1 HP (through `Health.TakeDamage`) and the blob disappears |
@@ -79,7 +79,7 @@ How to measure:
 
 ## Out of scope
 
-- More than one Shooter, or a moving or jumping Shooter.
+- More than one Shooter, or a Shooter that walks or jumps by itself.
 - Lobbed arcs, spreads, homing blobs and reflecting blobs back.
 - Touch damage from the Shooter.
 - Blobs that stick, splash or leave paint behind.
