@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -5,21 +6,34 @@ namespace PainterJourney.UI
 {
     /// <summary>
     /// The main menu's two actions, hooked to the Start and Quit buttons' OnClick in the
-    /// Inspector. Start loads a fresh Room01. Quit closes the build, and in the Editor it
-    /// stops Play Mode so it can be tested. The EventSystem in the scene handles the
-    /// selection, the keyboard and the mouse.
+    /// Inspector. Start loads a fresh Room01. It ignores presses for a short time after the
+    /// menu opens (MenuConfig.startDelay), so a quick double Enter on the Ending stops here.
+    /// Quit closes the build, and in the Editor it stops Play Mode so it can be tested. The
+    /// EventSystem in the scene handles the selection, the keyboard and the mouse.
     /// </summary>
     public class MainMenu : MonoBehaviour
     {
         // The first room (next in the build list after MainMenu). Not a tuning value.
         private const string FirstRoom = "Room01";
 
+        [SerializeField] private MenuConfig config;
+
+        private bool isReady;
         private bool isLeaving;
+
+        private IEnumerator Start()
+        {
+            // Count from the second frame: the first one includes the time the scene took to load.
+            yield return null;
+            yield return new WaitForSeconds(config.startDelay);
+            isReady = true;
+        }
 
         public void StartGame()
         {
-            // A second press before the scene changes (Enter twice quickly) does nothing.
-            if (isLeaving)
+            // A press right after the menu opened, or a second one before the scene changes,
+            // does nothing.
+            if (!isReady || isLeaving)
             {
                 return;
             }

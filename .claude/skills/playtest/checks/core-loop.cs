@@ -2,7 +2,7 @@
 // Every expected number comes from the specs in Docs/Specs/.
 IEnumerator Run()
 {
-    yield return Frames(10);
+    yield return Wait(0.5f); // Start ignores presses for the first 0.3 s
     Check("Menu: the game opens on MainMenu", Scene() == "MainMenu", "scene " + Scene());
     yield return Tap(Key.Enter);
     yield return Until(() => Scene() == "Room01", 5f);

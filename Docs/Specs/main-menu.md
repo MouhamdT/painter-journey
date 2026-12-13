@@ -18,7 +18,8 @@ The game opens on a main menu with the title, an empty grey painting as a teaser
 | Mouse | Hovering a button selects it. Clicking presses it |
 | Start | Loads Room01, which starts fresh: player at x = −6, 3 HP, both enemies and a closed door |
 | Quit | In the Windows build, closes the game. In the Editor, stops Play Mode, so it can be tested |
-| No numbers in configs | This screen has no gameplay numbers, so it has no config |
+| Pause before Start | Start ignores presses for the first 0.3 s after the menu opens, so the second half of a quick double Enter on the Ending doesn't start the game. After that, a new press works |
+| Config | `Assets/_Game/Config/MenuConfig.asset` holds the pause (`startDelay`, 0.3 s) |
 
 ## Acceptance criteria
 
@@ -37,6 +38,7 @@ The game opens on a main menu with the title, an empty grey painting as a teaser
 ## Edge cases
 
 - **Pressing Enter twice quickly on Start:** Room01 loads once.
+- **Pressing Enter twice quickly on the Ending:** the menu opens, the second press does nothing, and the menu waits for a new press.
 - **Hovering one button with the mouse while the other is selected by keyboard:** the hovered one becomes selected. Only one button is yellow at a time.
 - **Clicking on the background (not a button):** nothing happens, and the keyboard selection stays.
 - **Dying in Room01:** the room restarts as before. It doesn't go back to the menu.

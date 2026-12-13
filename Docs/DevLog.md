@@ -645,3 +645,36 @@ On 1 Dec my friend downloaded the zip from the GitHub Release and ran the build 
 I read the Workflow section in CLAUDE.md in the pull request and explained the four steps in my own words. The AI ran the full playtest, which passed with an empty Console, and tried each hook script with working and broken code. The workflow hasn't been used on a real feature yet. Room 2 will be the first.
 
 **Time spent:** About 30 minutes
+
+## 2026-12-13 · Session 19 · Fix: double Enter on the Ending (HA03)
+
+**Goal:** Pressing Enter twice quickly on the Ending opened the main menu and then started Room01. The menu should open and wait for a new press.
+
+**Model:** Claude Opus 5.5 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Fix the double Enter bug with /implement-feature: first a check that fails, then the fix.
+* Use a pause of 0.3 s, stored in a new config asset.
+* Let the core loop check wait 0.5 s before its first Enter.
+
+**What the AI produced:**
+* A new playtest check, double-enter. It failed at all five press speeds before the fix.
+* A change in MainMenu.cs: Start ignores presses for the first 0.3 s after the menu opens.
+* MenuConfig.cs and MenuConfig.asset for that number, linked in the MainMenu scene.
+* The pause added to the main menu and Ending specs.
+
+**Accepted:**
+* The short pause. The second press reached the menu as a normal new press, so only time can tell the two apart.
+* The config asset, because CLAUDE.md keeps tuning numbers out of the scripts.
+
+**Changed (and why):**
+* The core loop check failed after the fix. It pressed Enter about 0.13 s after the menu opened, inside the new pause. The game was right, so only the check's first wait was changed.
+
+**Rejected (and why):**
+* A constant in MainMenu.cs, because the number belongs in a config.
+* Using the pause only when the menu opens from the Ending, because it needs extra code to pass that between scenes.
+
+**How I verified it:**
+I went through the code changes and tried the fix myself in Play Mode: a fast double Enter on the Ending now stays on the menu. The AI ran the new check in Play Mode before and after the fix: double presses at different speeds, then a normal press that still starts the game. It also played the full loop from the menu to the Ending. Both passed at the end with an empty Console.
+
+**Time spent:** About 10 minutes
