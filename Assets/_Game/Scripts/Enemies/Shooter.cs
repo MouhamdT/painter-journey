@@ -4,7 +4,7 @@ using UnityEngine;
 namespace PainterJourney.Enemies
 {
     /// <summary>
-    /// Enemy type B. It stands still and fires a paint blob firstShotDelay seconds after the room
+    /// Enemy type B. It never moves by itself (a platform can carry it) and fires a paint blob firstShotDelay seconds after the room
     /// starts, then one every fireInterval seconds until it dies. Each blob starts at its centre
     /// and flies at blobSpeed toward the player's centre as it was at the moment of firing.
     /// Touching it is harmless (its collider is a trigger). It listens to its Health: a short red

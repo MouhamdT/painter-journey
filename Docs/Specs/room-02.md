@@ -32,11 +32,11 @@ Room 2 comes after the first painting screen. It's harder than Room 1 because th
 | Chaser in the air | Touching it costs 1 HP, and the brush hits it. Neither stops its jump |
 | Blobs and the gap | Blobs fly over the gap and down into it. They disappear below the screen, so none keep flying forever |
 | Room clear | All three enemies dead, in any order. Then the door opens after 0.5 s, as in Room 1 |
-| Order of screens | MainMenu → Room01 → painting (part 1) → Room02 → painting (part 2) → Ending |
+| Order of screens | MainMenu → Room01 → painting (part 1) → Room02 → painting (part 2) → Ending. Since the room-03 spec, Room03 comes before the Ending |
 | HP in Room 2 | The player starts with 3 HP, because every room starts fresh |
 | Death | Restarts the room the player is in. Room 1 and its part of the painting aren't lost |
 | Painting, part 2 | Panel 2 gets the same sky and grass as panel 1, plus a small house from simple shapes: cream walls (#F0DFB8), a brick-red roof (#B5523B) and a brown door (#5A3E2B). The same brush wipe uncovers it. Panel 1 is already in colour |
-| Ending | Panels 1 and 2 in colour and "2 of 5 parts painted" |
+| Ending | Every painted panel in colour and the number of parts, "3 of 5" since the room-03 spec |
 | Opening a screen directly | PaintingReveal and Ending opened on their own in the Editor show `PaintingConfig.revealedPart` (1), as before |
 
 ## Acceptance criteria
@@ -56,7 +56,7 @@ To start here quickly, open `Assets/_Game/Scenes/Room02.unity` and press Play.
 11. With only two of the three enemies dead, when I wait 2 s, the door stays closed. 0.5 s after the last one dies, the door opens.
 12. When I finish Room01 and press Space after the wipe, Room02 loads (not the Ending).
 13. When I finish Room02, the painting screen shows panel 1 already in colour, wipes panel 2 from top to bottom in 1.5 s, and then says "Part 2 of 5". Panel 2 has a house.
-14. When I press Space after that wipe, the Ending shows panels 1 and 2 in colour and "2 of 5 parts painted".
+14. When I press Space after that wipe, Room03 loads (room-03 spec). Before Room 3 existed, the Ending came here with "2 of 5 parts painted".
 15. With the Ending reached, when I go back to the menu and press Start, Room01 loads, and clearing it shows "Part 1 of 5" again with panel 2 grey.
 16. With Play Mode stopped, when I set `fallDamage` to 2 on `PlayerConfig.asset` and fall into the gap at 3 HP, the player has 1 HP left. After the test I set it back to 1.
 17. When I play Room01, the Chaser, the Shooter and the door behave as before.

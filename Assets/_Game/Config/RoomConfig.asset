@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: RoomConfig
   m_EditorClassIdentifier: Assembly-CSharp::PainterJourney.Rooms.RoomConfig
   doorOpenDelay: 0.5
+  platformSpeed: 3
+  platformWait: 0.5
   rooms:
   - Room01
   - Room02
+  - Room03
