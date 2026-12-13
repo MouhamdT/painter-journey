@@ -610,3 +610,38 @@ The AI made the build itself and checked the build report and the files in the o
 On 1 Dec my friend downloaded the zip from the GitHub Release and ran the build on their Windows PC while I watched. We played from the main menu through the room, the painting and the Ending: everything worked, with no crashes or errors.
 
 **Time spent:** About 20 minutes (two builds, checks and Dev Log)
+
+## 2026-12-13 · Session 18 · Agentic workflow (HA03 setup)
+
+**Goal:** Set up a fixed workflow for HA03, so every feature is planned, implemented, reviewed and merged through a pull request.
+
+**Model:** Claude Opus 5.5 (Claude Code desktop app), plus a second agent for the review
+
+**Key prompts (summarised):**
+* Read the lecture slides and work out what HA03 needs.
+* Set up the workflow from the HA03 brief: a skill for each step, and CLAUDE.md explaining how they fit together.
+* Should HA03 go in a new repo? I already submitted the HA02 link, and new commits would change the latest commit date.
+* Explain the whole workflow with an example from my game before we continue.
+
+**What the AI produced:**
+* Four skills, one per step: plan-feature, implement-feature, review-feature and open-pr.
+* A fifth skill, playtest, which plays the game with simulated keys and measures the results. Its first test goes from the main menu to the Ending.
+* Three hook scripts: one blocks text edits to scenes, prefabs and assets, one compiles after every C# edit, and one runs the tests before the agent finishes. They are not switched on yet.
+* A Workflow section in CLAUDE.md, and the scope updated from HA02 to HA03.
+
+**Accepted:**
+* Staying in the same repo, with a branch and a pull request for each feature. The HA02 commits keep their original dates.
+* Four separate steps, each in a new session. I approve the plan, every commit and every merge.
+* playtest as my custom skill, because in HA02 the test code was written again in almost every build session.
+
+**Changed (and why):**
+* The first playtest failed on the brush attack. The test was wrong, not the game: the player stopped too far away for the Chaser to notice. The test was corrected.
+* The review agent found six problems and they were all fixed. The most important one was a hook that could report errors that were already fixed.
+
+**Rejected (and why):**
+* A new repo for HA03, because the workflow has to live in the project's own repo and its history is part of the work.
+
+**How I verified it:**
+I read the Workflow section in CLAUDE.md in the pull request and explained the four steps in my own words. The AI ran the full playtest, which passed with an empty Console, and tried each hook script with working and broken code. The workflow hasn't been used on a real feature yet. Room 2 will be the first.
+
+**Time spent:** About 30 minutes

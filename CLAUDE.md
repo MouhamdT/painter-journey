@@ -4,8 +4,25 @@
 - Unity 6.3 LTS (6000.3.29f1), Universal 2D template, input: Input System only (activeInputHandler 1, so the old Input Manager is off).
 - Solo student project. The agent writes all the code; I review it, test it in Play Mode and commit it.
 - Unity 6000.6.6f1 is also installed on this Mac, for another course. Always use 6000.3.29f1 for this project.
-- Design: Docs/HLD.md. Backlog: Docs/Backlog.md. Feature specs: Docs/Specs/ (new specs start from Docs/Specs/SPEC-template.md). Dev Log: Docs/DevLog.md.
-- HA02 scope (from the Backlog): main menu, one room with both enemy types, the painting screen and the ending. Nothing from later deadlines yet.
+- Design: Docs/HLD.md. Backlog: Docs/Backlog.md. Feature specs: Docs/Specs/ (new specs start from Docs/Specs/SPEC-template.md). Task plans: Docs/Plans/. Dev Log: Docs/DevLog.md.
+- Done in HA02: main menu, one room with both enemy types, the painting screen and the ending.
+- Current scope, HA03 (from the Backlog): all 4 rooms and a first boss. Nothing from later deadlines yet.
+
+## Workflow
+Every feature goes through these four steps, in this order. One feature, one branch, one pull request.
+
+| Step | Skill | Result | I decide |
+|---|---|---|---|
+| 1. Plan | /plan-feature <feature> | Docs/Specs/<feature>.md and Docs/Plans/<feature>.md | I answer the design questions and approve the spec and the plan |
+| 2. Implement | /implement-feature <feature> | One task at a time on the branch task/<feature>, each one checked | I review and commit each task |
+| 3. Review | /review-feature <feature> | Findings, must-fix first. It changes nothing | I choose what gets fixed |
+| 4. Pull request | /open-pr <feature> | A title and description to paste on GitHub | I read the diff and merge |
+
+- Start a new session for each step. The files carry the decisions, not the chat.
+- /playtest <feature> checks a feature in Play Mode. Steps 2 and 3 both use it. Its checks stay in .claude/skills/playtest/checks/.
+- Never build on main.
+- Fixes also go through /implement-feature: the review findings I choose, on the same branch, or a bug, on its own branch task/<bug>. First a check that fails because of the problem, then the fix, then my commit, then /review-feature again.
+- If a step shows that the spec is wrong, change the spec first, then the code.
 
 ## Architecture
 - Game code lives in Assets/_Game/Scripts/<Area>/ with the namespace PainterJourney.<Area> (Player, Enemies, Rooms, UI, Core).
@@ -31,7 +48,7 @@
 ## Never do
 - Never edit .unity, .prefab or .asset files as text. Scene and asset changes go through Unity CLI commands. No Editor connection? List the steps for me instead.
 - Never add features that aren't in the spec or my request. Suggest them at the end instead.
-- Never commit or push. I do that.
+- Never commit, push, or open or merge a pull request. I do that.
 - Never open another scene before saving the one you just changed.
 - After a Windows build, switch the build target back to macOS.
 
