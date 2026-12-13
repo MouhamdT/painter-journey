@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/_Game/Scenes/Room02.unity
     guid: 3c02b999bcb9242169336181e810a992
   - enabled: 1
+    path: Assets/_Game/Scenes/Room03.unity
+    guid: 17e2114c8b1874a6e8eba098771c3ae8
+  - enabled: 1
     path: Assets/_Game/Scenes/PaintingReveal.unity
     guid: 4f2d52d50f91a41cd94b5c7bae85e670
   - enabled: 1

@@ -723,3 +723,38 @@ I went through the code changes and tried the fix myself in Play Mode: a fast do
 I played Room 2 after the tasks and asked for changes when something felt wrong: the Chaser, the shot speed and the size of the room. The AI ran the Room 2 checks, the full game from the menu to the Ending, and the older double Enter check in Play Mode. All of them passed with an empty Console. The Windows build hasn't been tested with Room 2.
 
 **Time spent:** About 1 hour
+
+## 2026-12-13 · Session 21 · Room 3, the tower (HA03)
+
+**Goal:** Build Room 3. The door is at the top, and the only way up is over two moving platforms. It paints part 3 of the painting.
+
+**Model:** Claude Opus 5.5 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Make the rest of the rooms. Choose creative ideas that fit the concept of the game, and stop after each room so I can test, review and commit.
+* Approve the plan for the Tower.
+
+**What the AI produced:**
+* The idea, a spec and a plan, which I approved before the build.
+* The Room03 scene and MovingPlatform.cs, with the speed and the waiting time in RoomConfig.
+* A change in PlayerController.cs, so the player moves with a platform.
+* A tree in part 3 of the painting.
+* A playtest for Room 3 (34 checks), and a core loop check that plays all three rooms (30 checks).
+* A review by a separate subagent. It found no bugs that must be fixed. The spec said that a fall never costs health, but landing on a living Chaser does. The spec now says so, and the missing checks were added.
+
+**Accepted:**
+* A fall costs no health in this room, because climbing again is enough.
+* One Shooter that rides on a platform. It needed no new code.
+
+**Changed (and why):**
+* The upper levels are 0.25 to 0.75 lower than in the plan. In the first build the player hit the ceiling, and the last jump was too short. The playtest found it.
+* The /plan-feature skill now says that building can run in the same session, like CLAUDE.md.
+
+**Rejected (and why):**
+* Platforms that move up and down, because one coming down could squeeze the player.
+* A jump that loses the platform's speed. A jump straight up would miss the platform.
+
+**How I verified it:**
+The AI ran the Room 3 checks in Play Mode, including the whole climb with real key presses, then the full game and the older Room 2 and double Enter checks. All of them passed with an empty Console. The Windows build hasn't been tested with Room 3.
+
+**Time spent:** About 30 minutes

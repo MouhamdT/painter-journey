@@ -19,7 +19,7 @@ When both enemies in Room01 are dead, the room is clear: a door in the right wal
 | Leaving | The moment the player touches the glowing doorway, the PaintingReveal scene loads |
 | Blobs | Blobs disappear at the doorway, closed or open (it counts as a room boundary), so they never fly out of the room |
 | PaintingReveal scene | This spec creates `Assets/_Game/Scenes/PaintingReveal.unity` as a placeholder: the camera and a plain dark background, with nothing else. The painting-reveal spec fills it in |
-| Build list | Room01 first, then PaintingReveal. MainMenu, Room02 and Ending are added by their own specs |
+| Build list | Room01 first, then PaintingReveal. MainMenu, the other rooms and Ending are added by their own specs |
 | Restart | If the player dies at any time, the room reload brings back both enemies and a closed door |
 
 ## Acceptance criteria

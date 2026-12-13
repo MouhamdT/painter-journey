@@ -28,6 +28,8 @@ These are the values from the interview. All the numbers in the first table live
 | Facing marker | A small darker square on the player's front side, near the top. It is on the right when facing right and on the left when facing left |
 | Colors | Placeholder flat greys: dull grey background, darker grey floor, walls, ceiling and platform, light grey player, dark grey marker |
 
+On a moving platform (room-03 spec), the platform's speed is added to the player's. The player keeps it in the air until it lands. On normal ground it is 0, so nothing below changes.
+
 Useful results of these numbers:
 - A full jump on flat ground takes about 1.0 s from take-off to landing. The highest point is about 0.5 s after take-off.
 - A running jump carries the player about 6.8 units sideways.
