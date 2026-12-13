@@ -642,6 +642,6 @@ On 1 Dec my friend downloaded the zip from the GitHub Release and ran the build 
 * A new repo for HA03, because the workflow has to live in the project's own repo and its history is part of the work.
 
 **How I verified it:**
-The AI ran the full playtest, which passed with an empty Console, and tried each hook script with working and broken code. The workflow hasn't been used on a real feature yet. Room 2 will be the first.
+I read the Workflow section in CLAUDE.md in the pull request and explained the four steps in my own words. The AI ran the full playtest, which passed with an empty Console, and tried each hook script with working and broken code. The workflow hasn't been used on a real feature yet. Room 2 will be the first.
 
 **Time spent:** About 30 minutes
