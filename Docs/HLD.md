@@ -16,8 +16,8 @@
 | Key | Action |
 |---|---|
 | A / D | Move |
-| Space | Jump |
-| J | Brush attack |
+| W | Jump |
+| Space or J | Brush attack |
 | Esc | Pause |
 
 **Must have features:** Main menu and ending, move/jump/attack, health and restart, two enemy types, 4 rooms, painting reveal after each room, boss room, sound and music.

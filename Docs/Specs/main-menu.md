@@ -13,7 +13,7 @@ The game opens on a main menu with the title, an empty grey painting as a teaser
 | Title | "The Painter's Journey", white, large (about 72 px at 1920 × 1080), centred near the top (about 110 px from the top edge) |
 | Painting teaser | The framed painting from the painting spec, smaller: 5 wide × 3 tall, centred at world (0, 1.2), with 5 grey panels (#6A6A6A) each 1 × 3, and the dark brown frame (#5A3E2B) 0.15 thick. All panels grey and nothing animates |
 | Buttons | Two buttons under the painting, centred: "Start" (about 320 × 80 px, centre 200 px below the screen centre) and "Quit" (same size, 310 px below the centre). Grey (#6A6A6A) with white text. The selected or hovered button is warm yellow (#F2D27A) with dark text |
-| Controls line | "A/D move · Space jump · J brush" in light grey (#BBBBBB), small (about 28 px), centred about 40 px above the bottom edge |
+| Controls line | "A/D move · W jump · Space brush" in light grey (#BBBBBB), small (about 28 px), centred about 40 px above the bottom edge |
 | Keyboard | Start is selected when the menu opens. W/S and ↑/↓ move the selection between Start and Quit. Enter presses the selected button |
 | Mouse | Hovering a button selects it. Clicking presses it |
 | Start | Loads Room01, which starts fresh: player at x = −6, 3 HP, both enemies and a closed door |
@@ -24,7 +24,7 @@ The game opens on a main menu with the title, an empty grey painting as a teaser
 ## Acceptance criteria
 
 1. When I open File > Build Profiles > Scene List, the order is MainMenu, Room01, Room02, Room03, Room04, BossRoom, PaintingReveal, Ending.
-2. When I open MainMenu and press Play, I see on a dark background: the title "The Painter's Journey" at the top, a small framed painting with 5 grey panels under it, the Start and Quit buttons, and "A/D move · Space jump · J brush" at the bottom.
+2. When I open MainMenu and press Play, I see on a dark background: the title "The Painter's Journey" at the top, a small framed painting with 5 grey panels under it, the Start and Quit buttons, and "A/D move · W jump · Space brush" at the bottom.
 3. When the menu has just opened, the Start button is yellow (selected) and Quit is grey.
 4. With Start selected, when I press S (or ↓), Quit turns yellow and Start turns grey. When I press W (or ↑), Start is selected again.
 5. With Start selected, when I press Enter, Room01 loads with the player at x = −6, 3 full pips, both enemies in place and the door closed.

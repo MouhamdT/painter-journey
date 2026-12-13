@@ -43,7 +43,7 @@ To start here quickly, open `Assets/_Game/Scenes/Room03.unity` and press Play.
 4. With platform 1 at its right end, a full jump to the left from the right ledge lands on it.
 5. With the player standing still on platform 1, when it crosses the room, the player stays on the same spot of the platform (within 0.1 units), also when it stops and turns.
 6. With the player on a platform that moves right, when I hold D, the player moves at 10 units/s. When I hold A, it moves left at 4 units/s.
-7. With the player on a moving platform, when I press Space without A or D, the player lands on the same spot of the platform (within 0.2 units).
+7. With the player on a moving platform, when I press W without A or D, the player lands on the same spot of the platform (within 0.2 units).
 8. With platform 1 at its left end, a jump lands on the left ledge. With platform 2 at its left end, a full jump from the left ledge lands on it.
 9. With platform 2 at its right end, a jump from anywhere on its right two thirds lands on the top ledge. The ceiling stops the jump early, but there is room for it.
 10. With the player on platform 1, no full jump reaches the top ledge.
@@ -67,7 +67,7 @@ To start here quickly, open `Assets/_Game/Scenes/Room03.unity` and press Play.
 - **The room restarts:** both platforms start again from their first ends.
 - **The Chaser is still alive when the player falls:** it waits on the floor under the player, as always. Killing it first makes the climb safer.
 - **The Chaser while the player is high up:** it stays on the floor.
-- **Keys held when the room loads:** Space doesn't jump until it is pressed again.
+- **Keys held when the room loads:** Space doesn't swing the brush, and W doesn't jump, until it is pressed again.
 
 ## Examples
 

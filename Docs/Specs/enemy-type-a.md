@@ -55,7 +55,7 @@ How to measure:
 15. With Play Mode stopped, when I set `noticeRange` to 10 and press Play, the Chaser stays still while the player is at x = −6 and starts chasing when the player reaches x = −4. After the test I set it back to 6.
 16. When I select the Chaser and look at its components, there are no number fields for HP, speed, range, damage, pause or flash time. Those numbers only appear on ChaserConfig.
 17. When I look in the Project window, `TestDummy.cs` and `DummyConfig.asset` are gone and the project compiles.
-18. During all the checks above, the Console shows no errors or warnings, and all checks in the movement and health specs still pass. The brush spec's checks that used the dummy are now covered by checks 10 and 11 here, and its other checks (stroke, keys, J only, hold J, mouse and Enter) still pass.
+18. During all the checks above, the Console shows no errors or warnings, and all checks in the movement and health specs still pass. The brush spec's checks that used the dummy are now covered by checks 10 and 11 here, and its other checks (stroke, keys, hold J, mouse and Enter) still pass.
 
 ## Edge cases
 

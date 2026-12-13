@@ -114,7 +114,7 @@ IEnumerator Run()
         yield return Fight(0, -5f);
         yield return UntilMoves();
         yield return Wait(wait);
-        Hold(Key.Space);
+        Hold(Key.W);
         yield return UntilStill();
         bool passed = rb.position.x < body.position.x - 2.9f;
         yield return Wait(0.9f);
@@ -128,7 +128,7 @@ IEnumerator Run()
     yield return Fight(0, -5f);
     yield return UntilMoves();
     yield return Wait(0.12f);
-    Hold(Key.D); Hold(Key.Space);
+    Hold(Key.D); Hold(Key.W);
     yield return Wait(1.1f);
     ReleaseAll();
     Check("Edge: jumping toward the dash works too", hp.Current == 3 && body.position.x > -3f, $"HP {hp.Current}, player at {At(body.position)}");
@@ -141,7 +141,7 @@ IEnumerator Run()
     yield return Fight(0, -10.4f);
     yield return UntilMoves();
     yield return Wait(0.55f);
-    Hold(Key.Space);
+    Hold(Key.W);
     yield return Wait(1.2f);
     ReleaseAll();
     Check("Edge: the jump works at the wall, and landing on the resting boss is harmless", hp.Current == 3 && Near(rb.position.x, -10.2f, 0.02f), $"HP {hp.Current}, boss at {rb.position.x:F2}");
@@ -159,7 +159,7 @@ IEnumerator Run()
         boss.transform.position = new Vector3(-10.2f, -2.8f, 0f);
         yield return UntilEye("yellow");
         yield return Wait(0.3f);
-        if (jumps) Hold(Key.Space);
+        if (jumps) Hold(Key.W);
         yield return Wait(1.3f);
         ReleaseAll();
         if (jumps) Check("Edge: jumping in the corner clears the dash", hp.Current == 3, "HP " + hp.Current);
@@ -190,7 +190,7 @@ IEnumerator Run()
     while (Time.time < t + 3f)
     {
         foreach (var b in All<PaintBlob>())
-            if (b.transform.position.x - body.position.x < 1.9f) { yield return Tap(Key.J); swats++; yield return Wait(0.12f); break; }
+            if (b.transform.position.x - body.position.x < 1.9f) { yield return Tap(Key.Space); swats++; yield return Wait(0.12f); break; }
         yield return null;
     }
     Check("C7: the brush washes all three away", hp.Current == 3 && swats == 3, $"HP {hp.Current}, {swats} swings");
@@ -209,7 +209,7 @@ IEnumerator Run()
     while (Time.time < t + 2f)
     {
         foreach (var b in All<PaintBlob>())
-            if (Mathf.Abs(b.transform.position.x - body.position.x) < 1.9f) { yield return Tap(Key.J); yield return Wait(0.12f); break; }
+            if (Mathf.Abs(b.transform.position.x - body.position.x) < 1.9f) { yield return Tap(Key.Space); yield return Wait(0.12f); break; }
         yield return null;
     }
     Check("C7: from close up, stepping back during the warning and washing keeps all HP", hp.Current == 3, "HP " + hp.Current);
@@ -217,7 +217,7 @@ IEnumerator Run()
     yield return Until(() => All<PaintBlob>().Count > 0, 4f);
     var near = All<PaintBlob>()[0];
     yield return Until(() => !near || Mathf.Abs(near.transform.position.y - body.position.y) < 0.8f, 1f);
-    yield return Tap(Key.J);
+    yield return Tap(Key.Space);
     Check("Edge: one swing hits the boss and washes a shot away", !near && bossHp.Current == 11 && hp.Current == 3, $"boss HP {bossHp.Current}, HP {hp.Current}");
 
     yield return Fight(1, 5f);
@@ -250,7 +250,7 @@ IEnumerator Run()
     bool both = waves.Count == 2 && waves[0].GetComponent<Rigidbody2D>().linearVelocity.x * waves[1].GetComponent<Rigidbody2D>().linearVelocity.x < 0f;
     Check("C6: two splashes run along the floor, one to each side", both && Near(waves[0].transform.position.y, -3.7f, 0.05f), $"{waves.Count} splashes");
     yield return Until(() => { foreach (var b in All<PaintBlob>()) if (Mathf.Abs(b.transform.position.x - body.position.x) < 2f) return true; return false; }, 3f);
-    Hold(Key.Space);
+    Hold(Key.W);
     yield return Wait(1.1f);
     ReleaseAll();
     Check("C6: jumping over the splash costs no HP", hp.Current == 3, "HP " + hp.Current);
@@ -334,16 +334,16 @@ IEnumerator Run()
     yield return Fight(0, 2.4f);
     yield return UntilEye("yellow");
     yield return Wait(0.35f);
-    Hold(Key.Space);
+    Hold(Key.W);
     yield return UntilMoves();
     yield return UntilStill();
     t = Time.time;
-    Release(Key.Space);
+    Release(Key.W);
     while (Eye() == "dark" && Time.time < t + 2f)
     {
         float gap = rb.position.x - body.position.x;
         if (Mathf.Abs(gap) > 2.3f) { Key side = gap > 0f ? Key.D : Key.A; Hold(side); yield return null; Release(side); }
-        else yield return Tap(Key.J);
+        else yield return Tap(Key.Space);
         yield return null;
     }
     int hits = 12 - bossHp.Current;
@@ -394,7 +394,7 @@ IEnumerator Run()
     bossHp.TakeDamage(1);
     Check("C18: with maxHealth 2, two hits beat the boss", bossHp.IsDead, "HP " + bossHp.Current);
 
-    // A player who runs to the boss and only presses J
+    // A player who runs to the boss and only attacks
     yield return Fresh();
     while (!bossHp.IsDead && !hp.IsDead && Time.time < loadedAt + 60f)
     {
@@ -402,16 +402,16 @@ IEnumerator Run()
         Key toBoss = far > 0f ? Key.D : Key.A;
         Release(toBoss == Key.D ? Key.A : Key.D);
         if (Mathf.Abs(far) > 1.6f || Comp<PlayerController>().Facing != (far > 0f ? 1 : -1)) Hold(toBoss); else Release(toBoss);
-        if (Mathf.Abs(far) < 2.6f) yield return Tap(Key.J);
+        if (Mathf.Abs(far) < 2.6f) yield return Tap(Key.Space);
         yield return null;
     }
     ReleaseAll();
-    Check("Edge: only pressing J and never dodging loses the fight", hp.IsDead && bossHp.Current >= 3, $"{Time.time - loadedAt:F1} s, HP {hp.Current}, boss {bossHp.Current} HP");
+    Check("Edge: only attacking and never dodging loses the fight", hp.IsDead && bossHp.Current >= 3, $"{Time.time - loadedAt:F1} s, HP {hp.Current}, boss {bossHp.Current} HP");
 
     // A whole fight with keys only. The robot reacts about 0.2 s late and only knows the rules of the spec.
     yield return Fresh();
     string phase = "dark";
-    float since = Time.time, nextSwing = 0f, spaceUntil = 0f;
+    float since = Time.time, nextSwing = 0f, jumpUntil = 0f;
     float away = 1f, slamX = 0f;
     string story = "";
     int hadHp = 3;
@@ -439,7 +439,7 @@ IEnumerator Run()
         {
             if (Mathf.Abs(gap) > 2.3f) go = side;
             else if (Comp<PlayerController>().Facing != (int)side) go = side;
-            else if (Time.time > nextSwing) { nextSwing = Time.time + 0.18f; yield return Tap(Key.J); }
+            else if (Time.time > nextSwing) { nextSwing = Time.time + 0.18f; yield return Tap(Key.Space); }
         }
         foreach (var b in All<PaintBlob>())
         {
@@ -448,10 +448,10 @@ IEnumerator Run()
             else if (Mathf.Abs(d.x) < 2.4f && Mathf.Abs(d.y) < 1.2f && d.x * Comp<PlayerController>().Facing > 0f) wash = true;
         }
 
-        if (wash && !jump) yield return Tap(Key.J);
+        if (wash && !jump) yield return Tap(Key.Space);
         if (go > 0f) { Release(Key.A); Hold(Key.D); } else if (go < 0f) { Release(Key.D); Hold(Key.A); } else { Release(Key.A); Release(Key.D); }
-        if (jump && Time.time > spaceUntil + 0.6f) { Hold(Key.Space); spaceUntil = Time.time + 0.5f; }
-        if (Time.time > spaceUntil) Release(Key.Space);
+        if (jump && Time.time > jumpUntil + 0.6f) { Hold(Key.W); jumpUntil = Time.time + 0.5f; }
+        if (Time.time > jumpUntil) Release(Key.W);
         yield return null;
     }
     ReleaseAll();

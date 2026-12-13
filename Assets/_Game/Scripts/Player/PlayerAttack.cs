@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 namespace PainterJourney.Player
 {
     /// <summary>
-    /// Swings the brush on a press of Attack (J). A swing lasts attackDuration seconds and has
+    /// Swings the brush on a press of Attack (Space or J). A swing lasts attackDuration seconds and has
     /// a box of attackWidth × attackHeight in front of the player, on the side it faced at the
     /// press. Every Health inside the box takes attackDamage, at most once per swing, and never
     /// the player's own. Anything swattable inside the box (an ISwattable, such as a paint blob)

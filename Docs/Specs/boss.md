@@ -87,7 +87,7 @@ To start here quickly, open `Assets/_Game/Scenes/BossRoom.unity` and press Play.
 
 - **The player stands at a wall during the dash:** a jump still works. The dash ends at the wall, and the boss is harmless from then on, also when the player lands on it.
 - **The player stands in the corner behind the boss:** the corner isn't safe. The boss turns around during the warning and dashes from there, so the player has to jump.
-- **The player only hits and never dodges:** the player loses. The fight can't be won by pressing J alone.
+- **The player only hits and never dodges:** the player loses. The fight can't be won by attacking alone.
 - **The player jumps over the boss during the warning of the dash:** the boss turns with the player. The direction is fixed only when the dash starts.
 - **The player runs away from the dash:** it doesn't help, because the boss stops only when it is 3 units past the player. The player has to jump.
 - **The player stands inside the boss when it jumps:** the rise is harmless. There is still time to walk away.
@@ -96,11 +96,11 @@ To start here quickly, open `Assets/_Game/Scenes/BossRoom.unity` and press Play.
 - **One swing touches the boss and a shot:** both are hit.
 - **The boss and the player die at the same moment:** the player is dead, so the room restarts.
 - **A shot is in the air when the boss dies:** it disappears, so the player can't die after winning.
-- **Keys held when the room loads:** Space doesn't jump until it is pressed again.
+- **Keys held when the room loads:** Space doesn't swing the brush, and W doesn't jump, until it is pressed again.
 
 ## Examples
 
-- Before: 3 HP, the boss leans back 8 units away. I do: wait, then press Space when it starts. After: it passes under me and rests 3 units behind me. I turn and hit it twice.
+- Before: 3 HP, the boss leans back 8 units away. I do: wait, then press W when it starts. After: it passes under me and rests 3 units behind me. I turn and hit it twice.
 - Before: the boss has 7 HP, and the wall is almost half in color. I do: hit it once. After: the house, the tree and the pond are half in color, and the boss rests less from now on.
 - Before: the boss has 1 HP. I do: hit it. After: the whole landscape is in color, the boss is gone, and the door opens.
 

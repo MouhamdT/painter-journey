@@ -21,7 +21,7 @@ After clearing Room01, the player sees their painting with one more part painted
 | Panel 1 in colour | A simple placeholder landscape: the top 4 units sky blue (#7EC8E3), the bottom 2 units grass green (#6DBE5A). HA04 replaces it with a slice of the real AI painting |
 | Brush wipe | After 0.5 s, the coloured panel 1 is uncovered from its top edge downward over 1.5 s, at an even speed. A mask grows over the coloured panel, so the art itself is never stretched. At the end, panel 1 is fully coloured |
 | Text | When the wipe ends, "Part 1 of 5" appears centred under the painting (white, y ≈ −3.3), and "Press Space to continue" appears below it (light grey #BBBBBB, smaller, y ≈ −4.2) |
-| Continuing | After the prompt appears, a new press of Space (the `Jump` action) loads the next room, or the Ending scene after the last room (room-02 spec). Space during the wipe does nothing, and Space held since before the prompt doesn't count until it's pressed again |
+| Continuing | After the prompt appears, a new press of Space (the `Continue` action, which only has this key) loads the next room, or the Ending scene after the last room (room-02 spec). Space during the wipe does nothing, and Space held since before the prompt doesn't count until it's pressed again |
 | Ending scene | This spec creates `Assets/_Game/Scenes/Ending.unity` as a placeholder (camera and plain dark background only). The ending spec fills it in |
 | Build list | Room01 to Room04 and BossRoom (all but Room01 are added by their own specs), PaintingReveal, Ending, in that order. MainMenu is added at the top by its own spec |
 
@@ -45,8 +45,8 @@ To start here quickly, open `Assets/_Game/Scenes/PaintingReveal.unity` directly 
 ## Edge cases
 
 - **Space pressed during the wipe:** ignored.
-- **Space held into the scene (for example from jumping through the door):** it only counts once it's released and pressed again after the prompt.
-- **A, D, J or Esc on this screen:** nothing.
+- **Space held into the scene (for example from a swing at the door):** it only counts once it's released and pressed again after the prompt.
+- **A, D, W, J or Esc on this screen:** nothing.
 - **Pressing Space twice quickly after the prompt:** the next scene loads once.
 - **A different screen size:** the painting and text stay centred. The frame always fits on screen at 16:9.
 

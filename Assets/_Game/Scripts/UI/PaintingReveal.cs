@@ -13,7 +13,7 @@ namespace PainterJourney.UI
     /// edge of the revealed panel over wipeDuration seconds, at an even speed. The coloured art
     /// is "Visible Inside Mask", so only the mask is scaled and the art is never stretched.
     /// When the wipe ends, the part text and the prompt appear, and from then on a new press of
-    /// the continue action (Jump, so Space) loads the next room, or the Ending after the last one.
+    /// the Continue action (Space) loads the next room, or the Ending after the last one.
     /// The part is the number of the room that was just cleared. All numbers come from PaintingConfig.
     /// </summary>
     public class PaintingReveal : MonoBehaviour

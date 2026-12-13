@@ -34,7 +34,7 @@ bool Stands(float y) => Near(body.position.y, y, 0.05f) && Mathf.Abs(body.linear
 // A full jump in one direction. The key is let go above stopX, so it comes down there.
 IEnumerator JumpTo(Key side, System.Func<float> stopX)
 {
-    Hold(side); Hold(Key.Space);
+    Hold(side); Hold(Key.W);
     yield return Until(() => side == Key.D ? body.position.x >= stopX() : body.position.x <= stopX(), 1f);
     Release(side);
     yield return Wait(0.2f);
@@ -160,7 +160,7 @@ IEnumerator Run()
     Place(one.position.x, 1.25f);
     yield return Until(() => one.position.x < 3.8f, 2f);
     spot = body.position.x - one.position.x;
-    Hold(Key.Space);
+    Hold(Key.W);
     yield return Wait(0.2f);
     bool flew = body.position.y > 2f;
     yield return Until(() => Stands(1.25f), 2f);
@@ -174,7 +174,7 @@ IEnumerator Run()
     yield return Wait(0.1f);
     float top = -10f;
     bool reached = false;
-    Hold(Key.D); Hold(Key.Space);
+    Hold(Key.D); Hold(Key.W);
     float end = Time.time + 1.5f;
     while (Time.time < end) { top = Mathf.Max(top, body.position.y); reached |= Stands(5f); yield return null; }
     ReleaseAll();
@@ -221,7 +221,7 @@ IEnumerator Run()
     EnemiesOff();
     Place(one.position.x, -3.25f);
     yield return Wait(0.1f);
-    Hold(Key.Space);
+    Hold(Key.W);
     top = -10f;
     end = Time.time + 1.2f;
     while (Time.time < end) { top = Mathf.Max(top, body.position.y); yield return null; }
@@ -250,7 +250,7 @@ IEnumerator Run()
     Place(two.position.x - 0.6f, 4.25f);
     yield return Until(() => two.linearVelocity.x > 0f, 2f);
     yield return Wait(0.2f);
-    for (int i = 0; i < 2; i++) { yield return Tap(Key.J); yield return Wait(0.15f); }
+    for (int i = 0; i < 2; i++) { yield return Tap(Key.Space); yield return Wait(0.15f); }
     Check("C13: two swings kill Shooter 2 while the platform moves", riderHp.IsDead && two.linearVelocity.x > 0f, $"HP {riderHp.Current}, platform at {two.linearVelocity.x:F1} units/s");
 
     // C14: the door needs all three enemies

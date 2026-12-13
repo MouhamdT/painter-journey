@@ -63,7 +63,7 @@ To start here quickly, open `Assets/_Game/Scenes/Room04.unity` and press Play.
 - **The last enemy dies just before the player does:** the player is dead, so the painter's light goes out, but the room stays bright until it restarts.
 - **The player dies while the light is growing:** it goes out from its current size.
 - **A hit by the brush in the dark:** the red flash of the enemy is only visible inside the circle. Its eyes stay visible.
-- **Keys held when the room loads:** Space doesn't jump until it is pressed again.
+- **Keys held when the room loads:** Space doesn't swing the brush, and W doesn't jump, until it is pressed again.
 
 ## Examples
 
