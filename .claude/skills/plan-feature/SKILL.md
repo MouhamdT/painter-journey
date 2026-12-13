@@ -17,7 +17,7 @@ Feature: $ARGUMENTS
 3. **Check the numbers.** Work out from the real config values whether the design is possible (a jump is 3.5 high, the player runs at 7, the brush reaches 1.5). Tell me when an answer of mine doesn't work, and why.
 4. **Write the spec** to `Docs/Specs/<feature>.md` from `Docs/Specs/SPEC-template.md`, with a Decisions table like the older specs. Every criterion is a starting state, one action and what I see, with a number.
 5. **Write the plan** to `Docs/Plans/<feature>.md` from [plan-template.md](plan-template.md). Small tasks in build order. Each one has a check and leaves the game playable.
-6. **Finish.** Show me the Decisions table and the task list, and ask me to approve or change them. Then name the branch to create (`task/<feature>`) and tell me to run `/implement-feature <feature>` in a new session.
+6. **Finish.** Show me the Decisions table and the task list, and ask me to approve or change them. Then name the branch to create (`task/<feature>`) and tell me to run `/implement-feature <feature>`. It can run in this session.
 
 ## Rules of this game
 
