@@ -18,6 +18,7 @@ MonoBehaviour:
   jumpCutMultiplier: 0.65
   fallResetY: -10
   maxHealth: 3
+  fallDamage: 1
   hitFlashDuration: 0.15
   restartDelay: 1
   attackWidth: 1.5

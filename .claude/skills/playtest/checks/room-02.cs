@@ -40,6 +40,23 @@ IEnumerator JumpFrom(float x, System.Action<Vector2> landed)
     yield return Wait(0.1f);
 }
 
+// Runs off the left floor into the gap, with every enemy switched off. Reports the seconds
+// from leaving the floor to being back at the start.
+IEnumerator FallIn(System.Action<float> back)
+{
+    ShootersOff();
+    foreach (var c in All<Chaser>()) c.enabled = false;
+    Place(-3f, -3.25f);
+    yield return Wait(0.1f);
+    Hold(Key.D);
+    yield return Until(() => body.position.y < -3.27f, 2f);
+    float left = Time.time;
+    ReleaseAll();
+    yield return Until(() => body.position.y < -5f, 2f);
+    yield return Until(() => body.position.y > -3.4f, 2f);
+    back(Time.time - left);
+}
+
 IEnumerator Run()
 {
     // C1: the layout
@@ -91,6 +108,36 @@ IEnumerator Run()
     ReleaseAll();
     yield return Wait(0.3f);
     Check("C3: a full jump from the low platform lands on the high one", Near(body.position.y, 1.75f, 0.05f), "lands at " + At(body.position));
+
+    // C4 and C6: a fall costs 1 HP, and a dead enemy stays dead
+    yield return Fresh();
+    var dead = All<Shooter>()[0].GetComponent<Health>();
+    dead.TakeDamage(99);
+    float took = 0f;
+    yield return FallIn(t => took = t);
+    var look = body.GetComponent<SpriteRenderer>();
+    yield return Frames(2);
+    bool red = look.color.r > 0.8f && look.color.g < 0.4f;
+    Check("C4: a fall puts the player back at the start after about 0.7 s", Near(body.position.x, -6f, 0.02f) && Near(took, 0.7f, 0.1f), $"{At(body.position)} after {took:F2} s");
+    Check("C4: a fall at 3 HP leaves 2 HP and flashes red", hp.Current == 2 && red, $"HP {hp.Current}, red {red}");
+    yield return Wait(0.5f);
+    Check("C6: the enemy that was dead is still dead", Scene() == "Room02" && dead && !dead.gameObject.activeSelf && hp.Current == 2, $"scene {Scene()}, HP {hp.Current}");
+
+    // C5: a fall at 1 HP restarts Room02
+    yield return Fresh();
+    hp.TakeDamage(2);
+    yield return FallIn(t => took = t);
+    yield return Frames(2);
+    var oldBody = body;
+    float died = Time.time;
+    Check("C5: a fall at 1 HP kills the player, at the start position", hp.IsDead && Near(body.position.x, -6f, 0.02f), $"HP {hp.Current} at {At(body.position)}");
+    yield return Until(() => !oldBody, 3f);
+    float waited = Time.time - died;
+    yield return Frames(2);
+    var newHp = Comp<PlayerController>().GetComponent<Health>();
+    Check("C5: Room02 restarts about 1 s later with 3 HP, 3 enemies and a closed door",
+        !oldBody && Scene() == "Room02" && Near(waited, 1f, 0.1f) && newHp.Current == 3 && All<Chaser>().Count == 1 && All<Shooter>().Count == 2 && !Comp<Door>().GetComponent<SpriteRenderer>().enabled,
+        $"scene {Scene()} after {waited:F2} s, HP {newHp.Current}, {All<Chaser>().Count + All<Shooter>().Count} enemies");
 
     // C10: blobs that fly down into the gap disappear below the screen
     yield return Fresh();

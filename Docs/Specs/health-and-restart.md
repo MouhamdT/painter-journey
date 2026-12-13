@@ -22,7 +22,7 @@ The player has 3 HP, sees them as 3 pips on screen, sees a clear red flash when 
 | Hit feedback | The player turns red (#D84A4A) for 0.15 s, then back to its normal grey. It can still move and be hit |
 | Death (HP reaches 0) | No red flash. The player turns dark (#2A2A2A), stops in place (also in mid-air, no falling) and ignores all input. After 1.0 s Room01 reloads |
 | After the reload | The player is back at x = −6, y = −3.25, facing right, 3 HP, 3 full pips, normal colour |
-| Falling below y = −10 | Unchanged from the movement spec: back to the start, HP stays the same, no reload |
+| Falling below y = −10 | Back to the start with `fallDamage` (1) HP less, and no reload unless that kills the player (changed by the room-02 spec) |
 
 ## Acceptance criteria
 
@@ -56,7 +56,7 @@ How to test damage: in Play Mode select Player, click the ⋮ menu on its Health
 - **The killing hit:** no red flash. The player goes straight to the dark death colour.
 - **Death in mid-air:** the player freezes where it is, with no falling, then the room reloads.
 - **Keys held during the death pause:** ignored. When the room reloads the player starts standing still, even if a key is still held, until the movement code reads the key again on the next frames.
-- **Below y = −10:** back to the start with the same HP, as in the movement spec. It's not a death and doesn't reload the room.
+- **Below y = −10:** back to the start with 1 HP less. At 1 HP it's a death, and the room reloads as usual.
 - **Esc during the death pause:** nothing (Pause is only a binding in HA02).
 
 ## Examples
@@ -64,14 +64,14 @@ How to test damage: in Play Mode select Player, click the ⋮ menu on its Health
 - Before: 3 HP, three full pips. I do: "Take 1 damage". After: 2 HP, pips full-full-empty, the player blinks red for 0.15 s.
 - Before: 1 HP, running right. I do: "Take 1 damage". After: 0 HP, all pips empty, the player is dark and frozen. 1.0 s later the room reloads with the player at x = −6 and three full pips.
 - Before: 1 HP. I do: "Heal 1" three times. After: 3 HP, three full pips. The third heal changes nothing.
-- Before: 2 HP. I do: drop the player below y = −10. After: back at x = −6, still 2 HP.
+- Before: 2 HP. I do: drop the player below y = −10. After: back at x = −6 with 1 HP.
 
 ## Out of scope
 
 - Enemies and enemy damage, including how often an enemy can hurt you while touching you (enemy-type-a and enemy-type-b specs).
 - Knockback when hit.
 - Invulnerability or a cooldown after a hit (rejected in Session 1).
-- Hazards, spikes, pits and fall damage.
+- Hazards and spikes. Gaps and fall damage came later, in the room-02 spec.
 - Health pickups or any way to heal in gameplay. "Heal 1" is only a test button.
 - A "You died" screen, a game over screen or lives.
 - Sound for hits and death (HA04).
