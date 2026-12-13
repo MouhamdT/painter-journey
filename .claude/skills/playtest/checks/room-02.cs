@@ -80,7 +80,7 @@ IEnumerator Run()
     var shots = new List<float>();
     var hits = new List<float>();
     int lastHp = hp.Current;
-    while (Time.timeSinceLevelLoad < 5f)
+    while (Time.timeSinceLevelLoad < 5.9f)
     {
         foreach (var blob in All<PaintBlob>()) if (seen.Add(blob)) shots.Add(Time.timeSinceLevelLoad);
         if (hp.Current < lastHp) { hits.Add(Time.timeSinceLevelLoad); lastHp = hp.Current; }
@@ -139,6 +139,57 @@ IEnumerator Run()
         !oldBody && Scene() == "Room02" && Near(waited, 1f, 0.1f) && newHp.Current == 3 && All<Chaser>().Count == 1 && All<Shooter>().Count == 2 && !Comp<Door>().GetComponent<SpriteRenderer>().enabled,
         $"scene {Scene()} after {waited:F2} s, HP {newHp.Current}, {All<Chaser>().Count + All<Shooter>().Count} enemies");
 
+    // C7: the Chaser walks to the edge, waits 0.4 s, jumps the gap and keeps chasing
+    yield return Fresh();
+    ShootersOff();
+    var legs = Comp<Chaser>().GetComponent<Rigidbody2D>();
+    Place(-2f, -3.25f);
+    yield return Wait(0.1f);
+    Place(-7f, -3.25f);
+    yield return Until(() => legs.position.x <= 1.51f, 3f);
+    float arrived = Time.time;
+    yield return Until(() => legs.position.x < 1.45f, 3f);
+    float jumped = Time.time, top = -10f;
+    while (legs.position.x > -2.49f && Time.time - jumped < 3f) { top = Mathf.Max(top, legs.position.y); yield return null; }
+    float flew = Time.time - jumped;
+    Check("C7: the Chaser stands at the edge for 0.4 s before it jumps", Near(jumped - arrived, 0.4f, 0.06f), $"{jumped - arrived:F2} s");
+    Check("C7: it jumps 1.5 high and lands on the other edge after 1.0 s", Near(top + 3.5f, 1.5f, 0.05f) && Near(flew, 1f, 0.06f) && Near(legs.position.y, -3.5f, 0.1f), $"{top + 3.5f:F2} high, {flew:F2} s, at {At(legs.position)}");
+    yield return Wait(0.2f);
+    Check("C7: then it chases at 4 units/s on the floor", Near(legs.linearVelocity.x, -4f, 0.01f) && Near(legs.position.y, -3.5f, 0.01f), $"{legs.linearVelocity.x:F2} units/s, y {legs.position.y:F2}");
+
+    // C8: it jumps back, and stays under a player who stands on a platform
+    Place(3f, -0.75f);
+    float backTop = -10f;
+    float giveUp = Time.time + 5f;
+    while (legs.position.x < 1.49f && Time.time < giveUp) { backTop = Mathf.Max(backTop, legs.position.y); yield return null; }
+    Check("C8: it jumps back over the gap, 1.5 high", Near(backTop + 3.5f, 1.5f, 0.05f), $"{backTop + 3.5f:F2} high");
+    float high2 = -10f;
+    yield return Wait(0.1f);
+    float until = Time.time + 1.5f;
+    while (Time.time < until) { high2 = Mathf.Max(high2, legs.position.y); yield return null; }
+    Check("C8: it waits under the platform without jumping up", Near(legs.position.x, 3f, 0.1f) && Near(high2, -3.5f, 0.01f), $"at {At(legs.position)}, highest y {high2:F2}");
+
+    // Edge case: the player changes side during the warning
+    Place(-7f, -3.25f);
+    yield return Until(() => legs.position.x <= 1.51f, 3f);
+    yield return Wait(0.2f);
+    Place(7f, 1.75f);
+    float lowX = 10f;
+    until = Time.time + 1f;
+    while (Time.time < until) { lowX = Mathf.Min(lowX, legs.position.x); yield return null; }
+    Check("Edge: no jump if the player changes side during the warning", lowX > 1.45f, $"lowest x {lowX:F2}");
+
+    // Edge case: touching the player in the air
+    yield return Fresh();
+    ShootersOff();
+    legs = Comp<Chaser>().GetComponent<Rigidbody2D>();
+    Place(-2f, -3.25f);
+    yield return Wait(0.1f);
+    body.constraints = RigidbodyConstraints2D.FreezeAll;
+    Place(-0.6f, -2f);
+    yield return Until(() => legs.position.x <= -2.49f, 4f);
+    Check("Edge: a touch in the air costs 1 HP and doesn't stop the jump", hp.Current == 2 && Near(legs.position.x, -2.5f, 0.1f) && Near(legs.position.y, -3.5f, 0.1f), $"HP {hp.Current}, Chaser at {At(legs.position)}");
+
     // C10: blobs that fly down into the gap disappear below the screen
     yield return Fresh();
     yield return Until(() => Time.timeSinceLevelLoad > 1.9f, 3f);
@@ -149,12 +200,12 @@ IEnumerator Run()
     var fallers = All<PaintBlob>();
     ShootersOff();
     float fired = Time.time, lowest = 0f;
-    while (Time.time - fired < 5f && All<PaintBlob>().Count > 0)
+    while (Time.time - fired < 6f && All<PaintBlob>().Count > 0)
     {
         foreach (var blob in All<PaintBlob>()) lowest = Mathf.Min(lowest, blob.transform.position.y);
         yield return null;
     }
-    Check("C10: blobs in the gap are gone within 3 s, below the screen", fallers.Count == 2 && Time.time - fired < 3f && lowest < -5.2f, $"{fallers.Count} blobs, gone after {Time.time - fired:F2} s, lowest y {lowest:F2}");
+    Check("C10: blobs in the gap are gone within 4 s, below the screen", fallers.Count == 2 && Time.time - fired < 4f && lowest < -5.2f, $"{fallers.Count} blobs, gone after {Time.time - fired:F2} s, lowest y {lowest:F2}");
 
     // C11: the door needs all three enemies
     yield return Fresh();

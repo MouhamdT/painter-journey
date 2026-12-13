@@ -32,13 +32,13 @@
 - **Check:** `room-02`: HP and position after a fall at 3 HP and at 1 HP, the restarted scene, a dead enemy stays dead
 - **Not in this task:** invulnerability after a fall, checkpoints
 
-### 3. The Chaser stops at the edge
+### 3. The Chaser jumps the gap, and slower shots
 
-- **Files:** Chaser.cs, the spec enemy-type-a
-- **Scene or asset changes:** in Room02, the Chaser gets a reference to the right floor's collider. In Room01 the reference stays empty
-- **Covers criteria:** 7, 8, 17
-- **Check:** `room-02`: the Chaser's lowest x over 2 s is 1.5, and it chases again at 4 units/s after a landing
-- **Not in this task:** jumping, falling, walking back to its start
+- **Files:** Chaser.cs, ChaserConfig.cs, ShooterConfig.cs, the specs enemy-type-a and enemy-type-b
+- **Scene or asset changes:** `jumpWarning` 0.4 and `jumpHeight` 1.5 on ChaserConfig.asset, `blobSpeed` 3.5 on ShooterConfig.asset. In Room02, the Chaser gets references to both floor colliders. In Room01 the list stays empty
+- **Covers criteria:** 7, 8, 9, 10, 17
+- **Check:** `room-02`: the time it stands at the edge, the height and length of the jump, where it lands, the jump back, and that it stays down when the player is on a platform
+- **Not in this task:** jumping onto platforms, falling, a warning animation
 
 ### 4. From room to room
 
@@ -62,7 +62,7 @@
 
 - **The player, the Chaser and the door are shared with Room01.** After every task, run `core-loop` again. After task 4, also run `double-enter`.
 - **`core-loop` gets longer** and may need a higher time limit than the default in `run.sh`.
-- **Two Shooters firing at the same moment** could feel unfair. On paper the blobs arrive about 0.7 s apart. I try it by hand after task 1.
+- **Two Shooters firing at the same moment** could feel unfair. On paper the blobs arrive about 1.0 s apart. I try it by hand after task 1.
 - **The jump was only checked on paper.** A full jump from x −3.2 to −1.5 should land on the low platform. Task 1 measures it in Play Mode.
 
 ## Decisions made while planning
@@ -71,6 +71,7 @@
 |---|---|---|
 | What makes Room 2 different? | A gap in the floor | It's new and changes how you fight |
 | What does a fall cost? | 1 HP and back to the start | A mistake hurts but doesn't end the run |
-| What does the Chaser do at the gap? | It stops at the edge and waits | The gap becomes part of the fight |
+| What does the Chaser do at the gap? | First: it stops at the edge and waits. After playing task 2: it jumps over the gap to me, but not onto platforms | Waiting was too passive. The platforms stay a safe place |
+| How fast are the shots? | 3.5 instead of 5, in both rooms | The Chaser got harder, so the shots got easier to dodge |
 | Which enemies? | One Chaser and two Shooters | Harder than Room 1 but fair. Two Chasers on one edge could cost 2 HP at once |
 | What does part 2 of the painting show? | Sky and grass with a small house | Each part should add something new |

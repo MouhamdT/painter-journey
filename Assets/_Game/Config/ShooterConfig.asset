@@ -15,7 +15,7 @@ MonoBehaviour:
   maxHealth: 2
   firstShotDelay: 2
   fireInterval: 2
-  blobSpeed: 5
+  blobSpeed: 3.5
   blobSize: 0.4
   blobDamage: 1
   hitFlashDuration: 0.15

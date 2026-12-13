@@ -20,7 +20,7 @@ The Chaser is the close-range threat in Room01. It waits until you come near, th
 | Look | A 1 × 1 square in muted dark purple (#5A4A6A). Red (#D84A4A) during its hit flash |
 | Start | Standing on the floor at x = 6 (centre y = −3.5), still. The player starts 12 units away, so it notices the player once the player reaches x = 0 |
 | Waiting | Before it notices the player, it doesn't move at all |
-| Chasing | Once noticed, it chases until it dies. It never goes back to waiting, even if the player runs far away. It walks along the floor toward the player's x at 4 units/s. It never jumps |
+| Chasing | Once noticed, it chases until it dies. It never goes back to waiting, even if the player runs far away. It walks along the floor toward the player's x at 4 units/s. It never jumps in Room01. In a room with a gap it jumps across (room-02 spec) |
 | Player above it | When the player is on the platform (or in the air) right above it, it stands still under the player, within 0.1 units of the player's x, with no shaking |
 | Touching the player | It hurts the player for 1 HP, through the player's `Health.TakeDamage`. Then it stops for 1.0 s and can't hurt. After the pause, if it still touches the player, it hurts again at once. The player is never made invulnerable |
 | Hit by the brush | It flashes red for 0.15 s, loses 1 HP and keeps doing what it was doing (chasing or pausing). No knockback and no stagger |
@@ -82,7 +82,7 @@ How to measure:
 - Enemy B, the Shooter (enemy-type-b spec).
 - The door and "room clear" (room-clear-door spec).
 - More than one Chaser.
-- Jumping, flying, climbing onto the platform or turning at edges.
+- Flying and climbing onto the platform. Jumping over a gap came later, in the room-02 spec.
 - Knockback and stagger, on the Chaser or the player.
 - Player invulnerability after a hit (rejected in Session 1).
 - A Chaser health bar, or showing its facing.
