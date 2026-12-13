@@ -40,7 +40,7 @@ How to test damage: in Play Mode select Player, click the ⋮ menu on its Health
 10. While I hold D and the player runs right at 3 HP, when I choose "Take 1 damage", the player flashes red and keeps running at Linear Velocity x = 7, with no knockback and no slowdown.
 11. With the player at 3 HP, when I choose "Take 1 damage" twice within 0.15 s, HP drops to 1 (both hits count) and the player stays red until about 0.15 s after the second hit.
 12. During the 1.0 s after death, when I choose "Take 1 damage" or "Heal 1", nothing changes: HP stays 0 and Room01 still reloads once, about 1.0 s after the death.
-13. With the player at 2 HP, when I set Transform > Position Y to −12 in the Inspector, the player is back at x = −6 on the floor, HP still shows 2 with one dark pip, and Room01 does not reload.
+13. With the player at 2 HP, when I set Transform > Position Y to −12 in the Inspector, the player is back at x = −6 on the floor, HP shows 1 with two dark pips, and Room01 does not reload.
 14. With Play Mode stopped, when I set `maxHealth` to 5 on `Assets/_Game/Config/PlayerConfig.asset` and press Play, five full pips appear and HP shows 5. After the test I set it back to 3.
 15. With Play Mode stopped, when I set `restartDelay` to 3 and press Play, then take the player to 0 HP, Room01 reloads about 3 s after the death. After the test I set it back to 1.0.
 16. When I select Player and look at its components, and at the HUD and restart objects, none of them has a number field for HP, flash time or restart delay. Those numbers only appear on PlayerConfig.

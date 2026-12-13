@@ -2,7 +2,7 @@
 
 ## Goal
 
-The Ending closes the HA02 prototype. It shows the painting as far as the player has painted it (part 1 of 5), says the journey continues, and lets the player go back to the main menu or quit. It's the "end" half of "Main menu and ending" in the Backlog. In the full game, the Ending after the boss shows the finished painting (HLD win condition). In HA02 it shows the progress so far, as decided in Session 3.
+The Ending closes the HA02 prototype. It shows the painting as far as the player has painted it (parts 1 and 2 of 5 since the room-02 spec), says the journey continues, and lets the player go back to the main menu or quit. It's the "end" half of "Main menu and ending" in the Backlog. In the full game, the Ending after the boss shows the finished painting (HLD win condition). In HA02 it shows the progress so far, as decided in Session 3.
 
 ## Decisions
 
@@ -11,7 +11,7 @@ The Ending closes the HA02 prototype. It shows the painting as far as the player
 | Scene | `Assets/_Game/Scenes/Ending.unity`, the placeholder from the painting spec, filled in. Last in the build list |
 | Background | Plain dark (#1E1E1E) |
 | Title | "The journey continues…", white, about 64 px at 1920 × 1080, centred about 90 px from the top edge |
-| Painting | The framed painting, a little smaller than on the reveal screen so everything fits: 8 wide × 4.8 tall, centred at world (0, 0.8), 5 panels each 1.6 × 4.8, with the dark brown frame (#5A3E2B) 0.25 thick. Panel 1 shows the placeholder landscape (sky blue #7EC8E3 on top, grass green #6DBE5A on the bottom third). Panels 2 to 5 are grey (#6A6A6A). It doesn't animate |
+| Painting | The framed painting, a little smaller than on the reveal screen so everything fits: 8 wide × 4.8 tall, centred at world (0, 0.8), 5 panels each 1.6 × 4.8, with the dark brown frame (#5A3E2B) 0.25 thick. Panel 1 shows the placeholder landscape (sky blue #7EC8E3 on top, grass green #6DBE5A on the bottom third). Panel 2 shows the house once Room02 is cleared (room-02 spec). The other panels are grey (#6A6A6A). It doesn't animate |
 | Progress text | "1 of 5 parts painted", light grey (#BBBBBB), about 36 px, centred just under the painting (about 230 px below the screen centre). The first number is the last cleared room (room-02 spec), so the full game now says "2 of 5". Opened on its own, the screen uses `revealedPart`. The second number is `totalParts` |
 | Buttons | "Main Menu" (centre about 300 px below the screen centre) and "Quit" (about 390 px below), each about 300 × 64 px, centred, styled exactly like the main menu's: grey with white text, yellow (#F2D27A) with dark text when selected or hovered |
 | Keyboard and mouse | Main Menu is selected when the screen opens. W/S and ↑/↓ move the selection, and Enter presses it. Hovering selects and clicking presses |
@@ -30,8 +30,8 @@ To start here quickly, open `Assets/_Game/Scenes/Ending.unity` and press Play, o
 5. With the Ending open, when I click Main Menu with the mouse, the MainMenu scene loads.
 6. In the Editor, when I select Quit and press Enter (or click it), Play Mode stops.
 7. With the Ending open, when I press A, D, Space, J or Esc, nothing happens.
-8. When I play the whole game from MainMenu (Start, kill both enemies, go through the door, watch the reveal, press Space), I arrive at the Ending, and Main Menu brings me back to the start, where Start begins a fresh Room01.
-9. With Play Mode stopped, when I set `revealedPart` to 2 on `Assets/_Game/Config/PaintingConfig.asset` and press Play in Ending, the text reads "2 of 5 parts painted". After the test I set it back to 1. (This only checks that the text comes from the config. Which panels are coloured doesn't need to follow it in HA02.)
+8. When I play the whole game from MainMenu (Start, clear Room01, watch the reveal, press Space, then the same for Room02), I arrive at the Ending, and Main Menu brings me back to the start, where Start begins a fresh Room01.
+9. With Play Mode stopped, when I set `revealedPart` to 2 on `Assets/_Game/Config/PaintingConfig.asset` and press Play in Ending, the text reads "2 of 5 parts painted" and panels 1 and 2 are in colour. After the test I set it back to 1.
 10. When I resize the Game view to another 16:9 size (for example 1280 × 720), the title, painting, text and buttons stay centred and don't overlap.
 11. During all the checks above, the Console shows no errors or warnings, and all checks in the earlier specs still pass.
 
@@ -40,11 +40,11 @@ To start here quickly, open `Assets/_Game/Scenes/Ending.unity` and press Play, o
 - **Pressing Enter twice quickly on Main Menu:** the menu loads once and waits for a new press. Room01 doesn't start.
 - **Space or Enter still held from the painting screen when the Ending loads:** a held key doesn't press a button. Only a new press does.
 - **Hovering one button while the other is selected by keyboard:** the hovered one becomes selected, and only one is yellow.
-- **Playing again after the Ending:** the new run starts fresh (3 HP, both enemies, a closed door), and the reveal and Ending show part 1 again.
+- **Playing again after the Ending:** the new run starts fresh (3 HP, both enemies, a closed door), the first reveal shows only part 1 again, and the Ending shows the parts of the new run.
 
 ## Examples
 
-- Before: the reveal screen showing its prompt. I do: press Space. After: the Ending, with panel 1 coloured and "1 of 5 parts painted".
+- Before: the reveal screen after Room02, showing its prompt. I do: press Space. After: the Ending, with panels 1 and 2 coloured and "2 of 5 parts painted".
 - Before: the Ending. I do: press Enter. After: back at the main menu.
 - Before: the Ending. I do: press ↓ then Enter. After: in the Editor, Play Mode stops.
 

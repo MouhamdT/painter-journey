@@ -153,6 +153,59 @@ IEnumerator Run()
         !oldBody && Scene() == "Room02" && Near(waited, 1f, 0.1f) && newHp.Current == 3 && All<Chaser>().Count == 1 && All<Shooter>().Count == 2 && !Comp<Door>().GetComponent<SpriteRenderer>().enabled,
         $"scene {Scene()} after {waited:F2} s, HP {newHp.Current}, {All<Chaser>().Count + All<Shooter>().Count} enemies");
 
+    // C16: the damage of a fall comes from the config. A copy is used, so the asset never changes.
+    yield return Fresh();
+    var strong = Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<PlayerConfig>("Assets/_Game/Config/PlayerConfig.asset"));
+    strong.fallDamage = 2;
+    var link = new UnityEditor.SerializedObject(body.GetComponent<PlayerController>());
+    link.FindProperty("config").objectReferenceValue = strong;
+    link.ApplyModifiedPropertiesWithoutUndo();
+    yield return FallIn(t => took = t);
+    yield return Frames(2);
+    Check("C16: with fallDamage 2, a fall at 3 HP leaves 1 HP", hp.Current == 1, $"HP {hp.Current}");
+
+    // Edge case: a fall while the red flash of another hit is running
+    yield return Fresh();
+    ShootersOff();
+    foreach (var c in All<Chaser>()) c.enabled = false;
+    Place(-3.5f, -9.8f);
+    hp.TakeDamage(1);
+    float hit = Time.time;
+    yield return Until(() => body.position.y > -4f, 1f);
+    float fell = Time.time;
+    look = body.GetComponent<SpriteRenderer>();
+    yield return Until(() => Time.time > hit + 0.18f, 1f);
+    red = look.color.r > 0.8f && look.color.g < 0.4f;
+    Check("Edge: a fall during the red flash counts too, and the flash starts again", hp.Current == 1 && fell - hit < 0.15f && red, $"HP {hp.Current}, fell {fell - hit:F2} s after the hit, still red {red}");
+
+    // Edge case: dead while falling
+    yield return Fresh();
+    ShootersOff();
+    Place(-3.5f, -6f);
+    hp.TakeDamage(99);
+    yield return Wait(0.6f);
+    Check("Edge: a player who dies while falling stays where it is", hp.IsDead && Near(body.position.y, -6f, 0.1f), $"HP {hp.Current} at {At(body.position)}");
+
+    // Edge case: the last enemy dies while the player is falling
+    yield return Fresh();
+    var glowing = Comp<Door>().GetComponent<SpriteRenderer>();
+    All<Chaser>()[0].GetComponent<Health>().TakeDamage(99);
+    foreach (var s in All<Shooter>()) { if (s.transform.position.x > 5f) s.GetComponent<Health>().TakeDamage(99); }
+    Place(-3.5f, -7f);
+    foreach (var s in All<Shooter>()) s.GetComponent<Health>().TakeDamage(99);
+    yield return Wait(0.8f);
+    Check("Edge: the last enemy dies during a fall: 1 HP less, and the door opens", hp.Current == 2 && Near(body.position.x, -9f, 0.02f) && glowing.enabled, $"HP {hp.Current} at {At(body.position)}, glow {glowing.enabled}");
+
+    // Edge case: the Chaser stands on the start position when the player comes back
+    yield return Fresh();
+    ShootersOff();
+    var waiting = Comp<Chaser>().GetComponent<Rigidbody2D>();
+    waiting.position = new Vector2(-9f, -3.5f);
+    waiting.transform.position = new Vector3(-9f, -3.5f, 0f);
+    Place(-3.5f, -9.8f);
+    yield return Wait(0.4f);
+    Check("Edge: coming back onto the Chaser costs the fall and one touch", hp.Current == 1, $"HP {hp.Current}, player at {At(body.position)}, Chaser at {At(waiting.position)}");
+
     // C7: the Chaser walks to the edge, waits 0.4 s, jumps the gap and keeps chasing
     yield return Fresh();
     ShootersOff();
@@ -203,6 +256,34 @@ IEnumerator Run()
     Place(-3.6f, -2f);
     yield return Until(() => legs.position.x <= -5.49f, 5f);
     Check("Edge: a touch in the air costs 1 HP and doesn't stop the jump", hp.Current == 2 && Near(legs.position.x, -5.5f, 0.1f) && Near(legs.position.y, -3.5f, 0.1f), $"HP {hp.Current}, Chaser at {At(legs.position)}");
+
+    // Edge case: the Chaser is killed in the air
+    yield return Fresh();
+    ShootersOff();
+    legs = Comp<Chaser>().GetComponent<Rigidbody2D>();
+    var flier = legs.GetComponent<Health>();
+    Place(-1f, -3.25f);
+    yield return Wait(0.1f);
+    Place(-10f, -3.25f);
+    yield return Until(() => legs.position.y > -2.5f, 4f);
+    float killedAt = legs.position.y;
+    flier.TakeDamage(99);
+    yield return Frames(2);
+    Check("Edge: a Chaser killed in the air disappears there", killedAt > -2.5f && flier.IsDead && !flier.gameObject.activeSelf, $"killed at y {killedAt:F2}, still there {flier.gameObject.activeSelf}");
+
+    // Example 1: jumping over the Chaser while it stands at its edge
+    yield return Fresh();
+    ShootersOff();
+    legs = Comp<Chaser>().GetComponent<Rigidbody2D>();
+    Place(-1f, -3.25f);
+    yield return Wait(0.1f);
+    Place(-5f, -3.25f);
+    yield return Until(() => legs.position.x <= -1.49f, 4f);
+    Hold(Key.D); Hold(Key.Space);
+    yield return Wait(0.3f);
+    yield return Until(() => Mathf.Abs(body.linearVelocity.y) < 0.01f || body.position.y < -4.5f, 2f);
+    Check("Example 1: I can jump over the Chaser at its edge, onto the low platform", hp.Current == 3 && Near(body.position.y, -0.75f, 0.05f), $"HP {hp.Current} at {At(body.position)}");
+    ReleaseAll();
 
     // C10: blobs that fly down into the gap disappear below the screen
     yield return Fresh();

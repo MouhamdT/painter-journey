@@ -18,7 +18,7 @@ Every feature goes through these four steps, in this order. One feature, one bra
 | 3. Review | /review-feature <feature> | Findings, must-fix first. It changes nothing | I choose what gets fixed |
 | 4. Pull request | /open-pr <feature> | A title and description to paste on GitHub | I read the diff and merge |
 
-- Start a new session for each step. The files carry the decisions, not the chat.
+- Planning and building can share one session. The review always runs in a fresh subagent or a new session, so the code is never reviewed by the chat that wrote it. The files carry the decisions, not the chat.
 - /playtest <feature> checks a feature in Play Mode. Steps 2 and 3 both use it. Its checks stay in .claude/skills/playtest/checks/.
 - Never build on main.
 - Fixes also go through /implement-feature: the review findings I choose, on the same branch, or a bug, on its own branch task/<bug>. First a check that fails because of the problem, then the fix, then my commit, then /review-feature again.
