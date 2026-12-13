@@ -1,4 +1,4 @@
-// The whole game: MainMenu, Room01, Room02 and Room03 with the painting after each one, Ending,
+// The whole game: MainMenu, Room01 to Room04 with the painting after each one, Ending,
 // and back to a new run.
 // Run it from MainMenu. Every expected number comes from the specs in Docs/Specs/.
 bool Shows(string words)
@@ -141,12 +141,30 @@ IEnumerator Run()
     yield return Wait(2.3f);
     Check("Reveal: the third one says \"Part 3 of 5\"", Shows("Part 3 of 5"), "found " + Shows("Part 3 of 5"));
     Check("Reveal: parts 1 to 3 are in colour", Parts() == "1 2 3", "parts " + Parts());
+    Hold(Key.Space);
+    yield return Until(() => Scene() != "PaintingReveal", 5f);
+    Check("Reveal: Space after the third wipe loads Room04", Scene() == "Room04", "scene " + Scene());
+
+    // Room 4: the dark itself is checked in room-04
+    yield return Wait(0.3f);
+    body = Comp<PlayerController>().GetComponent<Rigidbody2D>();
+    hp = body.GetComponent<Health>();
+    Check("Room 4: starts with 3 HP, and the held Space doesn't jump", hp.Current == 3 && Near(body.position.y, -3.25f, 0.02f), $"HP {hp.Current}, y {body.position.y:F2}");
+    Release(Key.Space);
+    KillAll();
+    Hold(Key.D);
+    yield return Until(() => Scene() == "PaintingReveal", 6f);
+    ReleaseAll();
+    Check("Room 4: through the door to the painting", Scene() == "PaintingReveal", "scene " + Scene());
+    yield return Wait(2.3f);
+    Check("Reveal: the fourth one says \"Part 4 of 5\"", Shows("Part 4 of 5"), "found " + Shows("Part 4 of 5"));
+    Check("Reveal: parts 1 to 4 are in colour", Parts() == "1 2 3 4", "parts " + Parts());
     yield return Tap(Key.Space);
     yield return Until(() => Scene() == "Ending", 5f);
-    Check("Reveal: Space after the third wipe loads Ending", Scene() == "Ending", "scene " + Scene());
+    Check("Reveal: Space after the fourth wipe loads Ending", Scene() == "Ending", "scene " + Scene());
     yield return Wait(0.5f);
-    Check("Ending: shows \"3 of 5 parts painted\"", Shows("3 of 5 parts painted"), "found " + Shows("3 of 5 parts painted"));
-    Check("Ending: parts 1 to 3 are in colour", Parts() == "1 2 3", "parts " + Parts());
+    Check("Ending: shows \"4 of 5 parts painted\"", Shows("4 of 5 parts painted"), "found " + Shows("4 of 5 parts painted"));
+    Check("Ending: parts 1 to 4 are in colour", Parts() == "1 2 3 4", "parts " + Parts());
 
     // A new run starts over
     yield return Tap(Key.Enter);

@@ -28,10 +28,10 @@ Room 3 turns the fight upwards. The door is high above the floor, and the only w
 | Jumping from a platform | The player keeps the platform's speed until it lands, so a jump straight up comes down on the same spot, unless the platform stopped or turned in the meantime |
 | Platforms and shots | Blobs fly through platforms and ledges, as in Rooms 1 and 2 |
 | Room clear | All three enemies dead, in any order. Then the door opens after 0.5 s |
-| Order of screens | ... → Room02 → painting (part 2) → Room03 → painting (part 3) → Ending |
+| Order of screens | ... → Room02 → painting (part 2) → Room03 → painting (part 3) → Ending. Since the room-04 spec, Room04 comes before the Ending |
 | HP and death | As in Room 2: 3 HP at the start, and death restarts Room03 |
 | Painting, part 3 | Sky and grass as in the other parts, and a tree from simple shapes: a brown trunk (#6B4A2F), a dark green crown (#3E8E41) and three red apples (#D8483A) |
-| Ending | Parts 1 to 3 in colour and "3 of 5 parts painted" |
+| Ending | Every painted part in colour and the number of parts, "4 of 5" since the room-04 spec |
 
 ## Acceptance criteria
 
@@ -53,7 +53,7 @@ To start here quickly, open `Assets/_Game/Scenes/Room03.unity` and press Play.
 14. With only two of the three enemies dead, when I wait 2 s, the door stays closed. 0.5 s after the last one dies, it opens.
 15. When I finish Room02 and press Space after the wipe, Room03 loads.
 16. When I finish Room03, the painting shows parts 1 and 2 in colour, wipes part 3 in 1.5 s and says "Part 3 of 5". Part 3 has a tree.
-17. When I press Space after that wipe, the Ending shows parts 1 to 3 in colour and "3 of 5 parts painted".
+17. When I press Space after that wipe, Room04 loads (room-04 spec). Before Room 4 existed, the Ending came here with "3 of 5 parts painted".
 18. With Play Mode stopped, when I set `platformSpeed` to 1 on `RoomConfig.asset` and press Play, the platforms move at 1 unit/s. After the test I set it back to 3.
 19. When I play Room01 and Room02, everything behaves as before.
 20. During all the checks above, the Console shows no errors or warnings.

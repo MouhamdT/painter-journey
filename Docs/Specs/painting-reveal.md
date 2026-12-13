@@ -23,7 +23,7 @@ After clearing Room01, the player sees their painting with one more part painted
 | Text | When the wipe ends, "Part 1 of 5" appears centred under the painting (white, y ≈ −3.3), and "Press Space to continue" appears below it (light grey #BBBBBB, smaller, y ≈ −4.2) |
 | Continuing | After the prompt appears, a new press of Space (the `Jump` action) loads the next room, or the Ending scene after the last room (room-02 spec). Space during the wipe does nothing, and Space held since before the prompt doesn't count until it's pressed again |
 | Ending scene | This spec creates `Assets/_Game/Scenes/Ending.unity` as a placeholder (camera and plain dark background only). The ending spec fills it in |
-| Build list | Room01, Room02 and Room03 (added by their own specs), PaintingReveal, Ending, in that order. MainMenu is added at the top by its own spec |
+| Build list | Room01 to Room04 (Room02, Room03 and Room04 are added by their own specs), PaintingReveal, Ending, in that order. MainMenu is added at the top by its own spec |
 
 ## Acceptance criteria
 
@@ -37,7 +37,7 @@ To start here quickly, open `Assets/_Game/Scenes/PaintingReveal.unity` directly 
 6. After the prompt appears, when I press Space, Room02 loads, because part 1 belongs to Room01. After the last room's part, the Ending loads instead.
 7. With Space held down from the start of the scene, when the prompt appears, nothing loads. Only releasing and pressing Space again loads Room02.
 8. With all of Room01 played (both enemies killed and the door touched), when PaintingReveal loads, the same reveal plays from the start.
-9. When I open File > Build Profiles > Scene List, the order is MainMenu, Room01, Room02, Room03, PaintingReveal, Ending.
+9. When I open File > Build Profiles > Scene List, the order is MainMenu, Room01, Room02, Room03, Room04, PaintingReveal, Ending.
 10. With Play Mode stopped, when I set `wipeDuration` to 4 on `Assets/_Game/Config/PaintingConfig.asset` and press Play in PaintingReveal, the wipe takes about 4 s. After the test I set it back to 1.5.
 11. When I look at the painting components in the Inspector, there are no number fields for the part, the count or the timings. They only appear on PaintingConfig.
 12. During all the checks above, the Console shows no errors or warnings, and all checks in the earlier specs still pass.
@@ -59,7 +59,7 @@ To start here quickly, open `Assets/_Game/Scenes/PaintingReveal.unity` directly 
 ## Out of scope
 
 - The real painting art (HA04, AI art).
-- Revealing parts 2 to 5. Part 2 and the progress between rooms came later, in the room-02 spec, and part 3 in the room-03 spec.
+- Revealing parts 2 to 5. Part 2 and the progress between rooms came later, in the room-02 spec, part 3 in the room-03 spec and part 4 in the room-04 spec.
 - Music and sound on this screen (HA04).
 - Fades between scenes, particles and camera moves.
 - Clicking with the mouse to continue.

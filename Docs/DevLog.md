@@ -755,6 +755,41 @@ I played Room 2 after the tasks and asked for changes when something felt wrong:
 * A jump that loses the platform's speed. A jump straight up would miss the platform.
 
 **How I verified it:**
-The AI ran the Room 3 checks in Play Mode, including the whole climb with real key presses, then the full game and the older Room 2 and double Enter checks. All of them passed with an empty Console. The Windows build hasn't been tested with Room 3.
+I played Room 3 and the whole game myself before the commit. The climb and the shots felt good, so I changed nothing. The AI ran the Room 3 checks in Play Mode, including the whole climb with real key presses, then the full game and the older Room 2 and double Enter checks. All of them passed with an empty Console. The Windows build hasn't been tested with Room 3.
 
 **Time spent:** About 30 minutes
+
+## 2026-12-13 · Session 22 · Room 4, the dark (HA03)
+
+**Goal:** Build Room 4, the last room before the boss. It's almost black, and the light around the painter grows with every enemy that dies. It paints part 4 of the painting.
+
+**Model:** Claude Opus 5.5 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Continue with the next room, with ideas that fit the concept of the game (from Session 21).
+* Approve the plan for the dark room.
+
+**What the AI produced:**
+* A quick test of the darkness in Play Mode before the plan, then a spec and a plan, which I approved.
+* The Room04 scene, DarkRoom.cs, and DarkRoomConfig with all the numbers of the light.
+* An event in RoomClear.cs that tells how many enemies are dead.
+* A material that glows in the dark, for the enemies' eyes and the shots.
+* A pond with a duck in part 4 of the painting.
+* A playtest for Room 4 (31 checks) that also measures the brightness of real pixels, and a core loop check that plays all four rooms (35 checks).
+
+**Accepted:**
+* The last kill lights up the whole room. It shows the idea of the game: the painter brings the light back.
+* Everything that can hurt the player glows, so the dark stays fair.
+
+**Changed (and why):**
+* The distance where the light has full brightness became a number in the config. The plan had it only as a text.
+* The grey background is a sprite in this room. In the other rooms it's the camera's background color, which ignores light.
+
+**Rejected (and why):**
+* A gap in the floor, because a hole that you can't see would be unfair.
+* Two Chasers, because they could cost 2 HP at once.
+
+**How I verified it:**
+The AI ran the Room 4 checks, the full game and the older checks for Rooms 2 and 3 and the double Enter in Play Mode. All of them passed with an empty Console. A separate AI review found no bugs. It found three things that no check covered, so the AI added those checks, and they passed too. The Windows build hasn't been tested with Room 4.
+
+**Time spent:** About 55 minutes
