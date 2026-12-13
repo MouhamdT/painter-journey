@@ -6,10 +6,10 @@ namespace PainterJourney.UI
 {
     /// <summary>
     /// The main menu's two actions, hooked to the Start and Quit buttons' OnClick in the
-    /// Inspector. Start loads a fresh Room01. It ignores presses for a short time after the
-    /// menu opens (MenuConfig.startDelay), so a quick double Enter on the Ending stops here.
-    /// Quit closes the build, and in the Editor it stops Play Mode so it can be tested. The
-    /// EventSystem in the scene handles the selection, the keyboard and the mouse.
+    /// Inspector. Start loads a fresh Room01. Quit closes the build, and in the Editor it
+    /// stops Play Mode so it can be tested. Both ignore presses for a short time after the menu
+    /// opens (MenuConfig.startDelay), so a quick double Enter or double click on the Ending
+    /// stops here. The EventSystem in the scene handles the selection, the keyboard and the mouse.
     /// </summary>
     public class MainMenu : MonoBehaviour
     {
@@ -44,7 +44,8 @@ namespace PainterJourney.UI
 
         public void QuitGame()
         {
-            if (isLeaving)
+            // The same as Start: the Ending's Main Menu button is where Quit opens.
+            if (!isReady || isLeaving)
             {
                 return;
             }

@@ -648,7 +648,7 @@ I read the Workflow section in CLAUDE.md in the pull request and explained the f
 
 ## 2026-12-13 · Session 19 · Fix: double Enter on the Ending (HA03)
 
-**Goal:** Pressing Enter twice quickly on the Ending opened the main menu and then started Room01. The menu should open and wait for a new press.
+**Goal:** Pressing Enter twice quickly on the Ending opened the main menu and then started Room01. The menu should open and wait for a new press. The review then found the same problem with the mouse: a double click on Main Menu closed the game.
 
 **Model:** Claude Opus 5.5 (Claude Code desktop app)
 
@@ -656,12 +656,14 @@ I read the Workflow section in CLAUDE.md in the pull request and explained the f
 * Fix the double Enter bug with /implement-feature: first a check that fails, then the fix.
 * Use a pause of 0.3 s, stored in a new config asset.
 * Let the core loop check wait 0.5 s before its first Enter.
+* Fix two review findings: the double click that closes the game, and the checks that repeated the same press speed.
 
 **What the AI produced:**
-* A new playtest check, double-enter. It failed at all five press speeds before the fix.
+* A new playtest check, double-enter. It failed at all three press speeds before the fix.
 * A change in MainMenu.cs: Start ignores presses for the first 0.3 s after the menu opens.
 * MenuConfig.cs and MenuConfig.asset for that number, linked in the MainMenu scene.
 * The pause added to the main menu and Ending specs.
+* After the review: Quit has the same 0.3 s pause as Start, with a double-click check that failed before this fix.
 
 **Accepted:**
 * The short pause. The second press reached the menu as a normal new press, so only time can tell the two apart.
@@ -669,12 +671,13 @@ I read the Workflow section in CLAUDE.md in the pull request and explained the f
 
 **Changed (and why):**
 * The core loop check failed after the fix. It pressed Enter about 0.13 s after the menu opened, inside the new pause. The game was right, so only the check's first wait was changed.
+* The first version of the double-enter check listed five press speeds, but the three fastest all measured about 0.17 s, the time the menu takes to load. Only one of them was kept.
 
 **Rejected (and why):**
 * A constant in MainMenu.cs, because the number belongs in a config.
 * Using the pause only when the menu opens from the Ending, because it needs extra code to pass that between scenes.
 
 **How I verified it:**
-I went through the code changes and tried the fix myself in Play Mode: a fast double Enter on the Ending now stays on the menu. The AI ran the new check in Play Mode before and after the fix: double presses at different speeds, then a normal press that still starts the game. It also played the full loop from the menu to the Ending. Both passed at the end with an empty Console.
+I went through the code changes and tried the fix myself in Play Mode: a fast double Enter on the Ending now stays on the menu. After the review fixes I tried the double click too, and the menu stayed open. The AI ran the new check in Play Mode before and after the fix: double presses at different speeds, then a normal press that still starts the game. It also played the full loop from the menu to the Ending. Both passed at the end with an empty Console. After the review fixes, the AI ran both again with the new double-click check, and checked that Quit still works after the pause. Everything passed.
 
-**Time spent:** About 10 minutes
+**Time spent:** About 20 minutes
