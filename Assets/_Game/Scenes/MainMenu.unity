@@ -949,6 +949,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3db5f3e72c75c4c63aea5806f86549d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PainterJourney.UI.MainMenu
+  config: {fileID: 11400000, guid: 8ad77f928508d438789e6eee7e6a0aef, type: 2}
 --- !u!4 &1163077668
 Transform:
   m_ObjectHideFlags: 0

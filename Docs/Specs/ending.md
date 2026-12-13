@@ -37,7 +37,7 @@ To start here quickly, open `Assets/_Game/Scenes/Ending.unity` and press Play, o
 
 ## Edge cases
 
-- **Pressing Enter twice quickly on Main Menu:** the menu loads once.
+- **Pressing Enter twice quickly on Main Menu:** the menu loads once and waits for a new press. Room01 doesn't start.
 - **Space or Enter still held from the painting screen when the Ending loads:** a held key doesn't press a button. Only a new press does.
 - **Hovering one button while the other is selected by keyboard:** the hovered one becomes selected, and only one is yellow.
 - **Playing again after the Ending:** the new run starts fresh (3 HP, both enemies, a closed door), and the reveal and Ending show part 1 again.
