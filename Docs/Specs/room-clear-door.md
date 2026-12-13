@@ -19,7 +19,7 @@ When both enemies in Room01 are dead, the room is clear: a door in the right wal
 | Leaving | The moment the player touches the glowing doorway, the PaintingReveal scene loads |
 | Blobs | Blobs disappear at the doorway, closed or open (it counts as a room boundary), so they never fly out of the room |
 | PaintingReveal scene | This spec creates `Assets/_Game/Scenes/PaintingReveal.unity` as a placeholder: the camera and a plain dark background, with nothing else. The painting-reveal spec fills it in |
-| Build list | Room01 first, then PaintingReveal. MainMenu and Ending are added by their own specs |
+| Build list | Room01 first, then PaintingReveal. MainMenu, Room02 and Ending are added by their own specs |
 | Restart | If the player dies at any time, the room reload brings back both enemies and a closed door |
 
 ## Acceptance criteria
@@ -35,7 +35,7 @@ To kill enemies quickly for a check, select the enemy in Play Mode and use "Take
 7. With the player pressed against the closed door and one enemy left, when I kill that enemy (through the Inspector), PaintingReveal loads about 0.5 s later, as soon as the door opens, without me moving.
 8. With the door open, when the player dies (with "Take 1 damage") and Room01 reloads, the door is closed again and both enemies are back.
 9. With a blob flying toward the door (closed), when it reaches the door, the blob disappears.
-10. When I open File > Build Profiles > Scene List, Room01 is first and PaintingReveal is second.
+10. When I open File > Build Profiles > Scene List, Room01 comes right after MainMenu, and PaintingReveal comes after the rooms.
 11. With Play Mode stopped, when I set `doorOpenDelay` to 2 on `Assets/_Game/Config/RoomConfig.asset`, press Play and kill both enemies, the door opens about 2 s after the last kill. After the test I set it back to 0.5.
 12. When I look at the door and room-clear components in the Inspector, there are no number fields for the delay. It only appears on RoomConfig.
 13. During all the checks above, the Console shows no errors or warnings, and all checks in the earlier specs still pass.

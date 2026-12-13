@@ -681,3 +681,45 @@ I read the Workflow section in CLAUDE.md in the pull request and explained the f
 I went through the code changes and tried the fix myself in Play Mode: a fast double Enter on the Ending now stays on the menu. After the review fixes I tried the double click too, and the menu stayed open. The AI ran the new check in Play Mode before and after the fix: double presses at different speeds, then a normal press that still starts the game. It also played the full loop from the menu to the Ending. Both passed at the end with an empty Console. After the review fixes, the AI ran both again with the new double-click check, and checked that Quit still works after the pause. Everything passed.
 
 **Time spent:** About 20 minutes
+
+## 2026-12-13 · Session 20 · Room 2, the gap (HA03)
+
+**Goal:** Build Room 2 as the first full feature with the new workflow: plan, implement, review, pull request. The room has a gap in the floor and paints part 2 of the painting.
+
+**Model:** Claude Opus 5.5 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Plan Room 2 with a gap in the floor, one Chaser and two Shooters. A fall costs 1 HP.
+* After playing it: let the Chaser jump over the gap to reach me, and slow down the shots.
+* After playing it again: the enemies are too close together, so make the room bigger.
+* Connect the rooms, and add something new to part 2 of the painting.
+* Use subagents for the separate steps, so I don't have to open a new chat each time.
+
+**What the AI produced:**
+* A spec and a plan for Room 2, built in six tasks with a commit after each one or two.
+* The Room02 scene, fall damage, and a Chaser that waits 0.4 s at the edge and then jumps across.
+* RunProgress, which remembers the last cleared room, and a list of rooms in RoomConfig.
+* A small house in part 2 of the painting.
+* A playtest for Room 2 (35 checks), and a core loop check that now plays both rooms (25 checks).
+* A review by a separate subagent. It found no bugs in the game code, but outdated lines in the older specs and some cases without a saved check. Both were fixed.
+
+**Accepted:**
+* Starting every room with full health, because each room starts fresh.
+* One painting screen for all rooms. It shows the part of the room that was just cleared.
+
+**Changed (and why):**
+* The Chaser first stopped at the edge and waited. I changed it to jump, because waiting was too passive.
+* The shots went from 5 to 3.5 units per second, because the Chaser got harder.
+* The room went from 16 to 22 units wide. The two Shooters and the Chaser were in one tight corner.
+* The jump code first broke Room 1, where there is no gap. The core loop check found it, and it was fixed before the commit.
+* The HLD now says the rooms look scary and the painter is colorful, and /open-pr no longer adds checkboxes.
+* CLAUDE.md said every step needs a new session. Now only the review does, because that is how I really work.
+
+**Rejected (and why):**
+* A Chaser that also jumps onto platforms. There would be no safe place left.
+* A camera that follows the player. Shots could come from outside the screen.
+
+**How I verified it:**
+I played Room 2 after the tasks and asked for changes when something felt wrong: the Chaser, the shot speed and the size of the room. The AI ran the Room 2 checks, the full game from the menu to the Ending, and the older double Enter check in Play Mode. All of them passed with an empty Console. The Windows build hasn't been tested with Room 2.
+
+**Time spent:** About 1 hour

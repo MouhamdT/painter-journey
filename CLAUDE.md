@@ -18,7 +18,7 @@ Every feature goes through these four steps, in this order. One feature, one bra
 | 3. Review | /review-feature <feature> | Findings, must-fix first. It changes nothing | I choose what gets fixed |
 | 4. Pull request | /open-pr <feature> | A title and description to paste on GitHub | I read the diff and merge |
 
-- Start a new session for each step. The files carry the decisions, not the chat.
+- Planning and building can share one session. The review always runs in a fresh subagent or a new session, so the code is never reviewed by the chat that wrote it. The files carry the decisions, not the chat.
 - /playtest <feature> checks a feature in Play Mode. Steps 2 and 3 both use it. Its checks stay in .claude/skills/playtest/checks/.
 - Never build on main.
 - Fixes also go through /implement-feature: the review findings I choose, on the same branch, or a bug, on its own branch task/<bug>. First a check that fails because of the problem, then the fix, then my commit, then /review-feature again.
@@ -29,7 +29,7 @@ Every feature goes through these four steps, in this order. One feature, one bra
 - Every gameplay number (speed, jump force, damage, HP, enemy stats) lives in a ScriptableObject config in Assets/_Game/Config/. No tuning numbers in [SerializeField] fields on MonoBehaviours.
 - Health.cs is the only place HP changes: TakeDamage(int) and Heal(int). The player and the enemies both use it.
 - Game code never references UI. UI listens to events such as Health.Changed.
-- One scene per screen: MainMenu, Room01, PaintingReveal, Ending, all in Assets/_Game/Scenes/ and in the build list in that order.
+- One scene per screen: MainMenu, Room01, Room02, PaintingReveal, Ending, all in Assets/_Game/Scenes/ and in the build list in that order.
 - Input goes through Assets/Settings/InputSystem_Actions.inputactions, with actions for Move (A/D), Jump (Space), Attack (J) and Pause (Esc). Pause is only a binding in HA02: no pause menu yet.
 
 ## Conventions

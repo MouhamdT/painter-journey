@@ -8,7 +8,8 @@ namespace PainterJourney.Player
     /// Runs left and right and jumps. Instant start and stop, full air control,
     /// a jump that can be cut short by releasing Space, and no sticking to walls.
     /// Listens to its Health: a short red flash on a hit, and at 0 HP it turns dark,
-    /// freezes in place and ignores input. All numbers come from PlayerConfig.
+    /// freezes in place and ignores input. Falling out of the room costs HP and puts it back
+    /// at the start. All numbers come from PlayerConfig.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(SpriteRenderer))]
@@ -101,7 +102,9 @@ namespace PainterJourney.Player
 
             if (transform.position.y < config.fallResetY)
             {
+                // Back at the start first, so a fall that kills shows the dead player there.
                 ResetToStart();
+                health.TakeDamage(config.fallDamage);
                 return;
             }
 

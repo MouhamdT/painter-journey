@@ -22,6 +22,6 @@
 
 **Must have features:** Main menu and ending, move/jump/attack, health and restart, two enemy types, 4 rooms, painting reveal after each room, boss room, sound and music.
 
-**Look and sound:** Simple 2D art. The world starts dull and grey, and the painting is the most colorful thing in the game. Calm music between rooms and faster music in fights.
+**Look and sound:** Simple 2D art. The rooms are dark and grey with a scary, horror feel. The painter and the painting are the colorful things in the game. Calm music between rooms and faster music in fights.
 
 **Out of scope:** Brush powers, more than 4 rooms plus the boss, multiplayer, story dialogue.

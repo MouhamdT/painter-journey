@@ -29,6 +29,10 @@ namespace PainterJourney.Player
         [Min(1)]
         public int maxHealth = 3;
 
+        [Tooltip("HP lost when the player falls below fallResetY, for example into a gap.")]
+        [Min(0)]
+        public int fallDamage = 1;
+
         [Tooltip("Seconds the player stays red after a hit that doesn't kill it.")]
         [Min(0f)]
         public float hitFlashDuration = 0.15f;

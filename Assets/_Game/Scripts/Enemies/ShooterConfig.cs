@@ -23,7 +23,7 @@ namespace PainterJourney.Enemies
 
         [Tooltip("Units per second, in a straight line toward where the player was at the moment of firing.")]
         [Min(0f)]
-        public float blobSpeed = 5f;
+        public float blobSpeed = 3.5f;
 
         [Tooltip("Width and height of a blob in units.")]
         [Min(0.01f)]

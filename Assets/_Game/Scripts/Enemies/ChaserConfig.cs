@@ -20,6 +20,14 @@ namespace PainterJourney.Enemies
         [Min(0f)]
         public float noticeRange = 6f;
 
+        [Tooltip("Seconds it stands still at the edge of a gap before it jumps, as a warning.")]
+        [Min(0f)]
+        public float jumpWarning = 0.4f;
+
+        [Tooltip("How many units its feet rise in the middle of a jump over a gap. It crosses at moveSpeed.")]
+        [Min(0f)]
+        public float jumpHeight = 1.5f;
+
         [Tooltip("Damage to the player per touch.")]
         [Min(1)]
         public int contactDamage = 1;

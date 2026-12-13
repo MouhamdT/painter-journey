@@ -14,7 +14,7 @@ These are the values from the interview. All the numbers in the first table live
 | `jumpHeight` | 3.5 | Units the feet rise with Space held. The code works out the take-off speed from this (about 14.3 units/s) |
 | `gravityScale` | 3 | Applied to the player's Rigidbody2D. With Unity's default gravity of 9.81 this gives 29.43 units/s² |
 | `jumpCutMultiplier` | 0.65 | Upward speed × 0.65 when Space is released while rising. A tap gives about 1.5 units |
-| `fallResetY` | −10 | Below this y the player is put back at its start position |
+| `fallResetY` | −10 | Below this y the player is put back at its start position. Since Room 2 it also costs HP (room-02 spec) |
 
 | Scene layout (Room01) | Position and size, in world units |
 |---|---|
@@ -75,7 +75,7 @@ How to measure in Play Mode:
 - **Space pressed while touching a wall but not the ground:** ignored. Only a surface under the player's feet (the floor or the platform top) counts as ground, never the side of a wall or the platform.
 - **Pushing into a wall in the air:** the player falls at normal speed, with no friction, sticking or slowing down.
 - **Head hits something while rising:** the upward movement ends and the player falls normally.
-- **Below y = −10:** this should never happen in the closed room. If it does, the player is put back at its start position with zero speed, facing right, and nothing else changes (no damage, no scene reload).
+- **Below y = −10:** this should never happen in Room01, which is closed. In Room02 it happens in the gap. The player is put back at its start position with zero speed, facing right, and loses `fallDamage` HP (room-02 spec).
 - **Fast falls:** the player can't pass through the 0.5-thick platform or the floor at any falling speed in this room.
 - **W/S/↑/↓ together with A/D:** only the horizontal part matters. For example, holding W and D is the same as holding D.
 - **Gamepad or joystick:** it stays bound but isn't tested in HA02. Any left or right push counts as full speed in that direction (no slow walking).

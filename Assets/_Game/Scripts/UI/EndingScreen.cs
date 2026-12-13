@@ -1,3 +1,4 @@
+using PainterJourney.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -6,7 +7,8 @@ namespace PainterJourney.UI
 {
     /// <summary>
     /// The Ending's text and its two actions. On opening it writes "N of M parts painted" from
-    /// PaintingConfig. MainMenu and QuitGame are hooked to the buttons' OnClick in the Inspector,
+    /// RunProgress and PaintingConfig, and shows the art of those parts. MainMenu and QuitGame are
+    /// hooked to the buttons' OnClick in the Inspector,
     /// and the EventSystem in the scene handles the selection, the keyboard and the mouse, as on
     /// the main menu.
     /// </summary>
@@ -17,12 +19,19 @@ namespace PainterJourney.UI
 
         [SerializeField] private PaintingConfig config;
         [SerializeField] private TMP_Text progressText;
+        [Tooltip("The coloured art of each part, left to right. Only the painted parts show.")]
+        [SerializeField] private GameObject[] partArt;
 
         private bool isLeaving;
 
         private void Awake()
         {
-            progressText.text = $"{config.revealedPart} of {config.totalParts} parts painted";
+            int painted = config.PartToShow(RunProgress.PartsPainted);
+            progressText.text = $"{painted} of {config.totalParts} parts painted";
+            for (int i = 0; i < partArt.Length; i++)
+            {
+                partArt[i].SetActive(i < painted);
+            }
         }
 
         public void MainMenu()

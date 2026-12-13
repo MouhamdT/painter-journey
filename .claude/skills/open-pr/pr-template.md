@@ -14,9 +14,3 @@ Spec: `Docs/Specs/[feature].md` · Plan: `Docs/Plans/[feature].md`
 ## Not in this pull request
 
 [What was left out on purpose.]
-
-## Before I merge
-
-- [ ] I read every changed file and can explain it
-- [ ] I played it myself
-- [ ] The Dev Log entry is in and "How I verified it" is mine

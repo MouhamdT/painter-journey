@@ -2,13 +2,13 @@
 
 ## Goal
 
-After clearing Room01, the player sees their painting with one more part painted in. The colour is brushed down the panel from top to bottom, so the reward feels made by the painter. This is the core reward from Docs/HLD.md: "every room you clear adds a new part to your painting", and the painting is the most colourful thing in the game. In HA02 one room is cleared, so part 1 of 5 is revealed and then the Ending follows.
+After clearing Room01, the player sees their painting with one more part painted in. The colour is brushed down the panel from top to bottom, so the reward feels made by the painter. This is the core reward from Docs/HLD.md: "every room you clear adds a new part to your painting", and the painting is the most colourful thing in the game. In HA02 one room was cleared, so part 1 of 5 was revealed and then the Ending followed. Since the room-02 spec, the next room follows, and the Ending comes after the last one.
 
 ## Decisions
 
 | Config field (PaintingConfig, new) | Value | What it does |
 |---|---|---|
-| `revealedPart` | 1 | Which panel this screen reveals (1 = leftmost). Always 1 in HA02 |
+| `revealedPart` | 1 | The panel to reveal when no room was cleared, so when this screen is opened on its own in the Editor. In the game, the part is the number of the room that was just cleared (room-02 spec) |
 | `totalParts` | 5 | Number of panels (4 rooms plus the boss) |
 | `wipeDelay` | 0.5 | Seconds from the scene starting to the brush wipe starting |
 | `wipeDuration` | 1.5 | Seconds the wipe takes to cover the panel from top to bottom |
@@ -21,9 +21,9 @@ After clearing Room01, the player sees their painting with one more part painted
 | Panel 1 in colour | A simple placeholder landscape: the top 4 units sky blue (#7EC8E3), the bottom 2 units grass green (#6DBE5A). HA04 replaces it with a slice of the real AI painting |
 | Brush wipe | After 0.5 s, the coloured panel 1 is uncovered from its top edge downward over 1.5 s, at an even speed. A mask grows over the coloured panel, so the art itself is never stretched. At the end, panel 1 is fully coloured |
 | Text | When the wipe ends, "Part 1 of 5" appears centred under the painting (white, y ≈ −3.3), and "Press Space to continue" appears below it (light grey #BBBBBB, smaller, y ≈ −4.2) |
-| Continuing | After the prompt appears, a new press of Space (the `Jump` action) loads the Ending scene. Space during the wipe does nothing, and Space held since before the prompt doesn't count until it's pressed again |
+| Continuing | After the prompt appears, a new press of Space (the `Jump` action) loads the next room, or the Ending scene after the last room (room-02 spec). Space during the wipe does nothing, and Space held since before the prompt doesn't count until it's pressed again |
 | Ending scene | This spec creates `Assets/_Game/Scenes/Ending.unity` as a placeholder (camera and plain dark background only). The ending spec fills it in |
-| Build list | Room01, PaintingReveal, Ending, in that order. MainMenu is added at the top by its own spec |
+| Build list | Room01, Room02 (added by the room-02 spec), PaintingReveal, Ending, in that order. MainMenu is added at the top by its own spec |
 
 ## Acceptance criteria
 
@@ -34,10 +34,10 @@ To start here quickly, open `Assets/_Game/Scenes/PaintingReveal.unity` directly 
 3. While the wipe runs, when I watch, it reaches the bottom of panel 1 about 1.5 s after it started (about 2.0 s after Play), and panel 1 then shows sky blue on top and green at the bottom. Panels 2 to 5 stay grey.
 4. When the wipe ends, "Part 1 of 5" and "Press Space to continue" appear under the painting at the same moment.
 5. While the wipe is still running, when I press Space, nothing happens: the wipe continues and the scene stays.
-6. After the prompt appears, when I press Space, the Ending scene loads (the Hierarchy shows Ending and the Game view shows its plain background).
-7. With Space held down from the start of the scene, when the prompt appears, nothing loads. Only releasing and pressing Space again loads the Ending.
+6. After the prompt appears, when I press Space, Room02 loads, because part 1 belongs to Room01. After the last room's part, the Ending loads instead.
+7. With Space held down from the start of the scene, when the prompt appears, nothing loads. Only releasing and pressing Space again loads Room02.
 8. With all of Room01 played (both enemies killed and the door touched), when PaintingReveal loads, the same reveal plays from the start.
-9. When I open File > Build Profiles > Scene List, the order is Room01, PaintingReveal, Ending.
+9. When I open File > Build Profiles > Scene List, the order is MainMenu, Room01, Room02, PaintingReveal, Ending.
 10. With Play Mode stopped, when I set `wipeDuration` to 4 on `Assets/_Game/Config/PaintingConfig.asset` and press Play in PaintingReveal, the wipe takes about 4 s. After the test I set it back to 1.5.
 11. When I look at the painting components in the Inspector, there are no number fields for the part, the count or the timings. They only appear on PaintingConfig.
 12. During all the checks above, the Console shows no errors or warnings, and all checks in the earlier specs still pass.
@@ -47,19 +47,19 @@ To start here quickly, open `Assets/_Game/Scenes/PaintingReveal.unity` directly 
 - **Space pressed during the wipe:** ignored.
 - **Space held into the scene (for example from jumping through the door):** it only counts once it's released and pressed again after the prompt.
 - **A, D, J or Esc on this screen:** nothing.
-- **Pressing Space twice quickly after the prompt:** the Ending loads once.
+- **Pressing Space twice quickly after the prompt:** the next scene loads once.
 - **A different screen size:** the painting and text stay centred. The frame always fits on screen at 16:9.
 
 ## Examples
 
 - Before: PaintingReveal just loaded. I do: wait. After: at 0.5 s colour starts at the top of panel 1, at 2.0 s the panel is fully coloured, and the two lines of text appear.
-- Before: the prompt is showing. I do: press Space. After: the Ending loads.
+- Before: the prompt is showing. I do: press Space. After: Room02 loads, or the Ending after the last room.
 - Before: the wipe is halfway. I do: press Space. After: nothing, and the wipe finishes.
 
 ## Out of scope
 
 - The real painting art (HA04, AI art).
-- Revealing parts 2 to 5, remembering progress between rooms, and going to Room02 (HA03).
+- Revealing parts 2 to 5. Part 2, the progress between rooms and going to Room02 came later, in the room-02 spec.
 - Music and sound on this screen (HA04).
 - Fades between scenes, particles and camera moves.
 - Clicking with the mouse to continue.

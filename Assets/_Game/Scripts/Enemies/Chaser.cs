@@ -6,7 +6,9 @@ namespace PainterJourney.Enemies
 {
     /// <summary>
     /// Enemy type A. It stands still until the player's centre is within noticeRange sideways,
-    /// then walks along the floor toward the player's x at moveSpeed until it dies. It never jumps.
+    /// then walks along the floor toward the player's x at moveSpeed until it dies. In a room with
+    /// a gap it jumps across to the player's side, after standing at the edge for jumpWarning
+    /// seconds. It never jumps onto platforms.
     /// A touch hurts the player for contactDamage, then it stands still for hitPause seconds and
     /// can't hurt. The player passes through it (its collider is a trigger). It listens to its
     /// Health: a short red flash on a hit that doesn't kill it, and at 0 HP it disappears.
@@ -33,6 +35,8 @@ namespace PainterJourney.Enemies
         [SerializeField] private ChaserConfig config;
         [Tooltip("The player it watches and chases. Only its x is used.")]
         [SerializeField] private Transform player;
+        [Tooltip("The pieces of floor it can jump between. Leave it empty in a room without a gap.")]
+        [SerializeField] private Collider2D[] floors = new Collider2D[0];
 
         private Rigidbody2D rb;
         private SpriteRenderer body;
@@ -42,12 +46,22 @@ namespace PainterJourney.Enemies
         private float flashTimeLeft;
         private bool isChasing;
         private float pauseTimeLeft;
+        private float halfWidth;
+        private float floorY;
+        private Collider2D floor;
+        private float warningTimeLeft;
+        private bool isJumping;
+        private float jumpFromX;
+        private float jumpToX;
 
         private bool IsPausing => pauseTimeLeft > TimerTolerance;
 
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
+            floorY = rb.position.y;
+            halfWidth = GetComponent<BoxCollider2D>().bounds.extents.x;
+            floor = ClosestFloor(rb.position.x);
 
             body = GetComponent<SpriteRenderer>();
             normalColor = body.color;
@@ -84,7 +98,20 @@ namespace PainterJourney.Enemies
                 pauseTimeLeft -= Time.fixedDeltaTime;
             }
 
-            rb.linearVelocity = new Vector2(ChaseSpeed(toPlayer), 0f);
+            if (isJumping)
+            {
+                ContinueJump();
+                return;
+            }
+
+            // Without a gap it walks to the player's x. With one, it can't walk past the edge.
+            float targetX = floor == null ? player.position.x : KeepOn(floor, player.position.x);
+            rb.linearVelocity = new Vector2(ChaseSpeed(targetX - rb.position.x), 0f);
+
+            if (floor != null && isChasing)
+            {
+                WatchOtherSide(targetX);
+            }
         }
 
         private void Update()
@@ -118,17 +145,77 @@ namespace PainterJourney.Enemies
             pauseTimeLeft = config.hitPause;
         }
 
-        private float ChaseSpeed(float toPlayer)
+        /// <summary>Counts down the warning while it stands at the edge and the player is across the gap.</summary>
+        private void WatchOtherSide(float edgeX)
         {
-            if (!isChasing || IsPausing || Mathf.Abs(toPlayer) <= ArriveDistance)
+            Collider2D playerFloor = ClosestFloor(player.position.x);
+            bool atEdge = Mathf.Abs(edgeX - rb.position.x) <= ArriveDistance;
+            if (playerFloor == floor || !atEdge || IsPausing)
+            {
+                warningTimeLeft = config.jumpWarning;
+                return;
+            }
+
+            warningTimeLeft -= Time.fixedDeltaTime;
+            if (warningTimeLeft > TimerTolerance)
+            {
+                return;
+            }
+
+            // Land with the whole body on the other floor, at its closest edge.
+            isJumping = true;
+            floor = playerFloor;
+            jumpFromX = rb.position.x;
+            jumpToX = KeepOn(floor, jumpFromX);
+            warningTimeLeft = config.jumpWarning;
+        }
+
+        private void ContinueJump()
+        {
+            float nextX = Mathf.MoveTowards(rb.position.x, jumpToX, config.moveSpeed * Time.fixedDeltaTime);
+
+            // 0 at the start, 1 at the landing. The height is a curve with its top in the middle.
+            float progress = Mathf.InverseLerp(jumpFromX, jumpToX, nextX);
+            float nextY = floorY + 4f * config.jumpHeight * progress * (1f - progress);
+
+            rb.linearVelocity = (new Vector2(nextX, nextY) - rb.position) / Time.fixedDeltaTime;
+            isJumping = progress < 1f;
+        }
+
+        /// <summary>The closest x to the given one where its whole body is on this floor.</summary>
+        private float KeepOn(Collider2D piece, float x)
+        {
+            Bounds bounds = piece.bounds;
+            return Mathf.Clamp(x, bounds.min.x + halfWidth, bounds.max.x - halfWidth);
+        }
+
+        private Collider2D ClosestFloor(float x)
+        {
+            Collider2D closest = null;
+            float closestDistance = float.MaxValue;
+            foreach (Collider2D piece in floors)
+            {
+                float distance = Mathf.Max(piece.bounds.min.x - x, x - piece.bounds.max.x, 0f);
+                if (distance < closestDistance)
+                {
+                    closest = piece;
+                    closestDistance = distance;
+                }
+            }
+            return closest;
+        }
+
+        private float ChaseSpeed(float toTarget)
+        {
+            if (!isChasing || IsPausing || Mathf.Abs(toTarget) <= ArriveDistance)
             {
                 return 0f;
             }
 
             // On the last step it moves only the distance that is left, so it stops right
             // under the player instead of stepping past and turning back (no shaking).
-            float speed = Mathf.Min(config.moveSpeed, Mathf.Abs(toPlayer) / Time.fixedDeltaTime);
-            return Mathf.Sign(toPlayer) * speed;
+            float speed = Mathf.Min(config.moveSpeed, Mathf.Abs(toTarget) / Time.fixedDeltaTime);
+            return Mathf.Sign(toTarget) * speed;
         }
 
         private void OnHealthChanged(int current, int max)

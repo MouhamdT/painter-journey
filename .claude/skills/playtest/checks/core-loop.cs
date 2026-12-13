@@ -1,5 +1,29 @@
-// The whole HA02 loop: MainMenu, Room01, PaintingReveal, Ending. Run it from MainMenu.
-// Every expected number comes from the specs in Docs/Specs/.
+// The whole game: MainMenu, Room01, painting, Room02, painting, Ending, and back to a new run.
+// Run it from MainMenu. Every expected number comes from the specs in Docs/Specs/.
+bool Shows(string words)
+{
+    foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
+        foreach (var text in root.GetComponentsInChildren<TMP_Text>())
+            if (text.text == words) return true;
+    return false;
+}
+// Which parts of the painting are in colour, for example "1 2".
+string Parts()
+{
+    var shown = new List<string>();
+    foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
+        foreach (var t in root.GetComponentsInChildren<Transform>())
+            if (t.name.StartsWith("Part") && t.name.EndsWith("Art")) shown.Add(t.name.Substring(4, 1));
+    shown.Sort();
+    return string.Join(" ", shown);
+}
+void KillAll()
+{
+    foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
+        foreach (var target in root.GetComponentsInChildren<Health>())
+            if (!target.GetComponent<PlayerController>()) target.TakeDamage(99);
+}
+
 IEnumerator Run()
 {
     yield return Wait(0.5f); // Start ignores presses for the first 0.3 s
@@ -37,7 +61,9 @@ IEnumerator Run()
     Release(Key.D);
 
     // Brush: wait for the Chaser to come close, then swing once.
-    yield return Until(() => chaser.transform.position.x - body.position.x < 1.7f, 4f);
+    float chaserTop = -10f, giveUp = Time.time + 4f;
+    while (chaser.transform.position.x - body.position.x >= 1.7f && Time.time < giveUp) { chaserTop = Mathf.Max(chaserTop, chaser.transform.position.y); yield return null; }
+    Check("Room 1: the Chaser comes closer and stays on the floor", chaser.transform.position.x < 5f && Near(chaserTop, -3.5f, 0.01f), $"x {chaser.transform.position.x:F2}, highest y {chaserTop:F2}");
     yield return Tap(Key.J);
     yield return Wait(0.15f);
     Check("Brush: one swing takes 1 HP from the Chaser", chaserHp.Current == chaserHp.Max - 1, $"HP {chaserHp.Current} of {chaserHp.Max}");
@@ -59,13 +85,65 @@ IEnumerator Run()
     yield return Wait(0.2f);
     Check("Reveal: Space during the wipe does nothing", Scene() == "PaintingReveal", "scene " + Scene());
     yield return Wait(1.5f);
+    Check("Reveal: the first one says \"Part 1 of 5\"", Shows("Part 1 of 5"), "found " + Shows("Part 1 of 5"));
+    Check("Reveal: only part 1 is in colour", Parts() == "1", "parts " + Parts());
+    Hold(Key.Space);
+    yield return Until(() => Scene() != "PaintingReveal", 5f);
+    Check("Reveal: Space after the wipe loads Room02", Scene() == "Room02", "scene " + Scene());
+
+    // Room 2: Space is still held from the painting screen
+    yield return Wait(0.3f);
+    body = Comp<PlayerController>().GetComponent<Rigidbody2D>();
+    hp = body.GetComponent<Health>();
+    Check("Room 2: starts with 3 HP, and the held Space doesn't jump", hp.Current == 3 && Near(body.position.y, -3.25f, 0.02f), $"HP {hp.Current}, y {body.position.y:F2}");
+    Release(Key.Space);
+    KillAll();
+    Hold(Key.D);
+    yield return Until(() => body.position.x > -5.9f, 3f);
+    Hold(Key.Space);
+    yield return Wait(0.5f);
+    Release(Key.Space);
+    yield return Until(() => Scene() == "PaintingReveal", 6f);
+    ReleaseAll();
+    Check("Room 2: over the gap and through the door to the painting", Scene() == "PaintingReveal", "scene " + Scene());
+    // The wipe: over panel 2, growing down from the top edge, in 1.5 s
+    Transform wipe = null;
+    foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
+        foreach (var t in root.GetComponentsInChildren<Transform>()) if (t.name == "WipePivot") wipe = t;
+    yield return Until(() => wipe.localScale.y > 0.001f, 3f);
+    float wipeStart = Time.time;
+    yield return Until(() => wipe.localScale.y > 1f, 3f);
+    var mask = wipe.GetComponentInChildren<SpriteMask>().bounds;
+    yield return Until(() => wipe.localScale.y > 5.999f, 3f);
+    float wiped = Time.time - wipeStart;
+    Check("Reveal: the wipe is over panel 2 and starts at the top", Near(mask.center.x, -2f, 0.01f) && Near(mask.max.y, 3.5f, 0.01f) && mask.size.y < 2f, $"centre x {mask.center.x:F2}, top y {mask.max.y:F2}");
+    Check("Reveal: the wipe takes 1.5 s", Near(wiped, 1.5f, 0.06f), $"{wiped:F2} s");
+    yield return Wait(0.3f);
+    Check("Reveal: the second one says \"Part 2 of 5\"", Shows("Part 2 of 5"), "found " + Shows("Part 2 of 5"));
+    Check("Reveal: parts 1 and 2 are in colour", Parts() == "1 2", "parts " + Parts());
     yield return Tap(Key.Space);
     yield return Until(() => Scene() == "Ending", 5f);
-    Check("Reveal: Space after the wipe loads Ending", Scene() == "Ending", "scene " + Scene());
-    yield return Frames(10);
-    bool progress = false;
-    foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
-        foreach (var text in root.GetComponentsInChildren<TMP_Text>())
-            if (text.text == "1 of 5 parts painted") progress = true;
-    Check("Ending: shows \"1 of 5 parts painted\"", progress, progress ? "found" : "not found");
+    Check("Reveal: Space after the second wipe loads Ending", Scene() == "Ending", "scene " + Scene());
+    yield return Wait(0.5f);
+    Check("Ending: shows \"2 of 5 parts painted\"", Shows("2 of 5 parts painted"), "found " + Shows("2 of 5 parts painted"));
+    Check("Ending: parts 1 and 2 are in colour", Parts() == "1 2", "parts " + Parts());
+
+    // A new run starts over
+    yield return Tap(Key.Enter);
+    yield return Until(() => Scene() == "MainMenu", 5f);
+    yield return Wait(0.6f);
+    yield return Tap(Key.Enter);
+    yield return Until(() => Scene() == "Room01", 5f);
+    yield return Wait(0.3f);
+    yield return Until(() => Comp<PaintBlob>(), 3f);
+    float firstShot = Time.timeSinceLevelLoad;
+    var blob = Comp<PaintBlob>();
+    float blobSpeed = blob ? blob.GetComponent<Rigidbody2D>().linearVelocity.magnitude : 0f;
+    Check("Room 1: the Shooter fires after 2 s at 3.5 units/s", Near(firstShot, 2f, 0.05f) && Near(blobSpeed, 3.5f, 0.01f), $"{firstShot:F2} s, {blobSpeed:F2} units/s");
+    KillAll();
+    Hold(Key.D);
+    yield return Until(() => Scene() == "PaintingReveal", 6f);
+    ReleaseAll();
+    yield return Wait(2.3f);
+    Check("New run: Room01's painting says \"Part 1 of 5\" again", Scene() == "PaintingReveal" && Shows("Part 1 of 5") && Parts() == "1", $"scene {Scene()}, found {Shows("Part 1 of 5")}, parts {Parts()}");
 }

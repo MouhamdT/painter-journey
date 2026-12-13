@@ -11,7 +11,7 @@ The Shooter is the ranged threat in Room01. It stands on the platform and fires 
 | `maxHealth` | 2 | HP, so 2 brush hits |
 | `firstShotDelay` | 2.0 | Seconds from the room starting to the first blob |
 | `fireInterval` | 2.0 | Seconds between blobs after the first |
-| `blobSpeed` | 5 | Units per second |
+| `blobSpeed` | 3.5 | Units per second (5 until the room-02 spec) |
 | `blobSize` | 0.4 | Width and height of a blob in units |
 | `blobDamage` | 1 | Damage to the player per blob |
 | `hitFlashDuration` | 0.15 | Seconds the Shooter stays red after a brush hit that doesn't kill it |
@@ -21,7 +21,7 @@ The Shooter is the ranged threat in Room01. It stands on the platform and fires 
 | Look | A 1 × 1 square in dark teal-grey (#3F5A5A), red (#D84A4A) during its hit flash. Blobs are 0.4 × 0.4 squares in bright orange-red (#E0603A) |
 | Position | Standing on the middle of the platform: x = 3, centre y = −1.0 (its bottom on the platform top at −1.5). It never moves |
 | Firing | The first blob comes 2.0 s after the room starts, then one every 2.0 s, wherever the player is, until the Shooter dies |
-| Aim | Each blob starts at the Shooter's centre and flies in a straight line toward the player's centre as it was at the moment of firing, at 5 units/s. It doesn't follow the player afterwards |
+| Aim | Each blob starts at the Shooter's centre and flies in a straight line toward the player's centre as it was at the moment of firing, at 3.5 units/s. It doesn't follow the player afterwards |
 | A blob hits the player | The player loses 1 HP (through `Health.TakeDamage`) and the blob disappears |
 | A blob hits a wall, the floor or the ceiling | The blob disappears |
 | The platform | Blobs fly through it. Otherwise almost every shot would hit the platform under the Shooter |
@@ -41,7 +41,7 @@ How to measure:
 - **HP:** read the Health component.
 
 1. When I open Room01 and press Play, a dark teal 1 × 1 square stands on the middle of the platform at x = 3, its Health shows 2, and no blob appears during the first 2.0 s.
-2. With the player standing still at its start (x = −6), when about 2.0 s have passed after Play, one orange-red 0.4 × 0.4 blob leaves the Shooter's centre and flies in a straight line toward the player at 5 units/s (Linear Velocity length 5).
+2. With the player standing still at its start (x = −6), when about 2.0 s have passed after Play, one orange-red 0.4 × 0.4 blob leaves the Shooter's centre and flies in a straight line toward the player at 3.5 units/s (Linear Velocity length 3.5).
 3. With the player standing still at its start, when I watch for 7 s, blobs leave at about 2, 4 and 6 s, one every 2.0 s.
 4. With the player standing still at 3 HP, when a blob reaches it, the player's HP drops to 2 (a pip goes dark, the player flashes red) and the blob disappears.
 5. With a blob flying at the player, when I run away to the side before it arrives, the blob keeps its line, misses the player and disappears when it hits a wall or the floor.
@@ -53,14 +53,14 @@ How to measure:
 11. With the Shooter at 1 HP, when I hit it once more, it disappears, and no new blobs appear afterwards (a blob already in the air keeps flying until it hits something).
 12. After the Shooter is gone, when the player dies (with "Take 1 damage") and Room01 reloads, the Shooter is back at x = 3 with 2 HP, there are no blobs, and the first new blob comes about 2.0 s after the reload.
 13. With Play Mode stopped, when I set `fireInterval` to 1 on `Assets/_Game/Config/ShooterConfig.asset` and press Play, blobs leave at about 2, 3, 4 and 5 s. After the test I set it back to 2.
-14. With Play Mode stopped, when I set `blobSpeed` to 2.5 and press Play, the blobs fly at Linear Velocity length 2.5. After the test I set it back to 5.
+14. With Play Mode stopped, when I set `blobSpeed` to 2.5 and press Play, the blobs fly at Linear Velocity length 2.5. After the test I set it back to 3.5.
 15. When I select the Shooter or a blob and look at their components, there are no number fields for HP, timing, speed, size, damage or flash time. Those numbers only appear on ShooterConfig.
 16. During all the checks above, the Console shows no errors or warnings, and all checks in the earlier specs (movement, health, brush, Chaser) still pass.
 
 ## Edge cases
 
 - **The player dead (during the death pause):** the Shooter may still fire and blobs may still reach the player, but the player's Health ignores all damage at 0 HP.
-- **The player standing inside the Shooter at the moment it fires:** the blob is fired straight left at 5 units/s, because there's no direction to aim in.
+- **The player standing inside the Shooter at the moment it fires:** the blob is fired straight left at 3.5 units/s, because there's no direction to aim in.
 - **Two blobs in the air at once:** allowed. Each one works on its own.
 - **A blob touching the player and the stroke in the same frame:** the swat wins. The blob disappears with no damage.
 - **One swing touching two blobs:** both disappear.

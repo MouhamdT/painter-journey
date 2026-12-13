@@ -24,4 +24,4 @@ Feature: $ARGUMENTS
 ## Don't
 
 - Don't commit, push, open, approve or merge anything. I do that.
-- Don't tick a box for something that only I can know.
+- Don't add checkboxes or a "Generated with Claude Code" line.
