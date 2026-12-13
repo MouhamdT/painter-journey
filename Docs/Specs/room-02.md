@@ -16,14 +16,18 @@ Room 2 comes after the first painting screen. It's harder than Room 1 because th
 
 | Element | Decision |
 |---|---|
-| Scene | `Assets/_Game/Scenes/Room02.unity`, made from a copy of Room01: same walls, ceiling, door, HUD, camera and player start (x = −6) |
-| Gap | 3 wide, from x = −2 to x = 1. The left floor runs from the left wall to −2, the right floor from 1 to the door. The floor top stays at y = −4 |
-| Low platform | x 2.5 to 5.5, top at y = −1.5 (the same height as in Room 1) |
-| High platform | x 5.5 to 8, top at y = 1.0. It's 2.5 above the low one, and a full jump is 3.5 |
-| Enemies | One Chaser on the right floor at x = 4. Shooter 1 on the low platform at (4, −1). Shooter 2 on the high platform at (7, 1.5). They use the existing configs |
+| Scene | `Assets/_Game/Scenes/Room02.unity`, made from a copy of Room01, but bigger: 22 wide and 11.5 high inside (x −11 to 11, y −4 to 7.5) instead of 16 × 8 |
+| Camera | Zoomed out so the whole room is on screen: orthographic size 6.75 at (0, 1.75). It doesn't move |
+| Player start | x = −9, on the left floor |
+| Door | In the right wall, on the floor: x 11 to 12, y −4 to −2 |
+| Gap | 3 wide, from x = −5 to x = −2. The left floor runs from the left wall to −5, the right floor from −2 to the door. The floor top stays at y = −4 |
+| Low platform | x −0.5 to 2.5, top at y = −1.5 (the same height as in Room 1) |
+| Step platform | x 4.5 to 7, top at y = −1.5. Nobody stands on it. It's the way up to the high platform |
+| High platform | x 8 to 11, top at y = 1.0. It's 2.5 above the step, and a full jump is 3.5 |
+| Enemies | One Chaser on the right floor at x = 5, so it notices the player at x = −1, right after the gap. Shooter 1 on the low platform at (1, −1). Shooter 2 on the high platform at (9.5, 1.5), about 9 units from Shooter 1. They use the existing configs |
 | Falling into the gap | Below y = −10 the player goes back to the start, loses 1 HP and flashes red. Dead enemies stay dead |
 | Falling at 1 HP | The player dies at the start position and Room02 restarts after 1 s, like any death |
-| Chaser at the gap | It walks on the floor and jumps only over the gap, never onto a platform. When the player is on the other side, it walks to the edge (x = 1.5 or −2.5, its whole body on the floor), stands still for 0.4 s as a warning, then jumps across at its normal speed (4) and lands on the other edge 1.0 s later. It can jump back the same way. In Room01 it acts as before |
+| Chaser at the gap | It walks on the floor and jumps only over the gap, never onto a platform. When the player is on the other side, it walks to the edge (x = −1.5 or −5.5, its whole body on the floor), stands still for 0.4 s as a warning, then jumps across at its normal speed (4) and lands on the other edge 1.0 s later. It can jump back the same way. In Room01 it acts as before |
 | Which side the player is on | The piece of floor closest to the player's x, at any height. If the player changes side during the warning, the Chaser doesn't jump |
 | Chaser in the air | Touching it costs 1 HP, and the brush hits it. Neither stops its jump |
 | Blobs and the gap | Blobs fly over the gap and down into it. They disappear below the screen, so none keep flying forever |
@@ -39,15 +43,15 @@ Room 2 comes after the first painting screen. It's harder than Room 1 because th
 
 To start here quickly, open `Assets/_Game/Scenes/Room02.unity` and press Play.
 
-1. When I open Room02 and press Play, I see a hole in the floor from x = −2 to 1, two platforms on the right (the high one touches the right wall), one Chaser, two Shooters and a closed door. The player is at x = −6 with 3 HP.
-2. With the player at the left edge (x = −2), when I hold D and Space for a full jump, the player lands on the low platform and loses no HP from the Chaser.
-3. With the player on the low platform, when I do a full jump and move right, the player lands on the high platform.
-4. With the player at 3 HP, when it falls into the gap, about 0.7 s later it is back at x = −6 with 2 HP and flashes red.
+1. When I open Room02 and press Play, I see the whole room with a hole in the floor from x = −5 to −2, three platforms (the high one touches the right wall), one Chaser, two Shooters and a closed door. The player is at x = −9 with 3 HP.
+2. With the player at the left edge (x = −5), when I hold D and Space for a full jump, the player lands on the low platform and loses no HP from the Chaser.
+3. With the player on the low platform, when I jump right, I can land on the step, and a full jump from the step lands on the high platform.
+4. With the player at 3 HP, when it falls into the gap, about 0.7 s later it is back at x = −9 with 2 HP and flashes red.
 5. With the player at 1 HP, when it falls into the gap, it dies, and Room02 (not Room01) restarts about 1 s later with 3 HP, all three enemies and a closed door.
 6. With one enemy already dead, when the player falls into the gap and survives, that enemy stays dead.
-7. With the player standing on the left floor after the Chaser noticed it, when I wait, the Chaser walks to x = 1.5, stands still for 0.4 s, jumps 1.5 high over the gap, lands at x = −2.5 about 1.0 s later and keeps chasing at 4 units/s.
+7. With the player standing on the left floor after the Chaser noticed it, when I wait, the Chaser walks to x = −1.5, stands still for 0.4 s, jumps 1.5 high over the gap, lands at x = −5.5 about 1.0 s later and keeps chasing at 4 units/s.
 8. With the Chaser on the left floor, when the player goes back to the right side, the Chaser jumps back the same way. With the player on a platform, it stands under the player and never jumps up.
-9. With the player standing still at its start, when I wait 5 s, both Shooters fire at 2 s and 4 s, and their two blobs arrive at least 0.5 s apart.
+9. With the player standing still at its start, when I wait, both Shooters fire every 2 s from 2 s on, and the blobs arrive at least 0.5 s apart, so I can swat each one.
 10. When a blob flies down into the gap, it is gone within 4 s.
 11. With only two of the three enemies dead, when I wait 2 s, the door stays closed. 0.5 s after the last one dies, the door opens.
 12. When I finish Room01 and press Space after the wipe, Room02 loads (not the Ending).
@@ -66,20 +70,21 @@ To start here quickly, open `Assets/_Game/Scenes/Room02.unity` and press Play.
 - **The last enemy dies while the player is falling:** the player goes back to the start with 1 HP less, and the door opens as usual.
 - **The Chaser touches the player in the air:** the player loses 1 HP, and the Chaser finishes its jump. It can't hurt again until its 1 s pause is over.
 - **The Chaser is killed in the air:** it disappears there.
-- **The player falls while the Chaser is on the left floor:** the player still comes back at x = −6, and the Chaser keeps chasing. If it stands right there, its touch counts.
+- **The player falls while the Chaser is on the left floor:** the player still comes back at x = −9, and the Chaser keeps chasing. If it stands right there, its touch counts.
 - **The player lands on the Chaser after a short jump:** it costs 1 HP, as any touch does.
 - **Space held into Room02 from the painting screen:** the player doesn't jump until Space is pressed again.
 
 ## Examples
 
-- Before: 3 HP, standing at x = −2, the Chaser just arriving at x = 1.5. I do: a full jump to the right. After: I fly over the Chaser and land on the low platform next to Shooter 1, still at 3 HP.
-- Before: standing at x = −4, the Chaser at x = 1.5. I do: nothing. After: it stands still for 0.4 s, jumps over the gap and comes at me.
-- Before: 2 HP, one Shooter dead. I do: walk into the gap. After: I'm back at x = −6 with 1 HP, and that Shooter is still gone.
+- Before: 3 HP, standing at x = −5, the Chaser arriving at its edge, x = −1.5. I do: a full jump to the right. After: I fly over the Chaser and land on the low platform next to Shooter 1, still at 3 HP.
+- Before: standing at x = −8, the Chaser at x = −1.5. I do: nothing. After: it stands still for 0.4 s, jumps over the gap and comes at me.
+- Before: 2 HP, one Shooter dead. I do: walk into the gap. After: I'm back at x = −9 with 1 HP, and that Shooter is still gone.
 - Before: Room02 cleared. I do: walk through the door. After: the painting shows part 1 in colour and paints part 2 with the house.
 
 ## Out of scope
 
 - Rooms 3 and 4 and the boss.
+- A bigger Room 1, and a camera that follows the player.
 - Moving platforms, spikes and new enemy types.
 - A Chaser that jumps onto platforms or falls into the gap.
 - Saving the game, or continuing from Room 2 after going back to the menu.

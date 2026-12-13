@@ -40,7 +40,15 @@
 - **Check:** `room-02`: the time it stands at the edge, the height and length of the jump, where it lands, the jump back, and that it stays down when the player is on a platform
 - **Not in this task:** jumping onto platforms, falling, a warning animation
 
-### 4. From room to room
+### 4. A bigger room
+
+- **Files:** none of the game code
+- **Scene or asset changes:** in Room02: the camera, floors, walls, ceiling, door, platforms (one new), the player's start and the enemies' positions
+- **Covers criteria:** 1, 2, 3, and all the others again at the new positions
+- **Check:** `room-02` with the new positions, plus a picture of the room
+- **Not in this task:** Room01, a moving camera
+
+### 5. From room to room
 
 - **Files:** new Core/RunProgress.cs, RoomConfig.cs, Door.cs, PaintingReveal.cs, EndingScreen.cs, the specs painting-reveal and ending, checks/core-loop.cs
 - **Scene or asset changes:** `rooms` on RoomConfig.asset, the RoomConfig reference on the doors and on PaintingReveal
@@ -50,7 +58,7 @@
 
 `RunProgress` holds one number in memory: how many parts are painted. The door sets it from the room's place in `rooms`. The project starts Play Mode without a domain reload, so the number must be reset when Play Mode starts. Otherwise an old run would leak into the next test.
 
-### 5. Part 2 of the painting
+### 6. Part 2 of the painting
 
 - **Files:** PaintingReveal.cs, EndingScreen.cs
 - **Scene or asset changes:** art for part 2 (sky, grass, house) in PaintingReveal and Ending. Painted parts show in full, the new part is uncovered by the wipe, later parts stay grey
@@ -60,10 +68,10 @@
 
 ## Risks
 
-- **The player, the Chaser and the door are shared with Room01.** After every task, run `core-loop` again. After task 4, also run `double-enter`.
+- **The player, the Chaser and the door are shared with Room01.** After every task, run `core-loop` again. After task 5, also run `double-enter`.
 - **`core-loop` gets longer** and may need a higher time limit than the default in `run.sh`.
-- **Two Shooters firing at the same moment** could feel unfair. On paper the blobs arrive about 1.0 s apart. I try it by hand after task 1.
-- **The jump was only checked on paper.** A full jump from x −3.2 to −1.5 should land on the low platform. Task 1 measures it in Play Mode.
+- **Two Shooters firing at the same moment** could feel unfair. In the bigger room the blobs arrive about 0.5 s apart or more. I try it by hand after task 4.
+- **The jump was only checked on paper.** Tasks 1 and 4 measure it in Play Mode.
 
 ## Decisions made while planning
 
@@ -72,6 +80,7 @@
 | What makes Room 2 different? | A gap in the floor | It's new and changes how you fight |
 | What does a fall cost? | 1 HP and back to the start | A mistake hurts but doesn't end the run |
 | What does the Chaser do at the gap? | First: it stops at the edge and waits. After playing task 2: it jumps over the gap to me, but not onto platforms | Waiting was too passive. The platforms stay a safe place |
+| How big is the room? | After playing task 3: 22 units wide instead of 16, with everything on screen | The Shooters and the Chaser were too close together, so it was hard to reach them |
 | How fast are the shots? | 3.5 instead of 5, in both rooms | The Chaser got harder, so the shots got easier to dodge |
 | Which enemies? | One Chaser and two Shooters | Harder than Room 1 but fair. Two Chasers on one edge could cost 2 HP at once |
 | What does part 2 of the painting show? | Sky and grass with a small house | Each part should add something new |
