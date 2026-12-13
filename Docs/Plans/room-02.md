@@ -1,0 +1,76 @@
+# Plan: Room 2, the gap
+
+**Spec:** Docs/Specs/room-02.md
+**Branch:** task/room-02
+
+## What already exists
+
+- `Room01.unity`: the walls, door, HUD, player and enemies that Room02 starts from.
+- `RoomClear`: opens the door when every enemy in its list is dead. A list of three already works.
+- `RoomRestart`: reloads the active scene, so it already works in Room02.
+- `RoomBounds`: marks what stops a blob.
+- `PlayerController.ResetToStart()`: puts a fallen player back at the start, with no damage yet.
+- `Chaser`: a kinematic body that ignores gravity, so today it would float over the gap.
+- `Door`: always loads PaintingReveal. `PaintingReveal` always loads the Ending. Both names are constants.
+- `PaintingConfig.revealedPart`: always 1 today.
+
+## Tasks
+
+### 1. The Room02 scene
+
+- **Files:** CLAUDE.md (the scene list)
+- **Scene or asset changes:** through the Unity CLI: copy Room01 to Room02, split the floor, move and add the platforms, add the second Shooter, put all three enemies in RoomClear, add a trigger with RoomBounds below the screen that catches blobs, add Room02 to the build list after Room01
+- **Covers criteria:** 1, 2, 3, 9, 10, 11
+- **Check:** new playtest `room-02`, started from Room02: positions, both jumps, shot times, blobs gone, door
+- **Not in this task:** fall damage, changes to the Chaser, getting to Room02 from Room01
+
+### 2. A fall costs 1 HP
+
+- **Files:** PlayerConfig.cs, PlayerController.cs, the specs player-movement and health-and-restart
+- **Scene or asset changes:** `fallDamage` 1 on PlayerConfig.asset
+- **Covers criteria:** 4, 5, 6, 16
+- **Check:** `room-02`: HP and position after a fall at 3 HP and at 1 HP, the restarted scene, a dead enemy stays dead
+- **Not in this task:** invulnerability after a fall, checkpoints
+
+### 3. The Chaser stops at the edge
+
+- **Files:** Chaser.cs, the spec enemy-type-a
+- **Scene or asset changes:** in Room02, the Chaser gets a reference to the right floor's collider. In Room01 the reference stays empty
+- **Covers criteria:** 7, 8, 17
+- **Check:** `room-02`: the Chaser's lowest x over 2 s is 1.5, and it chases again at 4 units/s after a landing
+- **Not in this task:** jumping, falling, walking back to its start
+
+### 4. From room to room
+
+- **Files:** new Core/RunProgress.cs, RoomConfig.cs, Door.cs, PaintingReveal.cs, EndingScreen.cs, the specs painting-reveal and ending, checks/core-loop.cs
+- **Scene or asset changes:** `rooms` on RoomConfig.asset, the RoomConfig reference on the doors and on PaintingReveal
+- **Covers criteria:** 12, 15, and the numbers in 13 and 14
+- **Check:** `core-loop` plays Room01, the painting, Room02, the painting and the Ending. Its last expected text changes from "1 of 5" to "2 of 5", because the spec changed
+- **Not in this task:** saving, the house, a list of scenes for the boss
+
+`RunProgress` holds one number in memory: how many parts are painted. The door sets it from the room's place in `rooms`. The project starts Play Mode without a domain reload, so the number must be reset when Play Mode starts. Otherwise an old run would leak into the next test.
+
+### 5. Part 2 of the painting
+
+- **Files:** PaintingReveal.cs, EndingScreen.cs
+- **Scene or asset changes:** art for part 2 (sky, grass, house) in PaintingReveal and Ending. Painted parts show in full, the new part is uncovered by the wipe, later parts stay grey
+- **Covers criteria:** 13, 14, 15
+- **Check:** `core-loop` checks which parts are visible on both visits, plus a screenshot of each screen for me to look at
+- **Not in this task:** art for parts 3 to 5
+
+## Risks
+
+- **The player, the Chaser and the door are shared with Room01.** After every task, run `core-loop` again. After task 4, also run `double-enter`.
+- **`core-loop` gets longer** and may need a higher time limit than the default in `run.sh`.
+- **Two Shooters firing at the same moment** could feel unfair. On paper the blobs arrive about 0.7 s apart. I try it by hand after task 1.
+- **The jump was only checked on paper.** A full jump from x −3.2 to −1.5 should land on the low platform. Task 1 measures it in Play Mode.
+
+## Decisions made while planning
+
+| Question | My answer | Why |
+|---|---|---|
+| What makes Room 2 different? | A gap in the floor | It's new and changes how you fight |
+| What does a fall cost? | 1 HP and back to the start | A mistake hurts but doesn't end the run |
+| What does the Chaser do at the gap? | It stops at the edge and waits | The gap becomes part of the fight |
+| Which enemies? | One Chaser and two Shooters | Harder than Room 1 but fair. Two Chasers on one edge could cost 2 HP at once |
+| What does part 2 of the painting show? | Sky and grass with a small house | Each part should add something new |
