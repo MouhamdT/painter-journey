@@ -10,6 +10,7 @@ Room 4 is the scariest room. It's almost black, and the player only sees a circl
 |---|---|---|
 | `darkness` | 0.01 | Brightness of the room outside the circle (1 is a normal room) |
 | `lightRadius` | 6 | Radius of the painter's light at the start, in units |
+| `fullLightRadius` | 2.5 | Up to this distance the light has full brightness. Then it fades to nothing at the radius |
 | `lightPerEnemy` | 2 | How much the radius grows when an enemy dies |
 | `lightChangeTime` | 0.5 | Seconds every change of the light takes |
 
@@ -22,11 +23,11 @@ Room 4 is the scariest room. It's almost black, and the player only sees a circl
 | High ledge | x 5.5 to 11, top at y = 3.5 |
 | Door | On the floor in the right wall: x 11 to 12, y −4 to −2, as in Room 2 |
 | Enemies | One Chaser on the floor at x = 2, so it notices the player at x = −4. Shooter 1 on the middle ledge at (0.5, 1.5). Shooter 2 on the high ledge at (9.5, 4) |
-| The painter's light | A round, warm light (#FFF0D0) that follows the player. Full brightness up to 2.5 units, then it fades to nothing at the radius |
+| The painter's light | A round, warm light (#FFF0D0) that follows the player. It isn't blocked by ledges |
 | What glows in the dark | The Chaser's two yellow eyes (#F2D27A), one orange eye (#E0603A) on each Shooter, and every blob. They are visible everywhere. The HP pips are not affected either |
 | Growing light | 6 at the start, 8 after the first enemy, 10 after the second |
-| The last enemy | The whole room becomes as bright as a normal room, while the door opens |
-| The player dies | The painter's light goes out in 0.5 s. After 1 s the room restarts, dark again |
+| The last enemy | The whole room becomes as bright as a normal room, while the door opens. The painter's own light fades, because it isn't needed any more |
+| The player dies | The circle of light closes in 0.5 s. After 1 s the room restarts, dark again |
 | Finding the way | From the edge of each ledge, the next one is close enough to be inside the first circle of light |
 | Order of screens | ... → Room03 → painting (part 3) → Room04 → painting (part 4) → Ending |
 | HP, falls and death | As in Room 3: 3 HP at the start, a fall costs no HP, death restarts Room04 |

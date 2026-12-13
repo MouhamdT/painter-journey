@@ -21,7 +21,7 @@ namespace PainterJourney.Rooms
         public float platformWait = 0.5f;
 
         [Tooltip("The scene names of the rooms, in the order they are played. Room 1 paints part 1, and so on.")]
-        public string[] rooms = { "Room01", "Room02", "Room03" };
+        public string[] rooms = { "Room01", "Room02", "Room03", "Room04" };
 
         /// <summary>The room's number, starting at 1, or 0 if the scene isn't in the list.</summary>
         public int NumberOf(string sceneName)
