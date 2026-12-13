@@ -1,5 +1,19 @@
-// The whole HA02 loop: MainMenu, Room01, PaintingReveal, Ending. Run it from MainMenu.
-// Every expected number comes from the specs in Docs/Specs/.
+// The whole game: MainMenu, Room01, painting, Room02, painting, Ending, and back to a new run.
+// Run it from MainMenu. Every expected number comes from the specs in Docs/Specs/.
+bool Shows(string words)
+{
+    foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
+        foreach (var text in root.GetComponentsInChildren<TMP_Text>())
+            if (text.text == words) return true;
+    return false;
+}
+void KillAll()
+{
+    foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
+        foreach (var target in root.GetComponentsInChildren<Health>())
+            if (!target.GetComponent<PlayerController>()) target.TakeDamage(99);
+}
+
 IEnumerator Run()
 {
     yield return Wait(0.5f); // Start ignores presses for the first 0.3 s
@@ -61,11 +75,21 @@ IEnumerator Run()
     yield return Wait(1.5f);
     yield return Tap(Key.Space);
     yield return Until(() => Scene() == "Ending", 5f);
-    Check("Reveal: Space after the wipe loads Ending", Scene() == "Ending", "scene " + Scene());
-    yield return Frames(10);
-    bool progress = false;
-    foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
-        foreach (var text in root.GetComponentsInChildren<TMP_Text>())
-            if (text.text == "1 of 5 parts painted") progress = true;
-    Check("Ending: shows \"1 of 5 parts painted\"", progress, progress ? "found" : "not found");
+    Check("Reveal: Space after the second wipe loads Ending", Scene() == "Ending", "scene " + Scene());
+    yield return Wait(0.5f);
+    Check("Ending: shows \"2 of 5 parts painted\"", Shows("2 of 5 parts painted"), "found " + Shows("2 of 5 parts painted"));
+
+    // A new run starts over
+    yield return Tap(Key.Enter);
+    yield return Until(() => Scene() == "MainMenu", 5f);
+    yield return Wait(0.6f);
+    yield return Tap(Key.Enter);
+    yield return Until(() => Scene() == "Room01", 5f);
+    yield return Wait(0.3f);
+    KillAll();
+    Hold(Key.D);
+    yield return Until(() => Scene() == "PaintingReveal", 6f);
+    ReleaseAll();
+    yield return Wait(2.3f);
+    Check("New run: Room01's painting says \"Part 1 of 5\" again", Scene() == "PaintingReveal" && Shows("Part 1 of 5"), $"scene {Scene()}, found {Shows("Part 1 of 5")}");
 }

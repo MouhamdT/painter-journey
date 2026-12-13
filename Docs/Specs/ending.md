@@ -12,7 +12,7 @@ The Ending closes the HA02 prototype. It shows the painting as far as the player
 | Background | Plain dark (#1E1E1E) |
 | Title | "The journey continues…", white, about 64 px at 1920 × 1080, centred about 90 px from the top edge |
 | Painting | The framed painting, a little smaller than on the reveal screen so everything fits: 8 wide × 4.8 tall, centred at world (0, 0.8), 5 panels each 1.6 × 4.8, with the dark brown frame (#5A3E2B) 0.25 thick. Panel 1 shows the placeholder landscape (sky blue #7EC8E3 on top, grass green #6DBE5A on the bottom third). Panels 2 to 5 are grey (#6A6A6A). It doesn't animate |
-| Progress text | "1 of 5 parts painted", light grey (#BBBBBB), about 36 px, centred just under the painting (about 230 px below the screen centre). The numbers come from `PaintingConfig` (`revealedPart` and `totalParts`) |
+| Progress text | "1 of 5 parts painted", light grey (#BBBBBB), about 36 px, centred just under the painting (about 230 px below the screen centre). The first number is the last cleared room (room-02 spec), so the full game now says "2 of 5". Opened on its own, the screen uses `revealedPart`. The second number is `totalParts` |
 | Buttons | "Main Menu" (centre about 300 px below the screen centre) and "Quit" (about 390 px below), each about 300 × 64 px, centred, styled exactly like the main menu's: grey with white text, yellow (#F2D27A) with dark text when selected or hovered |
 | Keyboard and mouse | Main Menu is selected when the screen opens. W/S and ↑/↓ move the selection, and Enter presses it. Hovering selects and clicking presses |
 | Main Menu | Loads the MainMenu scene |

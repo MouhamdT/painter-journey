@@ -8,18 +8,21 @@ namespace PainterJourney.Rooms
     /// <summary>
     /// The room's exit. Closed, it is a solid dark block (a child with its own sprite and collider).
     /// Open() turns the block off and shows the yellow glow on this object, with its exit trigger.
-    /// The moment the living player touches the open doorway, the next scene loads. This object
+    /// The moment the living player touches the open doorway, the room counts as cleared in
+    /// RunProgress and the painting loads. This object
     /// and the block both carry RoomBounds, so paint blobs stop at the doorway, closed or open.
     /// </summary>
     [RequireComponent(typeof(SpriteRenderer))]
     [RequireComponent(typeof(BoxCollider2D))]
     public class Door : MonoBehaviour
     {
-        // The scene the doorway leads to (in the build list after Room01). Not a tuning value.
+        // Every room's doorway leads to the painting, which then picks the next room.
         private const string NextScene = "PaintingReveal";
 
         [Tooltip("The closed block: its sprite and solid collider turn off when the door opens.")]
         [SerializeField] private GameObject closedBlock;
+        [Tooltip("Knows this room's number.")]
+        [SerializeField] private RoomConfig config;
 
         private SpriteRenderer glow;
         private BoxCollider2D exitTrigger;
@@ -72,6 +75,7 @@ namespace PainterJourney.Rooms
             }
 
             isLeaving = true;
+            RunProgress.RoomCleared(config.NumberOf(gameObject.scene.name));
             SceneManager.LoadScene(NextScene);
         }
     }

@@ -50,7 +50,7 @@
 
 ### 5. From room to room
 
-- **Files:** new Core/RunProgress.cs, RoomConfig.cs, Door.cs, PaintingReveal.cs, EndingScreen.cs, the specs painting-reveal and ending, checks/core-loop.cs
+- **Files:** new Core/RunProgress.cs, RoomConfig.cs, Door.cs, PaintingConfig.cs, PaintingReveal.cs, EndingScreen.cs, the specs painting-reveal and ending, checks/core-loop.cs
 - **Scene or asset changes:** `rooms` on RoomConfig.asset, the RoomConfig reference on the doors and on PaintingReveal
 - **Covers criteria:** 12, 15, and the numbers in 13 and 14
 - **Check:** `core-loop` plays Room01, the painting, Room02, the painting and the Ending. Its last expected text changes from "1 of 5" to "2 of 5", because the spec changed

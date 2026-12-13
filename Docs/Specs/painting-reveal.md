@@ -8,7 +8,7 @@ After clearing Room01, the player sees their painting with one more part painted
 
 | Config field (PaintingConfig, new) | Value | What it does |
 |---|---|---|
-| `revealedPart` | 1 | Which panel this screen reveals (1 = leftmost). Always 1 in HA02 |
+| `revealedPart` | 1 | The panel to reveal when no room was cleared, so when this screen is opened on its own in the Editor. In the game, the part is the number of the room that was just cleared (room-02 spec) |
 | `totalParts` | 5 | Number of panels (4 rooms plus the boss) |
 | `wipeDelay` | 0.5 | Seconds from the scene starting to the brush wipe starting |
 | `wipeDuration` | 1.5 | Seconds the wipe takes to cover the panel from top to bottom |
@@ -21,7 +21,7 @@ After clearing Room01, the player sees their painting with one more part painted
 | Panel 1 in colour | A simple placeholder landscape: the top 4 units sky blue (#7EC8E3), the bottom 2 units grass green (#6DBE5A). HA04 replaces it with a slice of the real AI painting |
 | Brush wipe | After 0.5 s, the coloured panel 1 is uncovered from its top edge downward over 1.5 s, at an even speed. A mask grows over the coloured panel, so the art itself is never stretched. At the end, panel 1 is fully coloured |
 | Text | When the wipe ends, "Part 1 of 5" appears centred under the painting (white, y ≈ −3.3), and "Press Space to continue" appears below it (light grey #BBBBBB, smaller, y ≈ −4.2) |
-| Continuing | After the prompt appears, a new press of Space (the `Jump` action) loads the Ending scene. Space during the wipe does nothing, and Space held since before the prompt doesn't count until it's pressed again |
+| Continuing | After the prompt appears, a new press of Space (the `Jump` action) loads the next room, or the Ending scene after the last room (room-02 spec). Space during the wipe does nothing, and Space held since before the prompt doesn't count until it's pressed again |
 | Ending scene | This spec creates `Assets/_Game/Scenes/Ending.unity` as a placeholder (camera and plain dark background only). The ending spec fills it in |
 | Build list | Room01, PaintingReveal, Ending, in that order. MainMenu is added at the top by its own spec |
 
@@ -59,7 +59,7 @@ To start here quickly, open `Assets/_Game/Scenes/PaintingReveal.unity` directly 
 ## Out of scope
 
 - The real painting art (HA04, AI art).
-- Revealing parts 2 to 5, remembering progress between rooms, and going to Room02 (HA03).
+- Revealing parts 2 to 5. Part 2, the progress between rooms and going to Room02 came later, in the room-02 spec.
 - Music and sound on this screen (HA04).
 - Fades between scenes, particles and camera moves.
 - Clicking with the mouse to continue.

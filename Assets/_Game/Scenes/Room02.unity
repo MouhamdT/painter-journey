@@ -1209,6 +1209,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PainterJourney.Rooms.Door
   closedBlock: {fileID: 1873220068}
+  config: {fileID: 11400000, guid: f64fd84f0db0244e1a9d58c35ff183ca, type: 2}
 --- !u!4 &1082455149
 Transform:
   m_ObjectHideFlags: 0
