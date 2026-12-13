@@ -830,3 +830,31 @@ The AI ran the Room 4 checks, the full game and the older checks for Rooms 2 and
 The AI ran the boss checks, the whole game and the older checks for Rooms 2 to 4 and the double Enter in Play Mode. All of them passed with an empty Console. The robot player won in 49 seconds with all 3 HP. A separate AI review found no serious bugs, but three problems with the fairness (see Changed). For each one, the AI first wrote a check that failed, then fixed it. The Windows build hasn't been tested with the boss.
 
 **Time spent:** About 1.5 hours
+
+## 2026-12-13 · Session 24 · New keys for jump and attack (HA03)
+
+**Goal:** Jump with W and attack with Space.
+
+**Model:** Claude Opus 5.5 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Let me jump with W and attack with Space.
+
+**What the AI produced:**
+* W jumps now, and Space attacks. J still attacks too.
+* A separate Continue action for the painting screen. It used the jump key before, so "Press Space to continue" would have stopped working.
+* The new keys in the main menu text, the HLD, CLAUDE.md, the specs and the playtests.
+
+**Accepted:**
+* J stays as a second attack key.
+
+**Changed (and why):**
+* Nothing this session.
+
+**Rejected (and why):**
+* Nothing this session.
+
+**How I verified it:**
+The AI ran all the playtests again with the new keys (193 checks). All of them passed with an empty Console. New checks test that Space doesn't jump, that J still attacks, and that only Space leaves the painting screen.
+
+**Time spent:** About 20 minutes
