@@ -36,7 +36,7 @@ Room 2 comes after the first painting screen. It's harder than Room 1 because th
 | HP in Room 2 | The player starts with 3 HP, because every room starts fresh |
 | Death | Restarts the room the player is in. Room 1 and its part of the painting aren't lost |
 | Painting, part 2 | Panel 2 gets the same sky and grass as panel 1, plus a small house from simple shapes: cream walls (#F0DFB8), a brick-red roof (#B5523B) and a brown door (#5A3E2B). The same brush wipe uncovers it. Panel 1 is already in colour |
-| Ending | Every painted panel in colour and the number of parts, "4 of 5" since the room-04 spec |
+| Ending | Every painted panel in colour and the number of parts, "5 of 5" since the boss spec |
 | Opening a screen directly | PaintingReveal and Ending opened on their own in the Editor show `PaintingConfig.revealedPart` (1), as before |
 
 ## Acceptance criteria

@@ -29,10 +29,10 @@ Room 4 is the scariest room. It's almost black, and the player only sees a circl
 | The last enemy | The whole room becomes as bright as a normal room, while the door opens. The painter's own light fades, because it isn't needed any more |
 | The player dies | The circle of light closes in 0.5 s. After 1 s the room restarts, dark again |
 | Finding the way | From the edge of each ledge, the next one is close enough to be inside the first circle of light |
-| Order of screens | ... → Room03 → painting (part 3) → Room04 → painting (part 4) → Ending |
+| Order of screens | ... → Room03 → painting (part 3) → Room04 → painting (part 4) → Ending. Since the boss spec, BossRoom comes before the Ending |
 | HP, falls and death | As in Room 3: 3 HP at the start, a fall costs no HP, death restarts Room04 |
 | Painting, part 4 | Sky and grass as in the other parts, a blue pond (#3F8FC4) in the grass, and a white duck (#F5F5F0) with an orange beak (#E8A33D) on it |
-| Ending | Parts 1 to 4 in colour and "4 of 5 parts painted" |
+| Ending | Every painted part in colour and the number of parts, "5 of 5" since the boss spec |
 
 ## Acceptance criteria
 
@@ -51,7 +51,7 @@ To start here quickly, open `Assets/_Game/Scenes/Room04.unity` and press Play.
 11. With only two of the three enemies dead, when I wait 2 s, the door stays closed and the room stays dark.
 12. When I finish Room03 and press Space after the wipe, Room04 loads.
 13. When I finish Room04, the painting shows parts 1 to 3 in colour, wipes part 4 in 1.5 s and says "Part 4 of 5". Part 4 has a pond with a duck.
-14. When I press Space after that wipe, the Ending shows parts 1 to 4 in colour and "4 of 5 parts painted".
+14. When I press Space after that wipe, BossRoom loads (boss spec). Before the boss existed, the Ending came here with "4 of 5 parts painted".
 15. With Play Mode stopped, when I set `lightRadius` to 3 on `DarkRoomConfig.asset` and press Play in Room04, the circle is half as wide. After the test I set it back to 6.
 16. When I play Rooms 1 to 3, they look and behave as before.
 17. During all the checks above, the Console shows no errors or warnings.
@@ -83,5 +83,5 @@ To start here quickly, open `Assets/_Game/Scenes/Room04.unity` and press Play.
 Read first: `CLAUDE.md`, `Docs/Plans/room-04.md`, and the specs `room-03`, `enemy-type-a`, `enemy-type-b`, `room-clear-door`, `painting-reveal` and `ending`.
 
 This spec replaces some older lines. Update them in the same task as the code, including their criteria, edge cases and examples:
-- `room-03`, `painting-reveal` and `ending`: Room04 follows Room03, and the full game ends with "4 of 5".
+- `room-03`, `painting-reveal` and `ending`: Room04 follows Room03, and the full game ended with "4 of 5" until the boss was added.
 - `main-menu`, `painting-reveal` and `room-clear-door`: the build list.

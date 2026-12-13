@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35e30eef29a3048ffb9edc5ae6d8c0b4, type: 3}
+  m_Name: BossConfig
+  m_EditorClassIdentifier: Assembly-CSharp::PainterJourney.Enemies.BossConfig
+  maxHealth: 12
+  hitProtection: 0.6
+  firstAttackDelay: 1.5
+  restTime: 1.2
+  restTimeAngry: 0.8
+  contactDamage: 1
+  dashWarning: 0.6
+  dashSpeed: 14
+  dashPast: 3
+  shotWarning: 0.5
+  shotCount: 3
+  shotInterval: 0.4
+  blobSpeed: 8
+  blobSize: 0.5
+  blobDamage: 1
+  slamWarning: 0.5
+  slamTime: 0.9
+  slamHeight: 5
+  splashSpeed: 7

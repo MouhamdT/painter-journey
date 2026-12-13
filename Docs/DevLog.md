@@ -793,3 +793,40 @@ I played Room 3 and the whole game myself before the commit. The climb and the s
 The AI ran the Room 4 checks, the full game and the older checks for Rooms 2 and 3 and the double Enter in Play Mode. All of them passed with an empty Console. A separate AI review found no bugs. It found three things that no check covered, so the AI added those checks, and they passed too. The Windows build hasn't been tested with Room 4.
 
 **Time spent:** About 55 minutes
+
+## 2026-12-13 · Session 23 · The boss, the Grey (HA03)
+
+**Goal:** Build the boss, the last part of HA03. It took the color out of the world, and every hit brings some of it back. Beating it finishes the painting.
+
+**Model:** Claude Opus 5.5 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Continue with the boss, with ideas that fit the concept of the game (from Session 21).
+* Approve the plan for the boss.
+
+**What the AI produced:**
+* A spec and a plan, which I approved. The AI calculated first if every attack can be dodged.
+* The BossRoom scene, Boss.cs with three attacks (dash, slam and shots), and BossConfig with all the numbers.
+* ColorReturn.cs, which gives the painting on the back wall its color back while the boss loses HP.
+* A short protection in Health.cs, which only the boss uses after a hit.
+* Part 5 of the painting (the painter at an easel) and a new title on the Ending when the painting is finished.
+* A playtest for the boss (40 checks). At the end, a simple robot player fights the whole boss with only the keys. The core loop check now plays the whole game (41 checks).
+
+**Accepted:**
+* The boss has no health bar. The color of the wall shows its HP.
+* Only the attacks hurt, and each one has its own warning, so the fight is hard but fair.
+
+**Changed (and why):**
+* The order of the attacks. The plan had the slam last, right before the dash. The robot player always got hit there: after the jump over the splash it landed too late to jump over the dash. Now the order is dash, slam, shots, and the spec was changed first.
+* After the review: the corner behind the boss was a safe place from the dash, so now the boss turns around and dashes into the room.
+* After the review: standing next to the boss could cost all 3 HP in one attack, so now it stops shooting after a hit.
+* After the review: a player who only pressed J almost won, so the protection after a hit is 0.6 s and not 0.4 s.
+
+**Rejected (and why):**
+* Random attacks, because the player couldn't learn the fight.
+* A boss that can be hit without a pause, because then the fight is only about pressing J fast.
+
+**How I verified it:**
+The AI ran the boss checks, the whole game and the older checks for Rooms 2 to 4 and the double Enter in Play Mode. All of them passed with an empty Console. The robot player won in 49 seconds with all 3 HP. A separate AI review found no serious bugs, but three problems with the fairness (see Changed). For each one, the AI first wrote a check that failed, then fixed it. The Windows build hasn't been tested with the boss.
+
+**Time spent:** About 1.5 hours

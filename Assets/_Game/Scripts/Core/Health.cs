@@ -21,18 +21,27 @@ namespace PainterJourney.Core
         public int Max { get; private set; }
         public bool IsDead { get; private set; }
 
+        private float protectedUntil;
+
         /// <summary>Sets the maximum and fills HP to it. The owner calls this once, in Awake.</summary>
         public void Initialize(int maxHealth)
         {
             Max = Mathf.Max(1, maxHealth);
             Current = Max;
             IsDead = false;
+            protectedUntil = 0f;
             Changed?.Invoke(Current, Max);
+        }
+
+        /// <summary>Ignores all damage for this many seconds. Only the boss uses it, after each hit.</summary>
+        public void Protect(float seconds)
+        {
+            protectedUntil = Time.time + seconds;
         }
 
         public void TakeDamage(int amount)
         {
-            if (amount <= 0 || IsDead || Max <= 0)
+            if (amount <= 0 || IsDead || Max <= 0 || Time.time < protectedUntil)
             {
                 return;
             }

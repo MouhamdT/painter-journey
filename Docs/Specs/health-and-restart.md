@@ -14,7 +14,7 @@ The player has 3 HP, sees them as 3 pips on screen, sees a clear red flash when 
 
 | Element | Decision |
 |---|---|
-| A hit | Costs 1 HP. Enemies later call `TakeDamage(1)` |
+| A hit | Costs 1 HP. Enemies later call `TakeDamage(1)`. Nobody is protected after a hit, except the boss (`Protect`, boss spec) |
 | Testing damage | Two test-only items in the ⋮ menu of the Health component: "Take 1 damage" and "Heal 1". No hazards or debug keys |
 | Invulnerability after a hit | None (rejected in Session 1). Every hit counts, even during the flash |
 | Knockback | None in this spec |
