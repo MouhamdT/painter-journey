@@ -940,3 +940,39 @@ I compared the sketches of the colors, the enemies, the boss and the rooms, and 
 I played the game and checked the sprites that I generated. While we were working I also checked the image the AI drew and the palette. The AI checked the size, colors and import settings of both sprites, and tested how they look in the rooms in Play Mode, without saving them in the scenes.
 
 **Time spent:** About 75 minutes
+
+
+## 2026-12-25 · Session 27 · The paint pot and the Grey (HA04)
+
+**Goal:** Generate the last two characters, the paint pot and the boss, so that all four are ready for the rooms.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app) for the prompts, checks and Unity tests. ChatGPT (6.3 Astra) for the images.
+
+**Key prompts (summarised):**
+* Use ChatGPT for the last two characters instead of Retro Diffusion.
+* The image prompts `paint-pot` and `grey` from Docs/ArtStyle.md, pasted into ChatGPT as they are, with the style sheet attached.
+* Check each image against the style guide.
+* Use ChatGPT's version of the paint pot, move it down one pixel, test it in the rooms and log it.
+* Use the Grey unchanged and log it.
+
+**What the AI produced:**
+* A style sheet with the finished painter and duck, as the reference image for ChatGPT.
+* From ChatGPT, for each character: a large image and a small version in the exact game size.
+* A check of size, colors and background for both, the import into Unity, and the lines in the asset log.
+
+**Accepted:**
+* ChatGPT's 32 × 32 paint pot.
+* The Grey, without any change.
+
+**Changed (and why):**
+* The tool for these two characters is now ChatGPT, and the style guide says so.
+* Both prompts now tell the tool not to draw the characters from the style sheet.
+* The paint pot was moved down one pixel, because it would have floated above the platform.
+
+**Rejected (and why):**
+* The paint pot that Claude Code shrank from the large image. Its brushes looked like candles, and ChatGPT's version was rounder.
+
+**How I verified it:**
+I looked at the pictures of both characters next to the others and in the rooms. I also opened both sprites in Unity and checked their import settings. The AI checked the size, colors and background of both files, and tested them in Play Mode without saving them in the scenes.
+
+**Time spent:** About 20 minutes

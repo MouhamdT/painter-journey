@@ -10,6 +10,8 @@ The prompts are in [ArtStyle.md](ArtStyle.md) under Prompts. A line names the pr
 |---|---|---|---|---|---|
 | `Assets/_Game/Art/Sprites/painter.png` (original: `ArtSource/painter.png`) | Retro Diffusion, RD Lite, Default style, 48 × 48, background removed, with `painter-sketch.png` and `palette.hex`. The third of four images | `painter`, v1 | Mine under Retro Diffusion's terms, no credit needed | Cleaned up in code by Claude Code: hair dark grey, eye 2 px wide, outline and beret brim closed in near black, stray pixels removed, gap between the legs cleaned. Cut to 32 × 48 with the body in the middle | 2026-12-25 |
 | `Assets/_Game/Art/Sprites/duck.png` (original: `ArtSource/duck.png`) | Retro Diffusion, RD Lite, Default style, 32 × 32, background removed, with `duck-sketch.png` and `palette-duck.hex`. The first of two images | `duck`, v1 | Mine under Retro Diffusion's terms, no credit needed | Changed in code by Claude Code: body dark grey with a mid grey outline, shading lines and stray yellow removed, eyes redrawn with pupils and slanted lids, open beak redrawn, legs slimmer. Body shape, wing line and pose are from the original | 2026-12-25 |
+| `Assets/_Game/Art/Sprites/paint-pot.png` (originals: `ArtSource/paint-pot-large.png`, `ArtSource/paint-pot.png`) | ChatGPT (6.3 Astra), with `style-sheet.png`. It generated the large image and then made the 32 × 32 version from it with its own code | `paint-pot`, v1 | Mine under OpenAI's terms, no credit needed | Moved down by 1 pixel in code by Claude Code, so it stands on the platform. Nothing redrawn | 2026-12-25 |
+| `Assets/_Game/Art/Sprites/grey.png` (originals: `ArtSource/grey-large.png`, `ArtSource/grey.png`) | ChatGPT (6.3 Astra), with `style-sheet.png`. It generated the large image and then made the 51 × 77 version from it with its own code | `grey`, v1 | Mine under OpenAI's terms, no credit needed | None | 2026-12-25 |
 
 ## References (not in the game)
 
@@ -20,6 +22,7 @@ These only guided an image tool. They are in `ArtSource/reference/`.
 | `painter-sketch.png` | Claude Code, drawn as code | Reference image for `painter` | 2026-12-25 |
 | `palette.hex` | Claude Code, from the palette in ArtStyle.md | Palette for Retro Diffusion | 2026-12-25 |
 | `anchor-painter.png` | Copy of the finished `painter.png` | Reference image (the anchor) for every other prompt | 2026-12-25 |
+| `style-sheet.png` | The finished `painter.png` and `duck.png`, enlarged in code | Reference image for `paint-pot` and `grey` in ChatGPT | 2026-12-25 |
 | `duck-sketch.png` | Claude Code, drawn as code | Reference image for `duck` | 2026-12-25 |
 | `palette-duck.hex`, `palette-enemies.hex` | Claude Code, colours from the palette in ArtStyle.md | Palettes for the enemies in Retro Diffusion | 2026-12-25 |
 
@@ -28,6 +31,7 @@ These only guided an image tool. They are in `ArtSource/reference/`.
 | Tool | What its terms say | Checked |
 |---|---|---|
 | Retro Diffusion (RD Lite and RD Core) | You own the images if you follow the terms, so they can be published in a game. Images made with free usage are shown in their public gallery, and they may be used to train their models | 2026-12-25, terms updated 2026-12-22 |
+| ChatGPT (my own workspace) | The workspace owner, which is me, owns the images, and I found no credit rule. Content isn't used for training unless the owner agrees, and the training switch is off. Other users may get similar images, so I don't claim they are unique | 2026-12-25, OpenAI Services Agreement from 2026-01-01 |
 
 ## Credits a licence asks for
 

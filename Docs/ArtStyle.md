@@ -104,9 +104,9 @@ Backgrounds stay darker and simpler than the platforms. Only the floor and the p
 | Asset | Size in px | Used in | Tool |
 |---|---|---|---|
 | `painter` (anchor) | 32 × 48 | Rooms, boss room | Retro Diffusion, RD Lite at 48 × 48 |
-| `duck` | 32 × 32 | Rooms 1 to 4 | Retro Diffusion or PixelLab |
-| `paint-pot` | 32 × 32 | Rooms 1 to 4 | Retro Diffusion or PixelLab |
-| `grey` | 51 × 77 | Boss room | Retro Diffusion or PixelLab |
+| `duck` | 32 × 32 | Rooms 1 to 4 | Retro Diffusion, RD Lite at 32 × 32 |
+| `paint-pot` | 32 × 32 | Rooms 1 to 4 | ChatGPT, cut to size in code |
+| `grey` | 51 × 77 | Boss room | ChatGPT, cut to size in code |
 | `painting` | 160 × 96 menu, 240 × 144 Ending, 320 × 192 painting screen, 440 × 264 boss room | Menu, painting screen, Ending, boss room | Gemini |
 | `bg-room01` | 512 × 256 | Room 1 | Gemini |
 | `bg-room02` | 704 × 368 | Room 2 | Gemini |
@@ -121,7 +121,7 @@ Backgrounds stay darker and simpler than the platforms. Only the floor and the p
 **Budget and order:**
 
 1. `painter` first, 4 tries, because every other prompt attaches it.
-2. `duck`, `paint-pot` and `grey` in the same tool, 2 to 4 tries each. On 2026-12-25, one RD Lite image used 7% of the free usage, and the site offered a daily free amount for 5 more. If it runs out, use PixelLab's trial or ChatGPT with the anchor attached, and note it in the asset log.
+2. `duck` in Retro Diffusion. On 2026-12-25, one RD Lite image used 7% of the free usage. Then `paint-pot` and `grey` in ChatGPT, 2 to 4 tries each. ChatGPT makes large images that aren't on our pixel grid, so code scales them down, snaps them to the palette and removes the background. If that doesn't look right, go back to RD Lite.
 3. The 7 Gemini images, 3 to 4 tries each, so 21 to 28. Start with `painting`. Google doesn't publish the limit. It resets every 5 hours up to a weekly cap, and guides say about 20 images a day, so plan at least two days.
 4. `music-rooms`, 3 to 4 tries of about 12 a month in Stable Audio.
 
@@ -189,10 +189,10 @@ One object, full body, centred, facing right. Transparent background. No text, n
 
 ### `paint-pot` (style v1)
 
-Attach the anchor.
+In ChatGPT, attach `ArtSource/reference/style-sheet.png`. It shows the anchor and the finished duck, enlarged.
 
 ```text
-An enemy: an old round paint pot that came alive. Dark grey metal with a mid grey outline and dents. Three worn, dried-out paintbrushes stick out of the top. Thick orange-red paint runs over the rim and down the left and right sides, but never touches the eye. One big, round, flat orange-red eye in the middle of the pot, with a near-black ring around it, a near-black pupil that looks to the right, and no glow. No blue, no green. As wide as it is tall. In the same style as the attached image. Drawn as a tiny game sprite, 32 × 32 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
+An enemy: an old round paint pot that came alive. Dark grey metal with a mid grey outline and dents. Three worn, dried-out paintbrushes stick out of the top. Thick orange-red paint runs over the rim and down the left and right sides, but never touches the eye. One big, round, flat orange-red eye in the middle of the pot, with a near-black ring around it, a near-black pupil that looks to the right, and no glow. No blue, no green. As wide as it is tall. In the same style as the attached image, but don't draw the characters from it. Drawn as a tiny game sprite, 32 × 32 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
 
 Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
 
@@ -201,10 +201,10 @@ One object, full body, centred, facing right. Transparent background. No text, n
 
 ### `grey` (style v1)
 
-Attach the anchor.
+In ChatGPT, attach `ArtSource/reference/style-sheet.png`. It shows the anchor and the finished duck, enlarged.
 
 ```text
-The boss: a tall, heavy figure hidden under an old dust sheet that hangs down to the floor in big folds with a torn edge. The sheet makes a deep hood, and inside the hood there is only empty near-black darkness: no face and no eyes. Old, dried mid grey paint stains on the sheet. Only dark grey and mid grey, with a mid grey outline. Its hands are hidden and it holds nothing. No yellow, orange-red, blue, green or cream. About two thirds as wide as tall. In the same style as the attached image. Drawn as a tiny game sprite, 51 × 77 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
+The boss: a tall, heavy figure hidden under an old dust sheet that hangs down to the floor in big folds with a torn edge. The sheet makes a deep hood, and inside the hood there is only empty near-black darkness: no face and no eyes. Old, dried mid grey paint stains on the sheet. Only dark grey and mid grey, with a mid grey outline. Its hands are hidden and it holds nothing. No yellow, orange-red, blue, green or cream. About two thirds as wide as tall. In the same style as the attached image, but don't draw the characters from it. Drawn as a tiny game sprite, 51 × 77 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
 
 Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
 
@@ -311,6 +311,8 @@ Each note says what drifted and what fixed it.
 - **`painter`, reference and palette (2026-12-25):** with the sketch and `palette.hex` attached, all four images had the right size and pose and no colour outside the palette.
 - **`duck`, first try (2026-12-25):** RD Core with the sketch gave a messy body with too much detail, a dark outline and orange-red in the eyes and beak. Not used. The next try uses RD Lite, which followed the painter's sketch closely, and a palette without orange-red.
 - **`duck`, second try (2026-12-25):** RD Lite with the sketch and `palette-duck.hex` gave a clean duck shape and no orange-red, but the greys were swapped (mid grey body, near black outline), the eyes had no pupils, and there was yellow on the beak and a foot. Fixed in code instead of a new try. In the Unity test the dark body blends into a dark grey wall, but the outline and the eyes keep it easy to see.
+- **`paint-pot`, first try (2026-12-25):** ChatGPT got the design right at once: one eye, three brushes and paint over the rim. The large image was taller than wide, so ChatGPT made its own 32 × 32 version with shorter brushes, in our exact colours and with a transparent background. It was better than the version Claude Code shrank from the large image, so that one wasn't used.
+- **`grey`, first try (2026-12-25):** ChatGPT followed the prompt and made its own 51 × 77 version, used without any change. In the Unity test it fits the boss's hit box. The empty hood is hard to see on a near-black wall, so check it again with the eye and the painting in place.
 
 ## For the build steps
 
