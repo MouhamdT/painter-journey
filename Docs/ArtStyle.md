@@ -1,0 +1,338 @@
+# Art Style: The Painter's Journey
+
+**Style version: v1** (2026-12-25)
+
+When the palette, the lines, the view or the mood changes, raise the version here first. The asset log records the version that made each asset.
+
+**The idea:** the Grey took the colour out of the world. The rooms and the enemies are grey. Only the painter and the painting are colourful, so colour always means hope.
+
+## 1. Palette
+
+| Colour | Hex | Job |
+|---|---|---|
+| Near black | `#1B1A1F` | Darkness, and the outline of the painter |
+| Dark grey | `#3A3A3A` | Enemies and walls |
+| Mid grey | `#77767D` | Platforms, and the outline of the enemies |
+| Cream | `#F0DFB8` | Skin, canvas, text |
+| Yellow | `#F2D27A` | Light, the open door, selected buttons, warnings |
+| Orange-red | `#E0603A` | Danger: enemy paint and the paint pot's eye |
+| Sky blue | `#7EC8E3` | The painter, the brush stroke and HP |
+| Green | `#6DBE5A` | Grass and trees |
+
+- Green appears only in the painting and in small stains on the painter. Blue appears only on things that belong to the painter, and in the painting.
+- In the painting, all eight colours are free to use. There, orange-red is a roof and apples, not danger.
+
+## 2. Shapes and lines
+
+- Chunky, simple shapes that read at game size.
+- The painter has a 1 px near-black outline. The enemies have a 1 px mid grey outline, because a dark outline disappears in the dark rooms.
+- Everything that hurts the player has yellow or orange-red on it.
+
+## 3. Size
+
+- **32 pixels per unit** for the whole game. Never scale a sprite in the scene to make it fit.
+- The painter is 32 × 48 px, the duck and the paint pot 32 × 32, the Grey 51 × 77.
+- Import settings for sprites: Sprite (2D and UI), Single, 32 pixels per unit, Point (no filter), compression None.
+- UI: one art pixel is 3 × 3 px at 1920 × 1080, so an HP drop is 16 × 16 px of art.
+
+- When an original is cut to size, keep its proportions, centre it and put the feet on the bottom row. Never stretch it.
+- Folders: `Assets/_Game/Art/` with `Sprites`, `Backgrounds`, `Tiles` and `UI`, and `Assets/_Game/Audio/` with `SFX` and `Music`. Originals go untouched into `ArtSource/`.
+- Sounds: effects are mono `.wav` (Decompress On Load, ADPCM). Music is `.ogg` (Streaming, Vorbis).
+
+## 4. View and light
+
+- Side view at eye level. Light comes from the top left.
+- Every character is drawn facing right. Code flips it.
+
+## 5. Mood
+
+Dark, tense, hopeful. The painting is the exception: it is bright and happy.
+
+## 6. Never
+
+- No text inside images. No blur, no smooth gradients.
+- No shadow on the ground, no glow painted into a sprite. Light is made in Unity.
+- No blue or green on an enemy.
+- No colour outside the palette.
+
+## The cast
+
+| In the game | In the code | Story |
+|---|---|---|
+| The painter | `PlayerController` | Brings the colour back |
+| The grey duck | `Chaser` | Fell out of the painting and lost its colour. Yellow eyes |
+| The paint pot | `Shooter` | The painter's old pot of worn brushes, with paint running over the rim. One orange-red eye |
+| The Grey | `Boss` | Took the colour out of the world. It hides under an old dust sheet, with one eye in the dark hood, and carries a huge worn brush |
+
+Sizes, speeds and attacks stay as the specs say. Only the look changes.
+
+## The rooms
+
+The whole game is one trip through the painter's abandoned house.
+
+| Scene | Place |
+|---|---|
+| Menu, painting screen, Ending, credits | A warm corner of the studio |
+| Room 1 | The entrance hall, with the front door and small, faint stairs |
+| Room 2, the gap | The gallery, cracked where the floor is missing |
+| Room 3, the tower | The stairwell, with high, narrow windows |
+| Room 4, the dark | The cellar, with jars and statues under sheets |
+| Boss room | The great hall, with the painting in grey between curtains |
+
+Backgrounds stay darker and simpler than the platforms. Only the floor and the platforms get a bright top edge, so the player always sees where to stand.
+
+## Style block (v1)
+
+> Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
+
+## Tech blocks
+
+**For one object:**
+
+> One object, full body, centred, facing right. Transparent background. No text, no ground, no shadow on the ground, no frame. Square image.
+
+**For a scene:**
+
+> One full scene that fills the whole image to the edges. No living people or animals, no text, no signature, no border around the image. Wide image.
+
+## Asset list
+
+**Generate** is made in an image or music tool, **code** is made by the agent, and **pack** comes from a free pack.
+
+### Generate: 11 images and 1 track
+
+| Asset | Size in px | Used in | Tool |
+|---|---|---|---|
+| `painter` (anchor) | 32 × 48 | Rooms, boss room | Retro Diffusion or PixelLab |
+| `duck` | 32 × 32 | Rooms 1 to 4 | Retro Diffusion or PixelLab |
+| `paint-pot` | 32 × 32 | Rooms 1 to 4 | Retro Diffusion or PixelLab |
+| `grey` | 51 × 77 | Boss room | Retro Diffusion or PixelLab |
+| `painting` | 160 × 96 menu, 240 × 144 Ending, 320 × 192 painting screen, 440 × 264 boss room | Menu, painting screen, Ending, boss room | Gemini |
+| `bg-room01` | 512 × 256 | Room 1 | Gemini |
+| `bg-room02` | 704 × 368 | Room 2 | Gemini |
+| `bg-room03` | 704 × 368 | Room 3 | Gemini |
+| `bg-room04` | 704 × 368 | Room 4 | Gemini |
+| `bg-hall` | 704 × 368 | Boss room, behind `painting` and its frame | Gemini |
+| `bg-studio` | 640 × 360 | Menu, painting screen, Ending, credits | Gemini |
+| `music-rooms` | 60 to 90 s loop, `.ogg` | Rooms and boss | Stable Audio |
+
+**Cutting to size:** the four sizes of the painting come from one original, and each one divides into 5 equal parts. Backgrounds are scaled to their full width, and the extra rows are cut from the top only (32 for Room 1, 28 for the other rooms and the hall). The floor begins at the bottom edge, so never cut there.
+
+**Budget and order:**
+
+1. `painter` first, 4 tries, because every other prompt attaches it.
+2. `duck`, `paint-pot` and `grey` in the same tool, about 2 tries each. That makes 10, which is all of Retro Diffusion's free balance. If it runs out, use PixelLab's trial or ChatGPT with the anchor attached, and note it in the asset log.
+3. The 7 Gemini images, 3 to 4 tries each, so 21 to 28. Start with `painting`. Google doesn't publish the limit. It resets every 5 hours up to a weekly cap, and guides say about 20 images a day, so plan at least two days.
+4. `music-rooms`, 3 to 4 tries of about 12 a month in Stable Audio.
+
+These numbers are from Lesson 10 (December 2026). Check them in the tool first.
+
+### Code
+
+| File | Size | Used in |
+|---|---|---|
+| `wall`, `floor` | 32 × 32 px, tiled | Rooms, boss room |
+| `platform`, `platform-moving` | 32 × 16 px, tiled | Rooms, Room 3 |
+| `door-closed`, `door-open` | 32 × 64 px | Rooms, boss room |
+| `brush-stroke` | 48 × 38 px | Player attack |
+| `blob`, `blob-boss` | 13 × 13 and 16 × 16 px | Paint pot, the Grey |
+| `splash`, `drip` | 16 × 16 px | Blobs, enemies |
+| `eyes-duck`, `eye-pot` | fits the art | Room 4, glowing in the dark |
+| `grey-brush`, `grey-eye` | about 16 × 77 and 8 × 7 px | The Grey |
+| `painting-frame` | one for each size of the painting | Menu, painting screen, Ending, boss room |
+| `painting-grey` | same as `painting` | Unpainted parts, boss room |
+| `button`, `button-selected`, `panel` | 9-slice | Menu, Ending, credits |
+| `hp-full`, `hp-empty` | 16 × 16 px | HUD |
+| Credits screen, and a Credits button in the menu | | Built from the asset log |
+| Player sounds | `.wav` | Footstep, jump, land, brush swing, brush hit, blob washed away, hurt, fall |
+| Enemy sounds | `.wav` | Duck notices you, duck jumps the gap, duck dies, pot shoots, pot dies, blob splash |
+| Boss sounds | `.wav` | Warning, dash, slam, shot, hurt, defeated |
+| Other sounds | `.wav` | Door opens, light grows (Room 4), painting wipe, continue, button move, button press |
+| `jingle-win` | `.wav` | The Ending opens with the finished painting |
+| `jingle-lose` | `.wav`, under 1 s | The painter reaches 0 HP |
+
+**Variants made by code:** the grey painting (palette swap), motion and hit flash instead of animation frames, and sounds at a random pitch.
+
+### Pack
+
+| Asset | Licence needed |
+|---|---|
+| One pixel font for all text | CC0 or OFL |
+
+## Prompts
+
+Paste a prompt as it is. If a result is wrong, don't reword it in the tool: the agent changes one thing here and adds a prompt note.
+
+### `painter` (style v1)
+
+The anchor. Make four and keep the best. No reference image yet.
+
+```text
+The hero of the game: a young painter with a sky blue beret and a sky blue smock, a cream apron with small paint stains in orange-red, green and yellow, dark grey trousers and mid grey shoes. Cream skin, short dark grey hair, a simple near-black eye. The painter stands ready and holds a paintbrush upright in the front hand, close to the body, like a sword. The brush has a mid grey handle and a sky blue tip, and the tip is not higher than the beret. Near-black outline. About two thirds as wide as tall, brush included. Drawn as a tiny game sprite, 32 × 48 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
+
+Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
+
+One object, full body, centred, facing right. Transparent background. No text, no ground, no shadow on the ground, no frame. Square image.
+```
+
+### `duck` (style v1)
+
+Attach the anchor.
+
+```text
+An enemy: a duck that fell out of a painting and lost all its colour. Dark grey body with a few near-black cracks like old dried paint, a mid grey outline and a mid grey beak that is open and angry. Two big, flat, bright yellow eyes with no glow around them. The body faces right and the head is turned a little towards us, so both eyes are visible. It leans forward, ready to run. No blue, no green. As wide as it is tall. In the same style as the attached image. Drawn as a tiny game sprite, 32 × 32 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
+
+Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
+
+One object, full body, centred, facing right. Transparent background. No text, no ground, no shadow on the ground, no frame. Square image.
+```
+
+### `paint-pot` (style v1)
+
+Attach the anchor.
+
+```text
+An enemy: an old round paint pot that came alive. Dark grey metal with a mid grey outline and dents. Three worn, dried-out paintbrushes stick out of the top. Thick orange-red paint runs over the rim and down the left and right sides, but never touches the eye. One big, round, flat orange-red eye in the middle of the pot, with a near-black ring around it, a near-black pupil that looks to the right, and no glow. No blue, no green. As wide as it is tall. In the same style as the attached image. Drawn as a tiny game sprite, 32 × 32 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
+
+Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
+
+One object, full body, centred, facing right. Transparent background. No text, no ground, no shadow on the ground, no frame. Square image.
+```
+
+### `grey` (style v1)
+
+Attach the anchor.
+
+```text
+The boss: a tall, heavy figure hidden under an old dust sheet that hangs down to the floor in big folds with a torn edge. The sheet makes a deep hood, and inside the hood there is only empty near-black darkness: no face and no eyes. Old, dried mid grey paint stains on the sheet. Only dark grey and mid grey, with a mid grey outline. Its hands are hidden and it holds nothing. No yellow, orange-red, blue, green or cream. About two thirds as wide as tall. In the same style as the attached image. Drawn as a tiny game sprite, 51 × 77 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
+
+Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
+
+One object, full body, centred, facing right. Transparent background. No text, no ground, no shadow on the ground, no frame. Square image.
+```
+
+### `painting` (style v1)
+
+Attach the anchor, so the painter in part 5 looks the same.
+
+```text
+A happy, colourful landscape painting. This picture is the one bright place in a dark game: full daylight, clear strong colours, a light sky, no heavy shadows. For this picture only, the mood is happy and hopeful, not dark or tense. One wide sky blue sky with a few cream clouds and one green meadow run through the whole picture. From left to right, in five equal parts: an open meadow with a yellow sun; a small cream house with an orange-red roof; a big green tree with orange-red apples; a sky blue pond with a cream duck with an orange-red beak; the painter from the attached image, painting at an easel. Each thing stays inside its own fifth of the picture. Leave some extra sky at the top and grass at the bottom. In the same style as the attached image. Drawn as low-resolution pixel art, 320 pixels wide, with visible square pixels, all the same size.
+
+Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
+
+One full scene that fills the whole image to the edges. No other people, no text, no signature, no border around the image. Wide image, ratio 3:2.
+```
+
+### `bg-room01` (style v1)
+
+Attach the anchor.
+
+```text
+The entrance hall of an old, abandoned house, seen straight from the side. On the left third, a closed double front door with an arched window above it. Next to it, a coat stand with one old coat. A few old portraits on the wall with faces too dark to see. An unlit chandelier hangs on a long chain, well below the top. On the right, a small, faint staircase drawn flat against the back wall, almost as dark as the wall. The area around the door is calm and empty. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 512 pixels wide, with visible square pixels, all the same size.
+
+Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
+
+One full scene that fills the whole image to the edges. No living people or animals, no text, no signature, no border around the image. Wide image. Ratio 16:9.
+```
+
+### `bg-room02` (style v1)
+
+Attach the anchor.
+
+```text
+A long picture gallery in an old, abandoned house, seen straight from the side. Crooked, empty picture frames of different sizes hang on the wall. About a third of the way from the left, a big crack runs down the wall to the bottom edge. The rest of the wall is plain. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 704 pixels wide, with visible square pixels, all the same size.
+
+Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
+
+One full scene that fills the whole image to the edges. No living people or animals, no text, no signature, no border around the image. Wide image. Ratio 16:9.
+```
+
+### `bg-room03` (style v1)
+
+Attach the anchor.
+
+```text
+The inside of a tall, old stairwell in an abandoned house, seen straight from the side. Four high, narrow windows with round tops and weak grey moonlight. Faint old stairs with a thin handrail go up along the back wall, flat against it, almost as dark as the wall. Everything pulls the eye upwards. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 704 pixels wide, with visible square pixels, all the same size.
+
+Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
+
+One full scene that fills the whole image to the edges. No living people or animals, no text, no signature, no border around the image. Wide image. Ratio 16:9.
+```
+
+### `bg-room04` (style v1)
+
+Attach the anchor.
+
+```text
+The cellar of an old, abandoned house, seen straight from the side. Low brick arches along the back wall. Shelves with old dusty jars between the arches. Three statues covered with sheets stand on the bottom edge, with only the shape of a head and shoulders under the cloth. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 704 pixels wide, with visible square pixels, all the same size.
+
+Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
+
+One full scene that fills the whole image to the edges. No living people or animals, no text, no signature, no border around the image. Wide image. Ratio 16:9.
+```
+
+### `bg-hall` (style v1)
+
+Attach the anchor.
+
+```text
+The great hall of an old, abandoned house, seen straight from the side. The middle of the wall is empty and flat near black, about 70 percent of the image's width and 80 percent of its height, because a painting goes there. Heavy, torn curtains hang open at the far left and the far right. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 704 pixels wide, with visible square pixels, all the same size.
+
+Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
+
+One full scene that fills the whole image to the edges. No living people or animals, no text, no signature, no border around the image. Wide image. Ratio 16:9.
+```
+
+### `bg-studio` (style v1)
+
+Attach the anchor.
+
+```text
+A quiet corner of a painter's old studio at night, seen straight from the side. The middle 60 percent of the width is empty, dark wall, because a painting and text go there. In the left fifth, a narrow window with weak moonlight and a canvas covered with a sheet. In the right fifth, a small wooden table with one lit lamp, a few jars and brushes. Use near black, dark grey and mid grey, with yellow and cream only on the lamp and the light around it. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 640 pixels wide, with visible square pixels, all the same size.
+
+Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
+
+One full scene that fills the whole image to the edges. No living people or animals, no text, no signature, no border around the image. Wide image. Ratio 16:9.
+```
+
+### `music-rooms` (style v1)
+
+Paste it into Stable Audio. There is no image to attach.
+
+```text
+Instrumental background music for a dark 2D side-view game in an abandoned house. Slow music box melody over a low, soft drone and a quiet, steady pulse. Dark, tense, with a little hope. 80 BPM, minor key, same volume from start to end, no intro, no fade out, no drum fills, no vocals, so it can loop.
+```
+
+## Prompt notes
+
+None yet. Each note says what drifted and which words fixed it.
+
+## For the build steps
+
+What the first art step has to change in the game, found by comparing this guide with the scenes and scripts. No hit box may change, so run `/playtest` for every room afterwards.
+
+**Characters and rooms**
+
+- **Scale:** today every object is a 1 × 1 square stretched by its scale. With real sprites the scale becomes 1, and the collider gets the old size (painter 1 × 1.5). The Grey's collider is already right. Floors, walls and platforms use Draw Mode Tiled. Three children undo their parent's scale today and change too: `ShooterRider` (Room 3), `PainterLight` (Room 4) and `ClosedBlock` (the doors).
+- **Brush stroke and blobs:** `PlayerAttack` and `PaintBlob` set a scale in code. They must place a sprite of the right size, and the blob's collider gets its size from the config.
+- **Facing:** only the boss turns today. The painter turns with its facing, the duck toward where it walks, and the paint pot toward the player. Only the art flips, never the collider or the light. The `FacingMarker` square goes away, and the player-movement spec changes first.
+- **Old colours:** Unity multiplies a sprite by its colour, so that colour becomes white. The HUD and the buttons swap sprites instead of colours. The camera background becomes `#1B1A1F`, also so the gap in Room 2 is dark.
+- **Hit flash:** the red tint is almost invisible on a dark grey sprite, so the flash needs a small shader.
+- **Room 4:** the glowing eyes are separate sprites and sit exactly on the eyes of the art, in both directions.
+
+**Boss room**
+
+- **Painting:** the colour returns today by tinting plain squares. A real picture can't lose its colour that way, so it needs a shader or a grey copy that fades out. Only the painting gets its colour back. The hall stays grey.
+- **The Grey's eye** changes colour with each attack, so it is a separate sprite, and the prompt asks for an empty hood. The spec's white eye for the slam becomes cream.
+- **The Grey's brush** is a separate sprite that code moves: a staff while it rests, behind it for the dash, overhead for the slam, and raised to throw the shots. The brush never hurts the player. During the dash it stays behind the body, so it doesn't look like it can hit.
+- **The boss spec** still says the Grey looks like the painter. It changes before the boss is built.
+
+**Screens**
+
+- **Cameras:** the menu, painting screen and Ending go from size 5 to 5.625. Then `bg-studio` fills the screen and one art pixel is exactly 3 × 3 screen pixels. In the rooms it isn't a whole number, so test the Pixel Perfect Camera with the painter before making the other images.
+- **Painting:** the panels and the frame on the menu and the Ending get the new sizes, 5 × 3 and 7.5 × 4.5 units.
+
+**Sound**
+
+- Enemies, blobs and buttons disappear in the same moment as their sound, so a sound never plays from them. One audio object survives scene loads, so the music doesn't restart after every death. The sound spec decides how scenes reach it without a singleton.
+- The HLD promises calm music between rooms and faster music in fights. HA04 needs only one track, so decide this in the sound spec and update the HLD.

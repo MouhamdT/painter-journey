@@ -858,3 +858,47 @@ The AI ran the boss checks, the whole game and the older checks for Rooms 2 to 4
 The AI ran all the playtests again with the new keys (193 checks). All of them passed with an empty Console. New checks test that Space doesn't jump, that J still attacks, and that only Space leaves the painting screen.
 
 **Time spent:** About 20 minutes
+
+
+## 2026-12-25 · Session 25 · Art style guide and asset plan (HA04)
+
+**Goal:** Start HA04. Decide how the whole game looks and plan every asset before I generate anything.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Start HA04 from the brief and the lectures, and explain how it relates to the final project.
+* Set the art direction to pixel art, and show the proposed palette before it is approved.
+* Redesign the enemies so they come from the story and the world of painting. Keep the grey duck and use an old paint pot as the Shooter.
+* Sketch the rooms before writing any background prompts.
+* Change the boss and Room 1. Use the dust sheet boss, and let it hold a brush.
+* Write the background prompts, with a front door and small, faint stairs in the entrance hall.
+
+**What the AI produced:**
+* Quick sketches drawn in code: the 8 colors, several enemies and bosses, and all the rooms with their real platforms.
+* Docs/ArtStyle.md with the six parts of the style guide, the style block and tech blocks, and the asset list for the whole game.
+* 11 image prompts (the painter, two enemies, the boss, the painting and six backgrounds) and one music prompt.
+* A review of the guide by separate AI reviewers, before any free image was used.
+
+**Accepted:**
+* Pixel art with 8 colors. The rooms and the enemies are grey, and only the painter and the painting are colorful.
+* The grey duck as the Chaser and the old paint pot as the Shooter.
+* The entrance hall as Room 1, so the game is one trip through the painter's house.
+
+**Changed (and why):**
+* The first enemies were plain monsters. I asked for new ones, because they had nothing to do with the story.
+* The boss was a grey copy of the painter. I asked for other ideas and chose the figure under an old dust sheet, from three options.
+* I asked for a brush in the boss's hand. The brush also shows which attack comes next.
+* Room 1 was the old studio. I compared three new rooms and chose the entrance hall. The studio is now only on the menu and the painting screens.
+* After the review: several prompts contradicted themselves. For example, the painting had to be happy and dark at the same time, and the gallery needed picture frames but the prompt said "no frame".
+* After the review: the guide now lists what has to change in the game before real art fits, such as enemies that turn around and sprites that aren't stretched.
+
+**Rejected (and why):**
+* The ink blot and the paint tube as enemies. I asked for other ideas from the story instead.
+* The dead apple tree as the Shooter, because I didn't like it and wanted something related to paintings.
+* The palette as the Shooter, which was the AI's favorite. I chose the paint pot with the worn brushes.
+
+**How I verified it:**
+I compared the sketches of the colors, the enemies, the boss and the rooms, and chose or changed each one before it went into the guide. The AI checked that every generated asset has a prompt, that all image prompts use the same style block, and that only the 8 colors appear. Separate AI reviewers compared the guide with the HA04 brief, the scenes and the scripts, and the problems they found were fixed. Nothing was tested in Play Mode, because the game itself didn't change.
+
+**Time spent:** About 40 minutes
