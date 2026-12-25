@@ -902,3 +902,41 @@ The AI ran all the playtests again with the new keys (193 checks). All of them p
 I compared the sketches of the colors, the enemies, the boss and the rooms, and chose or changed each one before it went into the guide. The AI checked that every generated asset has a prompt, that all image prompts use the same style block, and that only the 8 colors appear. Separate AI reviewers compared the guide with the HA04 brief, the scenes and the scripts, and the problems they found were fixed. Nothing was tested in Play Mode, because the game itself didn't change.
 
 **Time spent:** About 40 minutes
+
+
+## 2026-12-25 · Session 26 · The painter and the duck (HA04)
+
+**Goal:** Generate the first two characters, the painter (the anchor for all other art) and the grey duck, and get them ready for Unity.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app) for the sketches, prompts, checks and clean-up. Retro Diffusion for the images: RD Lite for both characters, and RD Core for one duck that wasn't used.
+
+**Key prompts (summarised):**
+* The image prompts `painter` and `duck` from Docs/ArtStyle.md, pasted into Retro Diffusion as they are.
+* Check the generated images against the style guide.
+* Clean up painter 3 in code (hair and trousers) and test it in Unity.
+* Draw a duck sketch first, as a reference image for the tool.
+* Try RD Lite before using the AI's own drawing of the duck.
+* Use the cleaned-up duck, import it, test it in the rooms and log it.
+
+**What the AI produced:**
+* Reference sketches drawn in code for the painter and the duck, and palette files with only our colors.
+* A clean-up in code of the two images I generated, and the import into Unity.
+* Docs/AssetLog.md with a line for each asset, prompt notes in Docs/ArtStyle.md, and an Assets section in CLAUDE.md.
+
+**Accepted:**
+* The third of four painters.
+* The first RD Lite duck, after the clean-up. The eyes and the beak were redrawn in code, and the rest is from the generated image.
+
+**Changed (and why):**
+* The painter's trousers stay mid grey, although the prompt says dark grey. Dark ones looked see-through on a dark wall.
+* The palette for the duck lost its orange-red, because the first duck got orange eyes and an orange beak.
+* The duck's greys were swapped, so its body is dark and its outline is lighter, as in the style guide.
+
+**Rejected (and why):**
+* The RD Core duck, because it had too much detail and a dark outline that would disappear in the dark rooms.
+* Connecting Claude Code to Retro Diffusion, because it only works with paid balance. I generated the images on the website myself.
+
+**How I verified it:**
+I played the game and checked the sprites that I generated. While we were working I also checked the image the AI drew and the palette. The AI checked the size, colors and import settings of both sprites, and tested how they look in the rooms in Play Mode, without saving them in the scenes.
+
+**Time spent:** About 75 minutes

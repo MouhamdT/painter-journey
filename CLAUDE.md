@@ -4,9 +4,9 @@
 - Unity 6.3 LTS (6000.3.29f1), Universal 2D template, input: Input System only (activeInputHandler 1, so the old Input Manager is off).
 - Solo student project. The agent writes all the code; I review it, test it in Play Mode and commit it.
 - Unity 6000.6.6f1 is also installed on this Mac, for another course. Always use 6000.3.29f1 for this project.
-- Design: Docs/HLD.md. Backlog: Docs/Backlog.md. Feature specs: Docs/Specs/ (new specs start from Docs/Specs/SPEC-template.md). Task plans: Docs/Plans/. Dev Log: Docs/DevLog.md.
-- Done in HA02: main menu, one room with both enemy types, the painting screen and the ending.
-- Current scope, HA03 (from the Backlog): all 4 rooms and a first boss. Nothing from later deadlines yet.
+- Design: Docs/HLD.md. Backlog: Docs/Backlog.md. Feature specs: Docs/Specs/ (new specs start from Docs/Specs/SPEC-template.md). Task plans: Docs/Plans/. Dev Log: Docs/DevLog.md. Art style and prompts: Docs/ArtStyle.md. Asset log: Docs/AssetLog.md.
+- Done in HA02: main menu, one room with both enemy types, the painting screen and the ending. Done in HA03: all 4 rooms and the first boss.
+- Current scope, HA04: the real look and sound of the whole game, as planned in Docs/ArtStyle.md. No new gameplay.
 
 ## Workflow
 Every feature goes through these four steps, in this order. One feature, one branch, one pull request.
@@ -37,6 +37,17 @@ Every feature goes through these four steps, in this order. One feature, one bra
 - No singletons and no FindFirstObjectByType or other Find* calls at runtime. Get references from the Inspector or from the collision.
 - Add the SpriteRenderer before the Collider2D, so the collider gets the sprite's size.
 - Assets/Scenes/SampleScene.unity is from the template. Don't build on it.
+
+## Assets
+- Read Docs/ArtStyle.md before you write a prompt or make an asset. Generate only what its asset list marks as generate, and make the rest as code.
+- Build every prompt from three blocks: the subject, the style block and the right tech block, both copied word for word. Save it under Prompts in Docs/ArtStyle.md and say which reference image to attach.
+- I paste the prompt into the tool as it is.
+- The original goes untouched into ArtSource/, under its name from the asset list. The game uses a copy in Assets/_Game/Art/ or Assets/_Game/Audio/.
+- Check every result against the style guide and the painter (the anchor): size, only palette colours, a really transparent background, readable at game size. Show me both side by side. I decide what stays.
+- When a result is wrong, change one thing in the saved prompt and add a prompt note. Raise the style version when the style itself changes.
+- Sprites: Sprite (2D and UI), Single, 32 pixels per unit, Point, compression None. Effects: mono .wav, Decompress On Load, ADPCM. Music: .ogg, Streaming, Vorbis.
+- Write the line in Docs/AssetLog.md when the asset is made. No line, no asset. Credits that a licence asks for also go on the credits screen.
+- Use only tools and packs whose licence lets me publish the game.
 
 ## Verified API notes (Unity 6.3)
 - Rigidbody2D.linearVelocity, not velocity. linearDamping, not drag.

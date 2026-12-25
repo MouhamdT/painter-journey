@@ -35,7 +35,7 @@ When the palette, the lines, the view or the mood changes, raise the version her
 - Import settings for sprites: Sprite (2D and UI), Single, 32 pixels per unit, Point (no filter), compression None.
 - UI: one art pixel is 3 × 3 px at 1920 × 1080, so an HP drop is 16 × 16 px of art.
 
-- When an original is cut to size, keep its proportions, centre it and put the feet on the bottom row. Never stretch it.
+- When an original is cut to size, keep its proportions, centre the body and put the feet on the bottom row. Never stretch it.
 - Folders: `Assets/_Game/Art/` with `Sprites`, `Backgrounds`, `Tiles` and `UI`, and `Assets/_Game/Audio/` with `SFX` and `Music`. Originals go untouched into `ArtSource/`.
 - Sounds: effects are mono `.wav` (Decompress On Load, ADPCM). Music is `.ogg` (Streaming, Vorbis).
 
@@ -103,7 +103,7 @@ Backgrounds stay darker and simpler than the platforms. Only the floor and the p
 
 | Asset | Size in px | Used in | Tool |
 |---|---|---|---|
-| `painter` (anchor) | 32 × 48 | Rooms, boss room | Retro Diffusion or PixelLab |
+| `painter` (anchor) | 32 × 48 | Rooms, boss room | Retro Diffusion, RD Lite at 48 × 48 |
 | `duck` | 32 × 32 | Rooms 1 to 4 | Retro Diffusion or PixelLab |
 | `paint-pot` | 32 × 32 | Rooms 1 to 4 | Retro Diffusion or PixelLab |
 | `grey` | 51 × 77 | Boss room | Retro Diffusion or PixelLab |
@@ -121,11 +121,11 @@ Backgrounds stay darker and simpler than the platforms. Only the floor and the p
 **Budget and order:**
 
 1. `painter` first, 4 tries, because every other prompt attaches it.
-2. `duck`, `paint-pot` and `grey` in the same tool, about 2 tries each. That makes 10, which is all of Retro Diffusion's free balance. If it runs out, use PixelLab's trial or ChatGPT with the anchor attached, and note it in the asset log.
+2. `duck`, `paint-pot` and `grey` in the same tool, 2 to 4 tries each. On 2026-12-25, one RD Lite image used 7% of the free usage, and the site offered a daily free amount for 5 more. If it runs out, use PixelLab's trial or ChatGPT with the anchor attached, and note it in the asset log.
 3. The 7 Gemini images, 3 to 4 tries each, so 21 to 28. Start with `painting`. Google doesn't publish the limit. It resets every 5 hours up to a weekly cap, and guides say about 20 images a day, so plan at least two days.
 4. `music-rooms`, 3 to 4 tries of about 12 a month in Stable Audio.
 
-These numbers are from Lesson 10 (December 2026). Check them in the tool first.
+The other numbers are from Lesson 10 (December 2026). Check them in the tool first.
 
 ### Code
 
@@ -165,7 +165,7 @@ Paste a prompt as it is. If a result is wrong, don't reword it in the tool: the 
 
 ### `painter` (style v1)
 
-The anchor. Make four and keep the best. No reference image yet.
+The anchor. Make four and keep the best. If the tool takes a reference image, attach the sketch `ArtSource/reference/painter-sketch.png` (drawn in code, 48 × 48). If it takes a palette, add `ArtSource/reference/palette.hex`.
 
 ```text
 The hero of the game: a young painter with a sky blue beret and a sky blue smock, a cream apron with small paint stains in orange-red, green and yellow, dark grey trousers and mid grey shoes. Cream skin, short dark grey hair, a simple near-black eye. The painter stands ready and holds a paintbrush upright in the front hand, close to the body, like a sword. The brush has a mid grey handle and a sky blue tip, and the tip is not higher than the beret. Near-black outline. About two thirds as wide as tall, brush included. Drawn as a tiny game sprite, 32 × 48 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
@@ -177,7 +177,7 @@ One object, full body, centred, facing right. Transparent background. No text, n
 
 ### `duck` (style v1)
 
-Attach the anchor.
+In RD Lite, attach the sketch `ArtSource/reference/duck-sketch.png`, which was drawn to match the anchor, because RD Lite takes only one reference image. Palette `ArtSource/reference/palette-duck.hex`, size 32 × 32. If the tool takes more pictures, attach the anchor too.
 
 ```text
 An enemy: a duck that fell out of a painting and lost all its colour. Dark grey body with a few near-black cracks like old dried paint, a mid grey outline and a mid grey beak that is open and angry. Two big, flat, bright yellow eyes with no glow around them. The body faces right and the head is turned a little towards us, so both eyes are visible. It leans forward, ready to run. No blue, no green. As wide as it is tall. In the same style as the attached image. Drawn as a tiny game sprite, 32 × 32 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
@@ -305,7 +305,12 @@ Instrumental background music for a dark 2D side-view game in an abandoned house
 
 ## Prompt notes
 
-None yet. Each note says what drifted and which words fixed it.
+Each note says what drifted and what fixed it.
+
+- **`painter`, hair and trousers (2026-12-25):** the prompt asks for dark grey, but the tool made them mostly mid grey in all four images. The hair was fixed in code. The trousers stay mid grey, because dark grey trousers looked see-through on a dark grey wall in the Unity test.
+- **`painter`, reference and palette (2026-12-25):** with the sketch and `palette.hex` attached, all four images had the right size and pose and no colour outside the palette.
+- **`duck`, first try (2026-12-25):** RD Core with the sketch gave a messy body with too much detail, a dark outline and orange-red in the eyes and beak. Not used. The next try uses RD Lite, which followed the painter's sketch closely, and a palette without orange-red.
+- **`duck`, second try (2026-12-25):** RD Lite with the sketch and `palette-duck.hex` gave a clean duck shape and no orange-red, but the greys were swapped (mid grey body, near black outline), the eyes had no pupils, and there was yellow on the beak and a foot. Fixed in code instead of a new try. In the Unity test the dark body blends into a dark grey wall, but the outline and the eyes keep it easy to see.
 
 ## For the build steps
 
