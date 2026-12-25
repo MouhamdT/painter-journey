@@ -976,3 +976,40 @@ I played the game and checked the sprites that I generated. While we were workin
 I looked at the pictures of both characters next to the others and in the rooms. I also opened both sprites in Unity and checked their import settings. The AI checked the size, colors and background of both files, and tested them in Play Mode without saving them in the scenes.
 
 **Time spent:** About 20 minutes
+
+
+## 2026-12-25 · Session 28 · Plan for the characters in the game (HA04)
+
+**Goal:** Write the spec and the plan for putting the four finished characters into the rooms in place of the squares.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app), with the `/plan-feature` skill and two reviewer agents.
+
+**Key prompts (summarised):**
+* Plan the characters step: ask me the design questions, then write the spec and the plan, without changing the game.
+* My answers to five design questions about the hit flash, the boss after a hit, the painter at 0 HP, the movement, and the art for the brush stroke and the blobs.
+* Approve the spec and the plan.
+
+**What the AI produced:**
+* Pictures of the choices, made from the real sprites: the hit flash, the painter at 0 HP and the Grey's poses with its brush.
+* Docs/Specs/characters.md with 20 acceptance criteria, and Docs/Plans/characters.md with five tasks.
+* A review of both drafts by two other agents, and the corrections.
+
+**Accepted:**
+* Enemies flash cream and the painter flashes orange-red.
+* The Grey blinks while it can't be hurt, and the painter loses its color at 0 HP.
+* A small bob while walking, a shake before the pot shoots, and pixel art for the stroke and the blobs in this step.
+
+**Changed (and why):**
+* The Grey carries its brush on its back while it rests, not in front like a staff, because there it would cover the eye.
+* The blink got a little slower after the review, so that it ends exactly when the Grey can be hurt again.
+* The plan runs more of the older checks, because the painter changes in every room.
+
+**Rejected (and why):**
+* One flash color for everyone, because then you can't tell who was hit.
+* The dark tint at 0 HP, because the painter would be hard to see on dark walls.
+* Pictures that only slide and turn, because walking would look like gliding.
+
+**How I verified it:**
+I checked the pictures of the choices before I decided. As in every session, I also check the images in the game and test it by playing. The new looks aren't built yet, so I will play them after each task. The AI compared the numbers with the configs, and two reviewer agents checked both files against the code, the older specs and the tests. Nothing in the game changed.
+
+**Time spent:** About 10 minutes
