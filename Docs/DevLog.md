@@ -1194,3 +1194,34 @@ I checked the characters in the game myself. The AI compared all hit boxes and c
 I checked the corrected lines myself. The review agent ran all seven play-test files itself, and all 283 checks passed. The AI that built the feature checked the finding in the spec before correcting it.
 
 **Time spent:** About 15 minutes
+
+
+## 2026-12-27 · Session 35 · The painting (HA04)
+
+**Goal:** Generate the painting, the most important picture of the game.
+
+**Model:** Gemini and ChatGPT for the images, Claude Opus 5.6 (Claude Code desktop app) for the prompt and the checks.
+
+**Key prompts (summarised):**
+* The saved prompt `painting` (style v1) with the enlarged painter as the reference image, in both tools.
+* Check the image I chose against the style guide.
+* Make the tree and the pond smaller, so they fit their parts.
+
+**What the AI produced:**
+* More than three images from ChatGPT and four from Gemini.
+* A version of the chosen image for the game, in the 8 palette colours and cut to 190 × 114 pixels.
+
+**Accepted:**
+* One image from Gemini. I liked it best.
+
+**Changed (and why):**
+* The dark green shadows became green and the brown wood became orange-red, because these colours aren't in the palette.
+* The tree and the pond are redrawn smaller. They were wider than their parts, so a piece of the tree would have appeared one room too early.
+
+**Rejected (and why):**
+* All the other images, because I liked the chosen one more.
+
+**How I verified it:**
+I compared the images from both tools and chose one. The AI measured its pixel grid, its colours and the position of each thing in the five parts. It isn't in the game yet.
+
+**Time spent:** About 15 minutes

@@ -20,6 +20,7 @@ The prompts are in [ArtStyle.md](ArtStyle.md) under Prompts. A line names the pr
 | `Assets/_Game/Art/Sprites/grey-brush.png` | Claude Code, drawn in code (16 × 77) | None | Mine, no licence needed | None | 2026-12-27 |
 | `Assets/_Game/Art/Sprites/grey-eye.png` | Claude Code, drawn in code (6 × 6) | None | Mine, no licence needed | White in the file. The game gives it the colour of the attack | 2026-12-27 |
 | `Assets/_Game/Art/SpriteFlash.shader` and `Flash.mat` | Claude Code, based on Unity's `Sprite-Lit-Default` shader from the Universal Render Pipeline package | None | Unity Companion License, which is for projects made with Unity, like this one | Only the transparency comes from the picture, so the whole shape gets one colour | 2026-12-25 |
+| `painting`, not in the game yet (original: `ArtSource/painting.jpeg`, cut version: `ArtSource/painting-190x114.png`) | Gemini, with `painter-large.png`. Chosen from four Gemini images and more than three from ChatGPT | `painting`, v1 | Mine under Google's terms, no credit needed | Changed in code by Claude Code: cut to 190 × 114 and to the 8 palette colours, sun and clouds 4 px lower, tree and pond redrawn smaller so each one fits its part | 2026-12-27 |
 
 ## References (not in the game)
 
@@ -31,6 +32,7 @@ These only guided an image tool. They are in `ArtSource/reference/`.
 | `palette.hex` | Claude Code, from the palette in ArtStyle.md | Palette for Retro Diffusion | 2026-12-25 |
 | `anchor-painter.png` | Copy of the finished `painter.png` | Reference image (the anchor) for every other prompt | 2026-12-25 |
 | `style-sheet.png` | The finished `painter.png` and `duck.png`, enlarged in code | Reference image for `paint-pot` and `grey` in ChatGPT | 2026-12-25 |
+| `painter-large.png` | The finished `painter.png`, enlarged in code on white | Reference image for `painting` and the six backgrounds in Gemini | 2026-12-27 |
 | `duck-sketch.png` | Claude Code, drawn as code | Reference image for `duck` | 2026-12-25 |
 | `palette-duck.hex`, `palette-enemies.hex` | Claude Code, colours from the palette in ArtStyle.md | Palettes for the enemies in Retro Diffusion | 2026-12-25 |
 
@@ -40,6 +42,7 @@ These only guided an image tool. They are in `ArtSource/reference/`.
 |---|---|---|
 | Retro Diffusion (RD Lite and RD Core) | You own the images if you follow the terms, so they can be published in a game. Images made with free usage are shown in their public gallery, and they may be used to train their models | 2026-12-25, terms updated 2026-12-22 |
 | ChatGPT (my own workspace) | The workspace owner, which is me, owns the images, and I found no credit rule. Content isn't used for training unless the owner agrees, and the training switch is off. Other users may get similar images, so I don't claim they are unique | 2026-12-25, OpenAI Services Agreement from 2026-01-01 |
+| Gemini | Google doesn't claim ownership of the content I generate, and I found no credit rule. I may not claim that a human made it alone, and may not use it to train other AI models | 2026-12-27, Google Terms of Service from 2026-07-30 and Generative AI Prohibited Use Policy |
 
 ## Credits a licence asks for
 

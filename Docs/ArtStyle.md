@@ -214,7 +214,7 @@ One object, full body, centred, facing right. Transparent background. No text, n
 
 ### `painting` (style v1)
 
-Attach the anchor, so the painter in part 5 looks the same.
+In Gemini, attach the anchor, enlarged as `ArtSource/reference/painter-large.png`, so the painter in part 5 looks the same.
 
 ```text
 A happy, colourful landscape painting. This picture is the one bright place in a dark game: full daylight, clear strong colours, a light sky, no heavy shadows. For this picture only, the mood is happy and hopeful, not dark or tense. One wide sky blue sky with a few cream clouds and one green meadow run through the whole picture. From left to right, in five equal parts: an open meadow with a yellow sun; a small cream house with an orange-red roof; a big green tree with orange-red apples; a sky blue pond with a cream duck with an orange-red beak; the painter from the attached image, painting at an easel. Each thing stays inside its own fifth of the picture. Leave some extra sky at the top and grass at the bottom. In the same style as the attached image. Drawn as low-resolution pixel art, 320 pixels wide, with visible square pixels, all the same size.
@@ -226,7 +226,7 @@ One full scene that fills the whole image to the edges. No other people, no text
 
 ### `bg-room01` (style v1)
 
-Attach the anchor.
+In Gemini, attach the anchor, enlarged as `ArtSource/reference/painter-large.png`.
 
 ```text
 The entrance hall of an old, abandoned house, seen straight from the side. On the left third, a closed double front door with an arched window above it. Next to it, a coat stand with one old coat. A few old portraits on the wall with faces too dark to see. An unlit chandelier hangs on a long chain, well below the top. On the right, a small, faint staircase drawn flat against the back wall, almost as dark as the wall. The area around the door is calm and empty. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 512 pixels wide, with visible square pixels, all the same size.
@@ -238,7 +238,7 @@ One full scene that fills the whole image to the edges. No living people or anim
 
 ### `bg-room02` (style v1)
 
-Attach the anchor.
+In Gemini, attach the anchor, enlarged as `ArtSource/reference/painter-large.png`.
 
 ```text
 A long picture gallery in an old, abandoned house, seen straight from the side. Crooked, empty picture frames of different sizes hang on the wall. About a third of the way from the left, a big crack runs down the wall to the bottom edge. The rest of the wall is plain. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 704 pixels wide, with visible square pixels, all the same size.
@@ -250,7 +250,7 @@ One full scene that fills the whole image to the edges. No living people or anim
 
 ### `bg-room03` (style v1)
 
-Attach the anchor.
+In Gemini, attach the anchor, enlarged as `ArtSource/reference/painter-large.png`.
 
 ```text
 The inside of a tall, old stairwell in an abandoned house, seen straight from the side. Four high, narrow windows with round tops and weak grey moonlight. Faint old stairs with a thin handrail go up along the back wall, flat against it, almost as dark as the wall. Everything pulls the eye upwards. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 704 pixels wide, with visible square pixels, all the same size.
@@ -262,7 +262,7 @@ One full scene that fills the whole image to the edges. No living people or anim
 
 ### `bg-room04` (style v1)
 
-Attach the anchor.
+In Gemini, attach the anchor, enlarged as `ArtSource/reference/painter-large.png`.
 
 ```text
 The cellar of an old, abandoned house, seen straight from the side. Low brick arches along the back wall. Shelves with old dusty jars between the arches. Three statues covered with sheets stand on the bottom edge, with only the shape of a head and shoulders under the cloth. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 704 pixels wide, with visible square pixels, all the same size.
@@ -274,7 +274,7 @@ One full scene that fills the whole image to the edges. No living people or anim
 
 ### `bg-hall` (style v1)
 
-Attach the anchor.
+In Gemini, attach the anchor, enlarged as `ArtSource/reference/painter-large.png`.
 
 ```text
 The great hall of an old, abandoned house, seen straight from the side. The middle of the wall is empty and flat near black, about 70 percent of the image's width and 80 percent of its height, because a painting goes there. Heavy, torn curtains hang open at the far left and the far right. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 704 pixels wide, with visible square pixels, all the same size.
@@ -286,7 +286,7 @@ One full scene that fills the whole image to the edges. No living people or anim
 
 ### `bg-studio` (style v1)
 
-Attach the anchor.
+In Gemini, attach the anchor, enlarged as `ArtSource/reference/painter-large.png`.
 
 ```text
 A quiet corner of a painter's old studio at night, seen straight from the side. The middle 60 percent of the width is empty, dark wall, because a painting and text go there. In the left fifth, a narrow window with weak moonlight and a canvas covered with a sheet. In the right fifth, a small wooden table with one lit lamp, a few jars and brushes. Use near black, dark grey and mid grey, with yellow and cream only on the lamp and the light around it. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 640 pixels wide, with visible square pixels, all the same size.
@@ -314,6 +314,7 @@ Each note says what drifted and what fixed it.
 - **`duck`, second try (2026-12-25):** RD Lite with the sketch and `palette-duck.hex` gave a clean duck shape and no orange-red, but the greys were swapped (mid grey body, near black outline), the eyes had no pupils, and there was yellow on the beak and a foot. Fixed in code instead of a new try. In the Unity test the dark body blends into a dark grey wall, but the outline and the eyes keep it easy to see.
 - **`paint-pot`, first try (2026-12-25):** ChatGPT got the design right at once: one eye, three brushes and paint over the rim. The large image was taller than wide, so ChatGPT made its own 32 × 32 version with shorter brushes, in our exact colours and with a transparent background. It was better than the version Claude Code shrank from the large image, so that one wasn't used.
 - **`grey`, first try (2026-12-25):** ChatGPT followed the prompt and made its own 51 × 77 version, used without any change. In the Unity test it fits the boss's hit box. The empty hood is hard to see on a near-black wall, so check it again with the eye and the painting in place.
+- **`painting`, chosen image (2026-12-27):** more than three tries in ChatGPT and four in Gemini, all with the same prompt. The chosen one is from Gemini. Its pixels are even, but it is 192 pixels wide, not 320. The tool added dark green shadows and brown wood, which aren't in the palette, so they become green and orange-red in code. The tree and the pond were wider than their fifth of the picture, so they were redrawn smaller in code. Shrinking alone would have broken the 1 px outline.
 
 ## For the build steps
 
