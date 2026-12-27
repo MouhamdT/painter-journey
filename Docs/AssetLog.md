@@ -15,6 +15,8 @@ The prompts are in [ArtStyle.md](ArtStyle.md) under Prompts. A line names the pr
 | `Assets/_Game/Art/Sprites/painter-grey.png` | Claude Code, made in code from `painter.png` | None, a palette swap: sky blue, orange-red and green became dark grey, cream and yellow became mid grey | Mine, same as `painter.png` | None | 2026-12-25 |
 | `Assets/_Game/Art/Sprites/eyes-duck.png` | Claude Code, cut out in code from `duck.png` | None | Mine, same as `duck.png` | Only the yellow eye pixels, in the same place | 2026-12-27 |
 | `Assets/_Game/Art/Sprites/eye-pot.png` | Claude Code, cut out in code from `paint-pot.png` | None | Mine, same as `paint-pot.png` | Only the orange-red pixels of the eye, in the same place | 2026-12-27 |
+| `Assets/_Game/Art/Sprites/brush-stroke.png` | Claude Code, drawn in code (48 × 38) | None | Mine, no licence needed | None | 2026-12-27 |
+| `Assets/_Game/Art/Sprites/blob.png` and `blob-boss.png` | Claude Code, drawn in code (13 × 13 and 16 × 16) | None | Mine, no licence needed | None | 2026-12-27 |
 | `Assets/_Game/Art/SpriteFlash.shader` and `Flash.mat` | Claude Code, based on Unity's `Sprite-Lit-Default` shader from the Universal Render Pipeline package | None | Unity Companion License, which is for projects made with Unity, like this one | Only the transparency comes from the picture, so the whole shape gets one colour | 2026-12-25 |
 
 ## References (not in the game)

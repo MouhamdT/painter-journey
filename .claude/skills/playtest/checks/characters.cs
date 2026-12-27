@@ -354,8 +354,116 @@ IEnumerator RunEnemies()
     Check("Edge: in the dark a hit can't be seen on the body, and the eyes stay", FlashingOf(duck) && night[0].maxColorComponent < 0.1f && Is(night[1], yellow), $"body {Hex(night[0])}, eye {Hex(night[1])}");
 }
 
+// --- The brush stroke and the blobs -------------------------------------------------------
+// How many pixels of a picture on the screen are wrong: a drawn pixel in another color, or a
+// transparent one that has the main color of the picture.
+int WrongPixels(SpriteRenderer drawn, string file, Color32 main)
+{
+    var picture = new Texture2D(2, 2);
+    ImageConversion.LoadImage(picture, System.IO.File.ReadAllBytes("Assets/_Game/Art/Sprites/" + file + ".png"));
+    int w = picture.width, h = picture.height;
+    var places = new Vector2[w * h];
+    for (int i = 0; i < places.Length; i++) places[i] = drawn.transform.TransformPoint(new Vector3((i % w + 0.5f - w * 0.5f) * Pixel, (h * 0.5f - i / w - 0.5f) * Pixel, 0f));
+    var seen = Seen(places);
+    int wrong = 0;
+    for (int i = 0; i < places.Length; i++)
+    {
+        Color pixel = picture.GetPixel(i % w, h - 1 - i / w);
+        if (pixel.a > 0.5f ? !Is(seen[i], pixel) : Is(seen[i], main)) wrong++;
+    }
+    Object.Destroy(picture);
+    return wrong;
+}
+
+// The picture and the hit box of a blob are both as big as they should be, and in the same place.
+// Unity gives a new hit box its size in the next physics step, so wait for one before you measure.
+bool Fits(PaintBlob blob, float size)
+{
+    var picture = blob.GetComponent<SpriteRenderer>().bounds;
+    var box = blob.GetComponent<BoxCollider2D>();
+    Vector2 real = box.bounds.size;
+    return Near(picture.size.x, size, 0.002f) && Near(picture.size.y, size, 0.002f) && Near(real.x, size, 0.002f) && Near(real.y, size, 0.002f) && box.offset == Vector2.zero;
+}
+
+string SizeOf(PaintBlob blob) => $"{blob.GetComponent<SpriteRenderer>().sprite.name}, picture {blob.GetComponent<SpriteRenderer>().bounds.size.x:F3}, hit box {blob.GetComponent<BoxCollider2D>().bounds.size.x:F3}";
+
+IEnumerator RunStrokeAndBlobs()
+{
+    // C10: the stroke in every room, on both sides
+    foreach (var room in new[] { "Room01", "Room02", "Room03", "Room04", "BossRoom" })
+    {
+        yield return Fresh(room);
+        bool hidden = !stroke.enabled;
+        Hold(Key.J);
+        yield return Until(() => stroke.enabled, 0.5f);
+        var size = stroke.bounds.size;
+        ReleaseAll();
+        Check($"C10: {room}: the stroke is a picture as big as the hit box", hidden && stroke.sprite.name == "brush-stroke" && Near(size.x, 1.5f, 0.002f) && Near(size.y, 1.2f, 0.002f), $"{stroke.sprite.name}, {size.x:F3} x {size.y:F3}");
+    }
+    foreach (var key in new[] { Key.D, Key.A })
+    {
+        yield return Fresh("Room01");
+        Place(-3f, -3.25f);
+        yield return Tap(key);
+        yield return Wait(0.2f);
+        Hold(Key.J);
+        yield return Until(() => stroke.enabled, 0.5f);
+        int wrong = WrongPixels(stroke, "brush-stroke", sky);
+        float side = Mathf.Sign(stroke.transform.lossyScale.x);
+        bool rightSide = Mathf.Sign(stroke.transform.position.x - body.transform.position.x) == side && side == (key == Key.D ? 1f : -1f);
+        ReleaseAll();
+        Check($"C10: the stroke to the {(key == Key.D ? "right" : "left, mirrored,")} is drawn as in the picture", wrong == 0 && rightSide, $"{wrong} wrong pixels, side {side:F0}");
+    }
+
+    // C11: the blob of the pot
+    yield return Fresh("Room01", true);
+    Comp<Chaser>().gameObject.SetActive(false);
+    yield return Until(() => All<PaintBlob>().Count > 0, 3f);
+    var blob = All<PaintBlob>()[0];
+    yield return Wait(0.05f);
+    Check("C11: the pot's blob is a picture as big as its hit box, 0.4", blob.GetComponent<SpriteRenderer>().sprite.name == "blob" && Fits(blob, 0.4f), SizeOf(blob));
+    yield return Until(() => blob.transform.position.x < 1.5f, 2f);
+    int wrongBlob = WrongPixels(blob.GetComponent<SpriteRenderer>(), "blob", orange);
+    Check("C11: it is round and orange-red, as in the picture", wrongBlob == 0, $"{wrongBlob} wrong pixels");
+    yield return Until(() => !blob || Vector2.Distance(blob.transform.position, body.position) < 1.8f, 4f);
+    bool flying = blob;
+    yield return Tap(Key.J);
+    yield return Frames(2);
+    Check("C11: the stroke washes it away and I lose no HP", flying && !blob && hp.Current == 3, $"there before {flying}, gone {!blob}, HP {hp.Current}");
+
+    // C11: the shots and splashes of the Grey
+    foreach (int attack in new[] { 2, 1 })
+    {
+        yield return Fresh("BossRoom");
+        var boss = Comp<Boss>();
+        var field = typeof(Boss).GetField("attack", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        field.SetValue(boss, System.Enum.ToObject(field.FieldType, attack));
+        Place(-5f, -3.24f);
+        yield return Until(() => All<PaintBlob>().Count > 0, 6f);
+        var fired = All<PaintBlob>();
+        yield return Wait(0.05f);
+        bool fits = fired.Count > 0;
+        foreach (var one in fired) fits &= one.GetComponent<SpriteRenderer>().sprite.name == "blob-boss" && Fits(one, 0.5f);
+        Check($"C11: the Grey's {(attack == 2 ? "shot is a picture" : "splashes are pictures")} as big as the hit box, 0.5", fits, fired.Count > 0 ? SizeOf(fired[0]) : "nothing fired");
+    }
+
+    // Edge case: another size in the config
+    yield return Fresh("Room01", true);
+    Comp<Chaser>().gameObject.SetActive(false);
+    var other = Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<ShooterConfig>("Assets/_Game/Config/ShooterConfig.asset"));
+    other.blobSize = 0.8f;
+    var link = new UnityEditor.SerializedObject(Comp<Shooter>());
+    link.FindProperty("config").objectReferenceValue = other;
+    link.ApplyModifiedPropertiesWithoutUndo();
+    yield return Until(() => All<PaintBlob>().Count > 0, 3f);
+    blob = All<PaintBlob>()[0];
+    yield return Wait(0.05f);
+    Check("Edge: with blobSize 0.8 the picture and the hit box are both 0.8", Fits(blob, 0.8f), SizeOf(blob));
+}
+
 IEnumerator Run()
 {
+    yield return RunStrokeAndBlobs();
     yield return RunPainter();
     yield return RunEnemies();
 }

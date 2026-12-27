@@ -11,12 +11,14 @@ namespace PainterJourney.Enemies
     /// RoomBounds (the floor, the walls, the ceiling). It flies through everything else,
     /// such as the platform and the enemies. The brush stroke swats it: it disappears and
     /// nobody takes damage. It has no numbers of its own: whoever fires it passes them in Launch.
+    /// On the prefab the hit box is as big as the picture, so both get the size from Launch together.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(BoxCollider2D))]
     public class PaintBlob : MonoBehaviour, ISwattable
     {
         private Rigidbody2D rb;
+        private BoxCollider2D box;
         private int damage;
         private Health pendingTarget;
         private bool isGone;
@@ -24,12 +26,13 @@ namespace PainterJourney.Enemies
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
+            box = GetComponent<BoxCollider2D>();
         }
 
         /// <summary>Sets the blob's size, velocity and damage. Whoever fires it calls this right after Instantiate.</summary>
         public void Launch(Vector2 velocity, float size, int blobDamage)
         {
-            transform.localScale = new Vector3(size, size, 1f);
+            transform.localScale = new Vector3(size / box.size.x, size / box.size.y, 1f);
             damage = blobDamage;
             rb.linearVelocity = velocity;
         }

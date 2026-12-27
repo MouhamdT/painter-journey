@@ -30,7 +30,7 @@ When the palette, the lines, the view or the mood changes, raise the version her
 
 ## 3. Size
 
-- **32 pixels per unit** for the whole game. Never scale a sprite in the scene to make it fit.
+- **32 pixels per unit** for the whole game. Never scale a sprite in the scene to make it fit. The only exception is the brush stroke and the blobs: code scales them to their hit boxes, by at most 2 %.
 - The painter is 32 × 48 px, the duck and the paint pot 32 × 32, the Grey 51 × 77.
 - Import settings for sprites: Sprite (2D and UI), Single, 32 pixels per unit, Point (no filter), compression None.
 - UI: one art pixel is 3 × 3 px at 1920 × 1080, so an HP drop is 16 × 16 px of art.

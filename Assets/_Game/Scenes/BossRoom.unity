@@ -3118,8 +3118,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 20
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 7122a6a3eab25449fab0197af61f35ae, type: 3}
-  m_Color: {r: 0.2901961, g: 0.5647059, b: 0.8509804, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 66b5818ea4f6b46249d88973ebe4ffb6, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -3138,7 +3138,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.25, y: 0, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.2, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1874093976}
@@ -3189,7 +3189,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PainterJourney.Enemies.Boss
   config: {fileID: 11400000, guid: 3e1f1165a484f499e88bca9fe219c394, type: 2}
   player: {fileID: 1874093976}
-  blobPrefab: {fileID: 2376894635864726282, guid: b6576cba609f444a49a6a23fffb3d208, type: 3}
+  blobPrefab: {fileID: 1536983021529114638, guid: b4966cc32dbf2419281a1e956150471d, type: 3}
   leftWall: {fileID: 862387568}
   rightWall: {fileID: 545996327}
   pose: {fileID: 1286918745}

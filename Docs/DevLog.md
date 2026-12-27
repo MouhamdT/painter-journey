@@ -1075,3 +1075,33 @@ I played the game with the new painter and checked everything myself before comm
 I played the rooms, looked at both enemies and found the shake of the pot too weak. The AI compared all hit boxes with the ones from before, tested both enemies in Play Mode, and ran the older checks for Rooms 2 to 4 and the whole game again. Rooms 2 and 3 needed a second run, because the test keys didn't reach the game in the first one.
 
 **Time spent:** About 15 minutes
+
+
+## 2026-12-27 · Session 31 · The brush stroke and the paint blobs (HA04)
+
+**Goal:** Build task 3 of the characters plan: real pictures for the brush stroke and the paint blobs, in place of the squares.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app), with the `/implement-feature` skill.
+
+**Key prompts (summarised):**
+* Task 2 is committed, so build task 3, the brush stroke and the blobs, and then stop.
+* Make the brush stroke thinner, so it covers less of the duck.
+
+**What the AI produced:**
+* A sky blue brush stroke and two round paint blobs, drawn in code with the colours of the palette.
+* The stroke is mirrored to the side of the swing. The bigger blob is for the boss.
+* New play-test checks that compare the stroke and the pot's blob on the screen with the pictures, pixel by pixel.
+
+**Accepted:**
+* The three pictures, with the same hit boxes as before.
+
+**Changed (and why):**
+* One new check measured the hit box of a blob too early, before Unity had given it its size. It now waits for one physics step.
+
+**Rejected (and why):**
+* The first brush stroke. It was too thick and covered the duck. The new one fills about a quarter of the hit box instead of half, and the hit box stayed the same.
+
+**How I verified it:**
+I looked at the stroke in the game and found it too thick. The AI compared the hit boxes in the rooms with the ones from before, tested the stroke and the blobs in Play Mode, and ran the older checks for Rooms 2 to 4, the boss and the whole game again.
+
+**Time spent:** About 15 minutes

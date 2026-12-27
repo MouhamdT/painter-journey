@@ -27,7 +27,7 @@ The player can swing the brush with Space or J to damage what's in front of it, 
 | Moving and swinging | Allowed everywhere: standing, running, jumping and falling. Movement doesn't change. The box moves with the player during its 0.1 s |
 | Hits per swing | Each target with a `Health` is hit at most once per swing, also if it stays inside the box for the whole 0.1 s. A target that enters the box during the 0.1 s is hit too |
 | The player's own Health | Never hit by its own swing |
-| Stroke visual | A flat blue rectangle (#4A90D9), exactly the hit box (1.5 × 1.2), shown for the 0.1 s, drawn in front of the player and the dummy |
+| Stroke visual | The picture of a sky blue brush stroke (#7EC8E3, `brush-stroke`), drawn as big as the hit box (1.5 × 1.2) and mirrored to the side of the swing, shown for the 0.1 s, drawn in front of the player and the enemies (characters spec) |
 | Keys | Keyboard: Space or J. Both do the same, so every check below with J is also true for Space. (It was J only until the boss was done. Then the jump moved to W.) The left mouse button and Enter bindings are removed from the `Attack` action. The gamepad, joystick, touch and XR bindings stay but aren't tested |
 | While dead | J does nothing during the death pause |
 | Test dummy | A grey block (#8A8A8A), 1 wide × 1.5 tall, standing on the floor at x = −2 (centre y = −3.25). It has `Health` with 3 HP, flashes red (#D84A4A) for 0.15 s when hit and disappears at 0 HP. The player walks through it (trigger collider, no Rigidbody, no gravity). It never hurts the player. The enemy-type-a spec removes it |
@@ -43,8 +43,8 @@ Useful positions, with the player 1 wide and the dummy spanning x −2.5 to −1
 How to place the player: in Play Mode select Player and type a Transform > Position X in the Inspector. The Y stays on the floor (−3.25). To read HP, select the dummy and look at its Health component.
 
 1. When I open Room01 and press Play, the grey dummy stands on the floor at x = −2, its Health shows 3, and there is no blue stroke on screen.
-2. With the player at its start (x = −6, facing right), when I press J, a blue rectangle 1.5 wide × 1.2 tall appears touching the player's right side (x −5.5 to −4.0) for about 0.1 s, then disappears. The dummy doesn't change.
-3. With the player standing at x = −6 facing left (after a tap of A), when I press J, the blue rectangle appears on the player's left side (x −6.5 to −8.0, against the wall) and the dummy doesn't change.
+2. With the player at its start (x = −6, facing right), when I press J, a sky blue stroke 1.5 wide × 1.2 tall appears touching the player's right side (x −5.5 to −4.0) for about 0.1 s, then disappears. The dummy doesn't change.
+3. With the player standing at x = −6 facing left (after a tap of A), when I press J, the stroke appears mirrored on the player's left side (x −6.5 to −8.0, against the wall) and the dummy doesn't change.
 4. With the player standing at x = −4 facing right, when I press J, the dummy flashes red for about 0.15 s and its Health shows 2.
 5. With the dummy at 2 HP and the player at x = −4 facing right, when I press J twice (two separate presses), the dummy goes to 1 HP after the first one and disappears after the second.
 6. With the dummy gone, when I press J at x = −4 facing right, the blue stroke still appears and nothing else happens. I can walk through the spot where the dummy stood.

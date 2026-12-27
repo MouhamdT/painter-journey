@@ -18,7 +18,7 @@ The Shooter is the ranged threat in Room01. It stands on the platform and fires 
 
 | Element | Decision |
 |---|---|
-| Look | The picture of the paint pot, 1 × 1. It always turns toward the player, and its whole shape is cream (#F0DFB8) during its hit flash (characters spec). Blobs are 0.4 × 0.4 squares in bright orange-red (#E0603A) |
+| Look | The picture of the paint pot, 1 × 1. It always turns toward the player, and its whole shape is cream (#F0DFB8) during its hit flash (characters spec). Blobs are round and orange-red (#E0603A, the picture `blob`), and their hit box is a 0.4 × 0.4 square |
 | Position | Standing on the middle of the platform: x = 3, centre y = −1.0 (its bottom on the platform top at −1.5). It never moves by itself. In Room03 one Shooter rides on a moving platform (room-03 spec) |
 | Firing | The first blob comes 2.0 s after the room starts, then one every 2.0 s, wherever the player is, until the Shooter dies. The picture shakes for the last 0.4 s before every shot, as a warning (`shakeTime`, characters spec) |
 | Aim | Each blob starts at the Shooter's centre and flies in a straight line toward the player's centre as it was at the moment of firing, at 3.5 units/s. It doesn't follow the player afterwards |
@@ -93,7 +93,7 @@ Read first: `CLAUDE.md`, all specs in `Docs/Specs/`, and the current code: `Asse
 
 What to create or change:
 - `Assets/_Game/Scripts/Enemies/Shooter.cs`, `ShooterConfig.cs` and `PaintBlob.cs` (namespace `PainterJourney.Enemies`), with `Assets/_Game/Config/ShooterConfig.asset` holding the values above. The Shooter passes `maxHealth` to its `Health` the same way the player and the Chaser do.
-- A blob prefab in `Assets/_Game/Prefabs/PaintBlob.prefab`, created through the Unity CLI: a SpriteRenderer (the placeholder square), then a trigger BoxCollider2D, a Kinematic Rigidbody2D moved by `linearVelocity`, and PaintBlob. The Shooter references the prefab from the Inspector and creates one with `Instantiate` per shot (no pooling needed).
+- A blob prefab in `Assets/_Game/Prefabs/PaintBlob.prefab`, created through the Unity CLI: a SpriteRenderer (the picture `blob`), then a trigger BoxCollider2D as big as the picture, a Kinematic Rigidbody2D moved by `linearVelocity`, and PaintBlob. The Shooter references the prefab from the Inspector and creates one with `Instantiate` per shot (no pooling needed).
 - What stops a blob: add a small marker component (for example `PainterJourney.Rooms.RoomBounds`) to the floor, the two walls and the ceiling, but not to the platform. A blob disappears on a trigger contact with a RoomBounds or with the player (recognised by `TryGetComponent<PlayerController>()`, then its `Health`). It ignores everything else. Don't use tags, layers or names.
 - Swatting: the brush must be able to remove blobs without the Player code depending on the Enemies code. Add a tiny interface in Core (for example `PainterJourney.Core.ISwattable` with `Swat()`), implement it on PaintBlob, and let PlayerAttack call it on anything in its box that has one, as well as damaging Health targets.
 - Aim: the Shooter needs the player's Transform from the Inspector.
