@@ -321,22 +321,18 @@ What the first art step has to change in the game, found by comparing this guide
 
 **Characters and rooms**
 
-- **Scale:** today every object is a 1 × 1 square stretched by its scale. With real sprites the scale becomes 1, and the collider gets the old size (painter 1 × 1.5). The Grey's collider is already right. Floors, walls and platforms use Draw Mode Tiled. Three children undo their parent's scale today and change too: `ShooterRider` (Room 3), `PainterLight` (Room 4) and `ClosedBlock` (the doors).
-- **Brush stroke and blobs:** `PlayerAttack` and `PaintBlob` set a scale in code. They must place a sprite of the right size, and the blob's collider gets its size from the config.
-- **Facing:** only the boss turns today. The painter turns with its facing, the duck toward where it walks, and the paint pot toward the player. Only the art flips, never the collider or the light. The `FacingMarker` square goes away, and the player-movement spec changes first.
+- **Characters, stroke and blobs:** done on 2026-12-27, see `Docs/Specs/characters.md`. The scale, the facing, the hit flash, the eyes in Room 4 and the Grey's eye and brush are finished.
+- **Scale:** floors, walls and platforms are still 1 × 1 squares stretched by their scale. With real sprites the scale becomes 1, the collider gets the old size, and they use Draw Mode Tiled. Two children undo their parent's scale today and change too: `ShooterRider` (Room 3) and `ClosedBlock` (the doors).
 - **Old colours:** Unity multiplies a sprite by its colour, so that colour becomes white. The HUD and the buttons swap sprites instead of colours. The camera background becomes `#1B1A1F`, also so the gap in Room 2 is dark.
-- **Hit flash:** the red tint is almost invisible on a dark grey sprite, so the flash needs a small shader.
-- **Room 4:** the glowing eyes are separate sprites and sit exactly on the eyes of the art, in both directions.
 
 **Boss room**
 
 - **Painting:** the colour returns today by tinting plain squares. A real picture can't lose its colour that way, so it needs a shader or a grey copy that fades out. Only the painting gets its colour back. The hall stays grey.
-- **The Grey's eye** changes colour with each attack, so it is a separate sprite, and the prompt asks for an empty hood. The spec's white eye for the slam becomes cream.
-- **The Grey's brush** is a separate sprite that code moves: on its back while it rests, behind it for the dash, overhead for the slam, and raised to throw the shots. The brush never hurts the player. During the dash it stays behind the body, so it doesn't look like it can hit.
 
 **Screens**
 
-- **Cameras:** the menu, painting screen and Ending go from size 5 to 5.625. Then `bg-studio` fills the screen and one art pixel is exactly 3 × 3 screen pixels. In the rooms it isn't a whole number, so test the Pixel Perfect Camera with the painter before making the other images.
+- **Cameras:** the menu, painting screen and Ending go from size 5 to 5.625. Then `bg-studio` fills the screen and one art pixel is exactly 3 × 3 screen pixels. In the rooms it isn't a whole number: 3.375 in Room 1 and 2.5 in the other rooms and the boss room.
+- **Pixel Perfect Camera:** tested in Room 2 on 2026-12-27 at 1920 × 1080 on a frozen picture, nothing saved. Without it, some pixels are 2 and some 3 screen pixels wide. With Stretch Fill and a reference of 768 × 432 the room keeps its size and all pixels look equally big, but their edges are a little soft. With Windowbox everything is sharp, but the game shrinks to 80 % with a black border. Without a crop the camera shows the space outside the room. Decide this in the step with the backgrounds.
 - **Painting:** the panels and the frame on the menu and the Ending get the new sizes, 5 × 3 and 7.5 × 4.5 units.
 
 **Sound**

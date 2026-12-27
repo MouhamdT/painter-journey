@@ -1137,3 +1137,31 @@ I looked at the stroke in the game and found it too thick. The AI compared the h
 I looked at the Grey in the game and found the blinking too nervous. The AI compared the hit boxes with the ones from before, tested the Grey in Play Mode, and ran the older checks for the boss and the whole game again.
 
 **Time spent:** About 15 minutes
+
+
+## 2026-12-27 · Session 33 · Camera test and the last check of the characters (HA04)
+
+**Goal:** Finish the characters plan with task 5: test the Pixel Perfect Camera and check the whole game once more.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app), with the `/implement-feature` skill.
+
+**Key prompts (summarised):**
+* Task 4 is committed, so do task 5, the camera test and the whole game, and then stop.
+
+**What the AI produced:**
+* Pictures of the same moment in Room 2 without the Pixel Perfect Camera and with three of its settings. Nothing in the game changed.
+* The result of the test in the style guide, and a shorter list of what is left to build.
+
+**Accepted:**
+* Nothing yet. I decide about the camera in the step with the backgrounds.
+
+**Changed (and why):**
+* The build list in the style guide. The points about the characters are done, so they are gone from it.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I checked the characters in the game myself. The AI compared all hit boxes and config values with the ones from before the characters, and ran every play test again.
+
+**Time spent:** About 15 minutes
