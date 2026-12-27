@@ -1225,3 +1225,33 @@ I checked the corrected lines myself. The review agent ran all seven play-test f
 I compared the images from both tools and chose one. The AI measured its pixel grid, its colours and the position of each thing in the five parts. It isn't in the game yet.
 
 **Time spent:** About 15 minutes
+
+
+## 2026-12-27 · Session 36 · Background for Room 1 (HA04)
+
+**Goal:** Generate the entrance hall, the background of Room 1.
+
+**Model:** Gemini for the image, Claude Opus 5.6 (Claude Code desktop app) for the prompt, the changes and the test in Unity.
+
+**Key prompts (summarised):**
+* The saved prompt `bg-room01` (style v1) with the enlarged painter as the reference image.
+* Check the image I chose for the first room.
+
+**What the AI produced:**
+* The entrance hall from Gemini.
+* A version for the game, 512 × 256 pixels in three greys, and pictures of it in Room 1 behind the real characters.
+
+**Accepted:**
+* The image I chose. It is flat and dark and has only greys, as the prompt asks.
+
+**Changed (and why):**
+* The wallpaper stripes are gone, because they were too strong behind the characters.
+* The right portrait hangs higher, because the paint pot stood exactly in front of it.
+
+**Rejected (and why):**
+* The version with near-black stripes, for the same reason.
+
+**How I verified it:**
+I chose the image. The AI put it into Room 1 as a test, without saving the scene, and checked that every character is easy to see where it starts. It isn't in the game yet.
+
+**Time spent:** About 10 minutes

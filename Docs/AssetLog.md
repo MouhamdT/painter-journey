@@ -21,6 +21,7 @@ The prompts are in [ArtStyle.md](ArtStyle.md) under Prompts. A line names the pr
 | `Assets/_Game/Art/Sprites/grey-eye.png` | Claude Code, drawn in code (6 × 6) | None | Mine, no licence needed | White in the file. The game gives it the colour of the attack | 2026-12-27 |
 | `Assets/_Game/Art/SpriteFlash.shader` and `Flash.mat` | Claude Code, based on Unity's `Sprite-Lit-Default` shader from the Universal Render Pipeline package | None | Unity Companion License, which is for projects made with Unity, like this one | Only the transparency comes from the picture, so the whole shape gets one colour | 2026-12-25 |
 | `painting`, not in the game yet (original: `ArtSource/painting.jpeg`, cut version: `ArtSource/painting-190x114.png`) | Gemini, with `painter-large.png`. Chosen from four Gemini images and more than three from ChatGPT | `painting`, v1 | Mine under Google's terms, no credit needed | Changed in code by Claude Code: cut to 190 × 114 and to the 8 palette colours, sun and clouds 4 px lower, tree and pond redrawn smaller so each one fits its part | 2026-12-27 |
+| `bg-room01`, not in the game yet (original: `ArtSource/bg-room01.jpeg`, cut version: `ArtSource/bg-room01-512x256.png`) | Gemini, with `painter-large.png` | `bg-room01`, v1 | Mine under Google's terms, no credit needed | Changed in code by Claude Code: cut to 512 × 256 and to near black, dark grey and mid grey, wallpaper stripes removed, right portrait moved up | 2026-12-27 |
 
 ## References (not in the game)
 
