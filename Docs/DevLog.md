@@ -1165,3 +1165,32 @@ I looked at the Grey in the game and found the blinking too nervous. The AI comp
 I checked the characters in the game myself. The AI compared all hit boxes and config values with the ones from before the characters, and ran every play test again.
 
 **Time spent:** About 15 minutes
+
+
+## 2026-12-27 · Session 34 · Review of the characters branch (HA04)
+
+**Goal:** Let a fresh agent review the whole characters branch before the pull request.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app), with the rules of the `/review-feature` skill in a fresh subagent.
+
+**Key prompts (summarised):**
+* Review the whole branch with a fresh agent that runs the tests, reports and changes nothing.
+* Correct the four old lines it found.
+
+**What the AI produced:**
+* A review with the verdict "ready for a pull request": all 20 criteria of the spec are met, and there is one finding.
+* The correction of four lines in the brush-attack spec.
+
+**Accepted:**
+* The finding. The spec still described the red player, the facing marker and the placeholder stroke.
+
+**Changed (and why):**
+* Only these four lines, because the game itself was right.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I checked the corrected lines myself. The review agent ran all seven play-test files itself, and all 283 checks passed. The AI that built the feature checked the finding in the spec before correcting it.
+
+**Time spent:** About 15 minutes

@@ -75,7 +75,7 @@ How to place the player: in Play Mode select Player and type a Transform > Posit
 - **The player standing inside the dummy:** that doesn't count as a hit. Only the blue box hits.
 - **A target at 0 HP:** further swings don't call it (the dummy is already gone).
 - **Swinging against a wall:** the box goes into the wall. Nothing happens, and the player isn't pushed.
-- **Swinging while the player is red from a hit:** allowed. The flash and the swing don't affect each other.
+- **Swinging while the player is orange-red from a hit:** allowed. The flash and the swing don't affect each other.
 - **The left mouse button and Enter:** never swing.
 
 ## Examples
@@ -91,19 +91,19 @@ How to place the player: in Play Mode select Player and type a Transform > Posit
 - Knockback on targets or the player.
 - Combos, a charged or heavy attack, an up or down attack, and brush powers (Won't in the Backlog).
 - A cooldown (the student chose none).
-- Attack sound and a real brush sprite or animation (HA04).
+- Attack sound and animation frames (HA04). The picture of the stroke came with the characters spec.
 - Screen shake, hit-stop and particles.
 - Keeping the dummy in the final game. It's a test object and enemy-type-a removes it.
 - Changing the gamepad, joystick, touch or XR bindings.
 
 ## Context for the agent
 
-Read first: `CLAUDE.md`, the three earlier specs in `Docs/Specs/`, and the current code: `Assets/_Game/Scripts/Player/` (`PlayerController` keeps an int `facing`, 1 = right and −1 = left, and mirrors `facingMarker`), `Assets/_Game/Scripts/Core/Health.cs`, `Assets/_Game/Config/PlayerConfig.asset`, `Assets/_Game/Scenes/Room01.unity`. Match their names and style.
+Read first: `CLAUDE.md`, the three earlier specs in `Docs/Specs/`, and the current code: `Assets/_Game/Scripts/Player/` (`PlayerController` keeps an int `facing`, 1 = right and −1 = left, and turns the picture on the child `Art`), `Assets/_Game/Scripts/Core/Health.cs`, `Assets/_Game/Config/PlayerConfig.asset`, `Assets/_Game/Scenes/Room01.unity`. Match their names and style.
 
 What to create or change:
 - A player attack component in `Assets/_Game/Scripts/Player/` (for example `PlayerAttack.cs`), reading `Attack` through an `InputActionReference` from the Inspector. It needs the facing from `PlayerController`, so expose it as a read-only property.
 - `PlayerConfig`: add `attackWidth`, `attackHeight`, `attackDuration` and `attackDamage` under an "Attack" header, with the values above.
-- The stroke: a child object with a SpriteRenderer using the placeholder square, scaled to the hit box, shown only while a swing is active, with a sorting order above the player and the dummy.
+- The stroke: a child object with a SpriteRenderer using the picture `brush-stroke`, scaled to the hit box, shown only while a swing is active, with a sorting order above the player and the dummy.
 - Hit detection: an `OverlapBox` each physics step while the swing is active, with a ContactFilter2D that includes triggers. Find targets with `TryGetComponent<Health>`, skip the player's own Health and hit each Health once per swing.
 - The test dummy in `Assets/_Game/Scripts/Enemies/` (namespace `PainterJourney.Enemies`), for example `TestDummy.cs`, with its own `DummyConfig` ScriptableObject in `Assets/_Game/Config/DummyConfig.asset`. It listens to its Health for the red flash and for disappearing at 0 HP (deactivate the GameObject). Add the SpriteRenderer before the BoxCollider2D, and set Is Trigger on.
 - `Assets/Settings/InputSystem_Actions.inputactions`: remove the `<Mouse>/leftButton` and `<Keyboard>/enter` bindings from `Player/Attack`, through Unity (the Input System API or the Editor, then save and reimport). Read the bindings back afterwards to confirm J is still there and the other two are gone. (Space was added later, see Keys.)
