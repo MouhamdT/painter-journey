@@ -13,9 +13,13 @@ namespace PainterJourney.Enemies
         [Min(1)]
         public int maxHealth = 12;
 
-        [Tooltip("Seconds it stays red after a hit. While it is red, it can't be hurt again.")]
+        [Tooltip("Seconds it blinks after a hit. While it blinks, it can't be hurt again.")]
         [Min(0f)]
         public float hitProtection = 0.6f;
+
+        [Tooltip("Seconds of cream, then seconds of normal, while it blinks after a hit.")]
+        [Min(0.01f)]
+        public float blinkTime = 0.2f;
 
         [Header("Rhythm")]
         [Tooltip("Seconds from the room starting to the first warning.")]

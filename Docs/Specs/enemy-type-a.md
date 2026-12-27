@@ -13,17 +13,17 @@ The Chaser is the close-range threat in Room01. It waits until you come near, th
 | `noticeRange` | 6 | It starts chasing when the player's centre is this close sideways (any height) |
 | `contactDamage` | 1 | Damage to the player per touch |
 | `hitPause` | 1.0 | Seconds it stands still and can't hurt after it hits the player |
-| `hitFlashDuration` | 0.15 | Seconds it stays red after a brush hit that doesn't kill it |
+| `hitFlashDuration` | 0.15 | Seconds it stays cream after a brush hit that doesn't kill it |
 
 | Element | Decision |
 |---|---|
-| Look | A 1 × 1 square in muted dark purple (#5A4A6A). Red (#D84A4A) during its hit flash |
+| Look | The picture of the grey duck, 1 × 1. It turns toward where it walks, bobs while it walks, and its whole shape is cream (#F0DFB8) during its hit flash (characters spec) |
 | Start | Standing on the floor at x = 6 (centre y = −3.5), still. The player starts 12 units away, so it notices the player once the player reaches x = 0 |
 | Waiting | Before it notices the player, it doesn't move at all |
 | Chasing | Once noticed, it chases until it dies. It never goes back to waiting, even if the player runs far away. It walks along the floor toward the player's x at 4 units/s. It never jumps in Room01. In a room with a gap it jumps across (room-02 spec) |
 | Player above it | When the player is on the platform (or in the air) right above it, it stands still under the player, within 0.1 units of the player's x, with no shaking |
 | Touching the player | It hurts the player for 1 HP, through the player's `Health.TakeDamage`. Then it stops for 1.0 s and can't hurt. After the pause, if it still touches the player, it hurts again at once. The player is never made invulnerable |
-| Hit by the brush | It flashes red for 0.15 s, loses 1 HP and keeps doing what it was doing (chasing or pausing). No knockback and no stagger |
+| Hit by the brush | It flashes cream for 0.15 s, loses 1 HP and keeps doing what it was doing (chasing or pausing). No knockback and no stagger |
 | At 0 HP | It disappears at once (the GameObject is deactivated) and never hurts again |
 | Passing through | The player can run through it. It's a trigger, so it doesn't block the player and the player can't stand on it |
 | Walls | It never needs to pass a wall: it only walks toward the player's x, and the player can't leave the room |
@@ -38,16 +38,16 @@ How to measure:
 - **Speed:** select the Chaser and open Rigidbody2D > Info > Linear Velocity.
 - **HP:** read the Health component on the player or on the Chaser.
 
-1. When I open Room01 and press Play, a dark purple 1 × 1 square stands on the floor at x = 6, its Health shows 3, and there is no test dummy in the Hierarchy or in the room.
+1. When I open Room01 and press Play, the grey duck stands on the floor at x = 6, facing left, its Health shows 3, and there is no test dummy in the Hierarchy or in the room.
 2. With the player at its start (x = −6), when I wait 5 s without pressing anything, the Chaser doesn't move.
 3. With the player standing at x = −1 (7 units away), when I wait 3 s, the Chaser still doesn't move.
 4. With the player standing at x = −1, when I walk right to x = 0 or further, the Chaser starts walking left toward the player, at Linear Velocity x = −4.
 5. After the Chaser has noticed the player, when I run back to the far left wall, the Chaser keeps walking after the player and doesn't stop until it reaches the player's x.
 6. After the Chaser has noticed the player, when I stand on the platform at x = 3, the Chaser walks under the player and stands still there (Linear Velocity 0). It doesn't shake, and the player's HP doesn't change.
-7. With the player standing still at 3 HP and the Chaser walking toward it, when the Chaser touches the player, the player's HP drops to 2 (one pip goes dark, the player flashes red) and the Chaser stops for about 1.0 s, then moves again.
+7. With the player standing still at 3 HP and the Chaser walking toward it, when the Chaser touches the player, the player's HP drops to 2 (one pip goes dark, the player flashes orange-red) and the Chaser stops for about 1.0 s, then moves again.
 8. With the player at 3 HP standing still, when I let the Chaser reach the player and keep standing still inside it, HP goes 3 → 2 on the first touch, 2 → 1 about 1.0 s later and 1 → 0 about 1.0 s after that. The player dies and Room01 reloads.
 9. Right after the Chaser hurts the player, when I run through it and away during its 1.0 s pause, the player takes no more damage from that touch.
-10. With the Chaser chasing and the player facing it within brush range, when I press J, the Chaser flashes red, its Health shows 2 and it keeps walking at 4 units/s (no knockback).
+10. With the Chaser chasing and the player facing it within brush range, when I press J, the Chaser flashes cream, its Health shows 2 and it keeps walking at 4 units/s (no knockback).
 11. With the Chaser at 2 HP and in brush range, when I hit it twice more, its Health shows 1 after the first hit and it disappears after the second. After that nothing hurts the player, and I can walk where it was.
 12. With the Chaser chasing toward the player, when I run toward it and do a full running jump over it from about 2 units away, the player lands on its other side and the player's HP doesn't change. (A jump straight up doesn't work: the Chaser waits under the player and touches it on landing.)
 13. After the Chaser is gone, when the player dies (with "Take 1 damage") and Room01 reloads, the Chaser is back at x = 6 with 3 HP, standing still.
@@ -85,8 +85,8 @@ How to measure:
 - Flying and climbing onto the platform. Jumping over a gap came later, in the room-02 spec.
 - Knockback and stagger, on the Chaser or the player.
 - Player invulnerability after a hit (rejected in Session 1).
-- A Chaser health bar, or showing its facing.
-- Chaser sounds and animations (HA04).
+- A Chaser health bar.
+- Chaser sounds, and animation frames (HA04).
 - A boss version of the Chaser (HA03, Backlog plan B).
 
 ## Context for the agent

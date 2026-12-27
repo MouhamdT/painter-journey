@@ -24,7 +24,7 @@ Room 4 is the scariest room. It's almost black, and the player only sees a circl
 | Door | On the floor in the right wall: x 11 to 12, y −4 to −2, as in Room 2 |
 | Enemies | One Chaser on the floor at x = 2, so it notices the player at x = −4. Shooter 1 on the middle ledge at (0.5, 1.5). Shooter 2 on the high ledge at (9.5, 4) |
 | The painter's light | A round, warm light (#FFF0D0) that follows the player. It isn't blocked by ledges |
-| What glows in the dark | The Chaser's two yellow eyes (#F2D27A), one orange eye (#E0603A) on each Shooter, and every blob. They are visible everywhere. The HP pips are not affected either |
+| What glows in the dark | The Chaser's two yellow eyes (#F2D27A), one orange eye (#E0603A) on each Shooter, and every blob. The eyes are exactly the eyes of the pictures, and they turn, bob and shake with them (characters spec). They are visible everywhere. The HP pips are not affected either |
 | Growing light | 6 at the start, 8 after the first enemy, 10 after the second |
 | The last enemy | The whole room becomes as bright as a normal room, while the door opens. The painter's own light fades, because it isn't needed any more |
 | The player dies | The circle of light closes in 0.5 s. After 1 s the room restarts, dark again |
@@ -62,7 +62,7 @@ To start here quickly, open `Assets/_Game/Scenes/Room04.unity` and press Play.
 - **An enemy dies while the light is still growing:** the light goes on from its current size to the new one, without a jump.
 - **The last enemy dies just before the player does:** the player is dead, so the painter's light goes out, but the room stays bright until it restarts.
 - **The player dies while the light is growing:** it goes out from its current size.
-- **A hit by the brush in the dark:** the red flash of the enemy is only visible inside the circle. Its eyes stay visible.
+- **A hit by the brush in the dark:** the cream flash of the enemy is only visible inside the circle. Its eyes stay visible.
 - **Keys held when the room loads:** Space doesn't swing the brush, and W doesn't jump, until it is pressed again.
 
 ## Examples

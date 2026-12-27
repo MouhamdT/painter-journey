@@ -8,12 +8,12 @@ namespace PainterJourney.Player
     /// Runs left and right and jumps. Instant start and stop, full air control,
     /// a jump that can be cut short by releasing W, and no sticking to walls.
     /// A moving platform carries it along, and its speed stays with the player until it lands.
-    /// Listens to its Health: a short red flash on a hit, and at 0 HP it turns dark,
+    /// Listens to its Health: a short flash on a hit, and at 0 HP it loses its color,
     /// freezes in place and ignores input. Falling out of the room costs HP and puts it back
-    /// at the start. All numbers come from PlayerConfig.
+    /// at the start. Its picture, the child Art, turns with it
+    /// and bobs while it runs on the ground. All numbers come from PlayerConfig.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
-    [RequireComponent(typeof(SpriteRenderer))]
     [RequireComponent(typeof(Health))]
     public class PlayerController : MonoBehaviour
     {
@@ -23,27 +23,28 @@ namespace PainterJourney.Player
         private const float WallNormalMinX = 0.7f;
         private const float InputDeadZone = 0.01f;
 
-        // Placeholder colours from the health spec. Not tuning values.
-        private static readonly Color HitColor = new Color32(0xD8, 0x4A, 0x4A, 0xFF);
-        private static readonly Color DeadColor = new Color32(0x2A, 0x2A, 0x2A, 0xFF);
+        // Rising faster than this, it has left the ground, even while Unity still reports the old
+        // contact for one physics step. Not a tuning value.
+        private const float RisingSpeed = 0.01f;
+
+        // Orange-red from the palette in ArtStyle.md. Not a tuning value.
+        private static readonly Color HitColor = new Color32(0xE0, 0x60, 0x3A, 0xFF);
 
         [SerializeField] private PlayerConfig config;
         [SerializeField] private InputActionReference moveAction;
         [SerializeField] private InputActionReference jumpAction;
-        [Tooltip("Child that shows the facing. Its local x is mirrored when the player turns.")]
-        [SerializeField] private Transform facingMarker;
+        [Tooltip("The picture, on the child Art.")]
+        [SerializeField] private CharacterArt art;
+        [Tooltip("The picture without color, shown at 0 HP.")]
+        [SerializeField] private Sprite deadPicture;
 
         private readonly ContactPoint2D[] contacts = new ContactPoint2D[16];
 
         private Rigidbody2D rb;
-        private SpriteRenderer body;
         private Health health;
-        private Color normalColor;
         private int lastHealth;
-        private float flashTimeLeft;
         private bool isDead;
         private Vector2 startPosition;
-        private float markerLocalX;
         private int facing = 1;
         private bool canCutJump;
         private bool jumpedSincePhysicsStep;
@@ -57,12 +58,7 @@ namespace PainterJourney.Player
             rb = GetComponent<Rigidbody2D>();
             rb.gravityScale = config.gravityScale;
             startPosition = rb.position;
-            markerLocalX = Mathf.Abs(facingMarker.localPosition.x);
             SetFacing(1);
-
-            // The player's own sprite flashes, not the facing marker's.
-            body = GetComponent<SpriteRenderer>();
-            normalColor = body.color;
 
             health = GetComponent<Health>();
             health.Initialize(config.maxHealth);
@@ -94,13 +90,11 @@ namespace PainterJourney.Player
 
         private void Update()
         {
-            // Dead: frozen and dark until the room reloads. All input is ignored.
+            // Dead: frozen and grey until the room reloads. All input is ignored.
             if (isDead)
             {
                 return;
             }
-
-            UpdateHitFlash();
 
             if (transform.position.y < config.fallResetY)
             {
@@ -155,6 +149,10 @@ namespace PainterJourney.Player
             }
 
             rb.linearVelocity = velocity;
+
+            // Against a wall and in the air the picture stands still.
+            bool isRunning = grounded && velocity.y <= RisingSpeed && direction != 0 && velocity.x != 0f;
+            art.Walk(isRunning, config.bobPixels, config.bobsPerSecond);
         }
 
         private void OnHealthChanged(int current, int max)
@@ -162,9 +160,8 @@ namespace PainterJourney.Player
             // Only a hit that leaves the player alive flashes. Heals and the killing hit don't.
             if (current < lastHealth && current > 0)
             {
-                // A hit during the flash restarts it, so the red lasts until after the last hit.
-                flashTimeLeft = config.hitFlashDuration;
-                body.color = HitColor;
+                // A hit during the flash restarts it, so the color lasts until after the last hit.
+                art.Flash(HitColor, config.hitFlashDuration);
             }
             lastHealth = current;
         }
@@ -172,26 +169,11 @@ namespace PainterJourney.Player
         private void OnDied()
         {
             isDead = true;
-            flashTimeLeft = 0f;
-            body.color = DeadColor;
+            art.ShowStill(deadPicture);
 
             // Stop in place, also in mid-air: no falling, no sliding.
             rb.linearVelocity = Vector2.zero;
             rb.constraints = RigidbodyConstraints2D.FreezeAll;
-        }
-
-        private void UpdateHitFlash()
-        {
-            if (flashTimeLeft <= 0f)
-            {
-                return;
-            }
-
-            flashTimeLeft -= Time.deltaTime;
-            if (flashTimeLeft <= 0f)
-            {
-                body.color = normalColor;
-            }
         }
 
         private float JumpTakeOffSpeed()
@@ -256,9 +238,7 @@ namespace PainterJourney.Player
         private void SetFacing(int direction)
         {
             facing = direction;
-            Vector3 local = facingMarker.localPosition;
-            local.x = markerLocalX * facing;
-            facingMarker.localPosition = local;
+            art.SetFacing(facing);
         }
 
         private void ResetToStart()

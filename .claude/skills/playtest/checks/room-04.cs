@@ -90,7 +90,9 @@ IEnumerator Run()
         Near(chaser.transform.position.x, 2f, 0.01f) && Vector2.Distance(middle.transform.position, new Vector2(0.5f, 1.5f)) < 0.01f && Vector2.Distance(high.transform.position, new Vector2(9.5f, 4f)) < 0.01f,
         $"{At(chaser.transform.position)}, {At(middle.transform.position)}, {At(high.transform.position)}");
     Vector2 me = body.position;
-    var c = Seen(me + new Vector2(2f, 0.5f), me + new Vector2(8f, 0.5f), new Vector2(5f, 6f), new Vector2(1.8f, -3.35f), new Vector2(2.2f, -3.35f), new Vector2(0.5f, 1.6f), new Vector2(9.5f, 4.1f));
+    // One pixel of each eye of the pictures, counted from the top left of the 32 x 32 pixels.
+    Vector2 EyePixel(Health enemy, int x, int y) => enemy.transform.Find("Art").TransformPoint(new Vector3((x - 15.5f) / 32f, (15.5f - y) / 32f, 0f));
+    var c = Seen(me + new Vector2(2f, 0.5f), me + new Vector2(8f, 0.5f), new Vector2(5f, 6f), EyePixel(chaser, 17, 6), EyePixel(chaser, 26, 7), EyePixel(middle, 13, 22), EyePixel(high, 13, 22));
     Check("C3: the light's radius is 6", Near(Radius(), 6f, 0.01f), $"radius {Radius():F2}");
     Check("C3: 2 units away is bright, 8 units away and the far corner are almost black", c[0].grayscale > 0.45f && c[1].grayscale < 0.08f && c[2].grayscale < 0.08f, $"brightness {c[0].grayscale:F2}, {c[1].grayscale:F2}, {c[2].grayscale:F2}");
     Check("C1: all four eyes glow in the dark", Is(c[3], 242, 210, 122) && Is(c[4], 242, 210, 122) && Is(c[5], 224, 96, 58) && Is(c[6], 224, 96, 58), $"Chaser #{ColorUtility.ToHtmlStringRGB(c[3])}, Shooters #{ColorUtility.ToHtmlStringRGB(c[5])} #{ColorUtility.ToHtmlStringRGB(c[6])}");
@@ -117,13 +119,13 @@ IEnumerator Run()
     yield return Fresh();
     ShootersOff();
     var eyes = new List<GameObject>();
-    foreach (var t in chaser.GetComponentsInChildren<SpriteRenderer>()) if (t.name.StartsWith("Eye")) eyes.Add(t.gameObject);
+    foreach (var t in chaser.GetComponentsInChildren<SpriteRenderer>()) if (t.name == "Eyes") eyes.Add(t.gameObject);
     chaser.TakeDamage(99);
     yield return Wait(0.25f);
     float half = Radius();
     yield return Wait(0.3f);
     Check("C4: the first dead enemy makes the radius 8 in 0.5 s", half > 6.5f && half < 7.6f && Near(Radius(), 8f, 0.01f), $"{half:F2} halfway, then {Radius():F2}");
-    Check("C9: the eyes disappear with the Chaser", eyes.Count == 2 && !eyes[0].activeInHierarchy && !eyes[1].activeInHierarchy, $"{eyes.Count} eyes");
+    Check("C9: the eyes disappear with the Chaser", eyes.Count == 1 && !eyes[0].activeInHierarchy, $"{eyes.Count} picture with both eyes");
     middle.TakeDamage(99);
     yield return Wait(2f);
     var glow = Comp<Door>().GetComponent<SpriteRenderer>();
@@ -171,20 +173,20 @@ IEnumerator Run()
     // C9: the eyes move with the Chaser
     yield return Fresh();
     ShootersOff();
-    var eye = chaser.transform.Find("EyeLeft");
+    var eye = chaser.transform.Find("Art/Eyes");
     yield return Wait(0.5f);
     float waited = eye.position.x;
     Place(-4f, -3.25f);
     yield return Wait(0.5f);
-    Check("C9: the Chaser waits until the player is at x -4, and its eyes move with it", Near(waited, 1.8f, 0.01f) && Near(eye.position.x, chaser.transform.position.x - 0.2f, 0.01f) && eye.position.x < 0.5f, $"eye from {waited:F2} to {eye.position.x:F2}");
+    Check("C9: the Chaser waits until the player is at x -4, and its eyes move with it", Near(waited, 2f, 0.01f) && Near(eye.position.x, chaser.transform.position.x, 0.01f) && eye.position.x < 0.5f, $"eye from {waited:F2} to {eye.position.x:F2}");
 
-    // Edge case: a hit in the dark turns the body red, not the eyes
-    var skin = chaser.GetComponent<SpriteRenderer>();
+    // Edge case: a hit in the dark turns the body cream, not the eyes
+    var skin = chaser.transform.Find("Art").GetComponent<SpriteRenderer>();
     var eyeSkin = eye.GetComponent<SpriteRenderer>();
     Color eyeColor = eyeSkin.color;
     chaser.TakeDamage(1);
     yield return Frames(2);
-    Check("Edge: a hit turns the body red and leaves the eyes alone", skin.color.r > 0.8f && eyeSkin.color == eyeColor && eyeSkin.enabled, $"body #{ColorUtility.ToHtmlStringRGB(skin.color)}, eye #{ColorUtility.ToHtmlStringRGB(eyeSkin.color)}");
+    Check("Edge: a hit turns the body cream and leaves the eyes alone", skin.sharedMaterial.name == "Flash" && skin.color == new Color32(0xF0, 0xDF, 0xB8, 0xFF) && eyeSkin.sharedMaterial.name == "Glow" && eyeSkin.color == eyeColor && eyeSkin.enabled, $"body #{ColorUtility.ToHtmlStringRGB(skin.color)}, eye #{ColorUtility.ToHtmlStringRGB(eyeSkin.color)}");
 
     // C10: the light goes out when the player dies, and the room restarts dark
     yield return Fresh();
@@ -217,8 +219,8 @@ IEnumerator Run()
 
     // C9: a Shooter's eye goes with it. The Shooters stay on here, because a dead one hides itself.
     yield return Fresh();
-    var eyeMiddle = middle.transform.Find("Eye").gameObject;
-    var eyeHigh = high.transform.Find("Eye").gameObject;
+    var eyeMiddle = middle.transform.Find("Art/Eye").gameObject;
+    var eyeHigh = high.transform.Find("Art/Eye").gameObject;
     bool shown = eyeMiddle.activeInHierarchy && eyeHigh.activeInHierarchy;
     middle.TakeDamage(99);
     high.TakeDamage(99);

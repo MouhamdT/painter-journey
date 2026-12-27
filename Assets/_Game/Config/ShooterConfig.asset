@@ -19,3 +19,6 @@ MonoBehaviour:
   blobSize: 0.4
   blobDamage: 1
   hitFlashDuration: 0.15
+  shakeTime: 0.4
+  shakePixels: 2
+  shakesPerSecond: 10

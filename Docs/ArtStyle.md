@@ -13,9 +13,9 @@ When the palette, the lines, the view or the mood changes, raise the version her
 | Near black | `#1B1A1F` | Darkness, and the outline of the painter |
 | Dark grey | `#3A3A3A` | Enemies and walls |
 | Mid grey | `#77767D` | Platforms, and the outline of the enemies |
-| Cream | `#F0DFB8` | Skin, canvas, text |
+| Cream | `#F0DFB8` | Skin, canvas, text, the enemies' flash after a hit, and the Grey's eye before the slam |
 | Yellow | `#F2D27A` | Light, the open door, selected buttons, warnings |
-| Orange-red | `#E0603A` | Danger: enemy paint and the paint pot's eye |
+| Orange-red | `#E0603A` | Danger: enemy paint, the paint pot's eye, and the painter's flash after a hit |
 | Sky blue | `#7EC8E3` | The painter, the brush stroke and HP |
 | Green | `#6DBE5A` | Grass and trees |
 
@@ -30,12 +30,12 @@ When the palette, the lines, the view or the mood changes, raise the version her
 
 ## 3. Size
 
-- **32 pixels per unit** for the whole game. Never scale a sprite in the scene to make it fit.
+- **32 pixels per unit** for the whole game. Never scale a sprite in the scene to make it fit. The only exception is the brush stroke and the blobs: code scales them to their hit boxes, by at most 2 %.
 - The painter is 32 × 48 px, the duck and the paint pot 32 × 32, the Grey 51 × 77.
 - Import settings for sprites: Sprite (2D and UI), Single, 32 pixels per unit, Point (no filter), compression None.
 - UI: one art pixel is 3 × 3 px at 1920 × 1080, so an HP drop is 16 × 16 px of art.
 
-- When an original is cut to size, keep its proportions, centre it and put the feet on the bottom row. Never stretch it.
+- When an original is cut to size, keep its proportions, centre the body and put the feet on the bottom row. Never stretch it.
 - Folders: `Assets/_Game/Art/` with `Sprites`, `Backgrounds`, `Tiles` and `UI`, and `Assets/_Game/Audio/` with `SFX` and `Music`. Originals go untouched into `ArtSource/`.
 - Sounds: effects are mono `.wav` (Decompress On Load, ADPCM). Music is `.ogg` (Streaming, Vorbis).
 
@@ -103,10 +103,10 @@ Backgrounds stay darker and simpler than the platforms. Only the floor and the p
 
 | Asset | Size in px | Used in | Tool |
 |---|---|---|---|
-| `painter` (anchor) | 32 × 48 | Rooms, boss room | Retro Diffusion or PixelLab |
-| `duck` | 32 × 32 | Rooms 1 to 4 | Retro Diffusion or PixelLab |
-| `paint-pot` | 32 × 32 | Rooms 1 to 4 | Retro Diffusion or PixelLab |
-| `grey` | 51 × 77 | Boss room | Retro Diffusion or PixelLab |
+| `painter` (anchor) | 32 × 48 | Rooms, boss room | Retro Diffusion, RD Lite at 48 × 48 |
+| `duck` | 32 × 32 | Rooms 1 to 4 | Retro Diffusion, RD Lite at 32 × 32 |
+| `paint-pot` | 32 × 32 | Rooms 1 to 4 | ChatGPT, cut to size in code |
+| `grey` | 51 × 77 | Boss room | ChatGPT, cut to size in code |
 | `painting` | 160 × 96 menu, 240 × 144 Ending, 320 × 192 painting screen, 440 × 264 boss room | Menu, painting screen, Ending, boss room | Gemini |
 | `bg-room01` | 512 × 256 | Room 1 | Gemini |
 | `bg-room02` | 704 × 368 | Room 2 | Gemini |
@@ -121,11 +121,11 @@ Backgrounds stay darker and simpler than the platforms. Only the floor and the p
 **Budget and order:**
 
 1. `painter` first, 4 tries, because every other prompt attaches it.
-2. `duck`, `paint-pot` and `grey` in the same tool, about 2 tries each. That makes 10, which is all of Retro Diffusion's free balance. If it runs out, use PixelLab's trial or ChatGPT with the anchor attached, and note it in the asset log.
+2. `duck` in Retro Diffusion. On 2026-12-25, one RD Lite image used 7% of the free usage. Then `paint-pot` and `grey` in ChatGPT, 2 to 4 tries each. ChatGPT makes large images that aren't on our pixel grid, so code scales them down, snaps them to the palette and removes the background. If that doesn't look right, go back to RD Lite.
 3. The 7 Gemini images, 3 to 4 tries each, so 21 to 28. Start with `painting`. Google doesn't publish the limit. It resets every 5 hours up to a weekly cap, and guides say about 20 images a day, so plan at least two days.
 4. `music-rooms`, 3 to 4 tries of about 12 a month in Stable Audio.
 
-These numbers are from Lesson 10 (December 2026). Check them in the tool first.
+The other numbers are from Lesson 10 (December 2026). Check them in the tool first.
 
 ### Code
 
@@ -134,11 +134,12 @@ These numbers are from Lesson 10 (December 2026). Check them in the tool first.
 | `wall`, `floor` | 32 × 32 px, tiled | Rooms, boss room |
 | `platform`, `platform-moving` | 32 × 16 px, tiled | Rooms, Room 3 |
 | `door-closed`, `door-open` | 32 × 64 px | Rooms, boss room |
+| `painter-grey` | 32 × 48 px | The painter at 0 HP, without colour |
 | `brush-stroke` | 48 × 38 px | Player attack |
 | `blob`, `blob-boss` | 13 × 13 and 16 × 16 px | Paint pot, the Grey |
 | `splash`, `drip` | 16 × 16 px | Blobs, enemies |
-| `eyes-duck`, `eye-pot` | fits the art | Room 4, glowing in the dark |
-| `grey-brush`, `grey-eye` | about 16 × 77 and 8 × 7 px | The Grey |
+| `eyes-duck`, `eye-pot` | 32 × 32 px, only the eye pixels of `duck` and `paint-pot` | Room 4, glowing in the dark |
+| `grey-brush`, `grey-eye` | 16 × 77 and 6 × 6 px. The eye is white in the file, and code gives it its colour | The Grey |
 | `painting-frame` | one for each size of the painting | Menu, painting screen, Ending, boss room |
 | `painting-grey` | same as `painting` | Unpainted parts, boss room |
 | `button`, `button-selected`, `panel` | 9-slice | Menu, Ending, credits |
@@ -165,7 +166,7 @@ Paste a prompt as it is. If a result is wrong, don't reword it in the tool: the 
 
 ### `painter` (style v1)
 
-The anchor. Make four and keep the best. No reference image yet.
+The anchor. Make four and keep the best. If the tool takes a reference image, attach the sketch `ArtSource/reference/painter-sketch.png` (drawn in code, 48 × 48). If it takes a palette, add `ArtSource/reference/palette.hex`.
 
 ```text
 The hero of the game: a young painter with a sky blue beret and a sky blue smock, a cream apron with small paint stains in orange-red, green and yellow, dark grey trousers and mid grey shoes. Cream skin, short dark grey hair, a simple near-black eye. The painter stands ready and holds a paintbrush upright in the front hand, close to the body, like a sword. The brush has a mid grey handle and a sky blue tip, and the tip is not higher than the beret. Near-black outline. About two thirds as wide as tall, brush included. Drawn as a tiny game sprite, 32 × 48 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
@@ -177,7 +178,7 @@ One object, full body, centred, facing right. Transparent background. No text, n
 
 ### `duck` (style v1)
 
-Attach the anchor.
+In RD Lite, attach the sketch `ArtSource/reference/duck-sketch.png`, which was drawn to match the anchor, because RD Lite takes only one reference image. Palette `ArtSource/reference/palette-duck.hex`, size 32 × 32. If the tool takes more pictures, attach the anchor too.
 
 ```text
 An enemy: a duck that fell out of a painting and lost all its colour. Dark grey body with a few near-black cracks like old dried paint, a mid grey outline and a mid grey beak that is open and angry. Two big, flat, bright yellow eyes with no glow around them. The body faces right and the head is turned a little towards us, so both eyes are visible. It leans forward, ready to run. No blue, no green. As wide as it is tall. In the same style as the attached image. Drawn as a tiny game sprite, 32 × 32 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
@@ -189,10 +190,10 @@ One object, full body, centred, facing right. Transparent background. No text, n
 
 ### `paint-pot` (style v1)
 
-Attach the anchor.
+In ChatGPT, attach `ArtSource/reference/style-sheet.png`. It shows the anchor and the finished duck, enlarged.
 
 ```text
-An enemy: an old round paint pot that came alive. Dark grey metal with a mid grey outline and dents. Three worn, dried-out paintbrushes stick out of the top. Thick orange-red paint runs over the rim and down the left and right sides, but never touches the eye. One big, round, flat orange-red eye in the middle of the pot, with a near-black ring around it, a near-black pupil that looks to the right, and no glow. No blue, no green. As wide as it is tall. In the same style as the attached image. Drawn as a tiny game sprite, 32 × 32 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
+An enemy: an old round paint pot that came alive. Dark grey metal with a mid grey outline and dents. Three worn, dried-out paintbrushes stick out of the top. Thick orange-red paint runs over the rim and down the left and right sides, but never touches the eye. One big, round, flat orange-red eye in the middle of the pot, with a near-black ring around it, a near-black pupil that looks to the right, and no glow. No blue, no green. As wide as it is tall. In the same style as the attached image, but don't draw the characters from it. Drawn as a tiny game sprite, 32 × 32 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
 
 Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
 
@@ -201,10 +202,10 @@ One object, full body, centred, facing right. Transparent background. No text, n
 
 ### `grey` (style v1)
 
-Attach the anchor.
+In ChatGPT, attach `ArtSource/reference/style-sheet.png`. It shows the anchor and the finished duck, enlarged.
 
 ```text
-The boss: a tall, heavy figure hidden under an old dust sheet that hangs down to the floor in big folds with a torn edge. The sheet makes a deep hood, and inside the hood there is only empty near-black darkness: no face and no eyes. Old, dried mid grey paint stains on the sheet. Only dark grey and mid grey, with a mid grey outline. Its hands are hidden and it holds nothing. No yellow, orange-red, blue, green or cream. About two thirds as wide as tall. In the same style as the attached image. Drawn as a tiny game sprite, 51 × 77 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
+The boss: a tall, heavy figure hidden under an old dust sheet that hangs down to the floor in big folds with a torn edge. The sheet makes a deep hood, and inside the hood there is only empty near-black darkness: no face and no eyes. Old, dried mid grey paint stains on the sheet. Only dark grey and mid grey, with a mid grey outline. Its hands are hidden and it holds nothing. No yellow, orange-red, blue, green or cream. About two thirds as wide as tall. In the same style as the attached image, but don't draw the characters from it. Drawn as a tiny game sprite, 51 × 77 pixels, with big, visible square pixels, all the same size. The outline is 1 pixel wide, and no other detail is smaller than 2 pixels.
 
 Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
 
@@ -305,7 +306,14 @@ Instrumental background music for a dark 2D side-view game in an abandoned house
 
 ## Prompt notes
 
-None yet. Each note says what drifted and which words fixed it.
+Each note says what drifted and what fixed it.
+
+- **`painter`, hair and trousers (2026-12-25):** the prompt asks for dark grey, but the tool made them mostly mid grey in all four images. The hair was fixed in code. The trousers stay mid grey, because dark grey trousers looked see-through on a dark grey wall in the Unity test.
+- **`painter`, reference and palette (2026-12-25):** with the sketch and `palette.hex` attached, all four images had the right size and pose and no colour outside the palette.
+- **`duck`, first try (2026-12-25):** RD Core with the sketch gave a messy body with too much detail, a dark outline and orange-red in the eyes and beak. Not used. The next try uses RD Lite, which followed the painter's sketch closely, and a palette without orange-red.
+- **`duck`, second try (2026-12-25):** RD Lite with the sketch and `palette-duck.hex` gave a clean duck shape and no orange-red, but the greys were swapped (mid grey body, near black outline), the eyes had no pupils, and there was yellow on the beak and a foot. Fixed in code instead of a new try. In the Unity test the dark body blends into a dark grey wall, but the outline and the eyes keep it easy to see.
+- **`paint-pot`, first try (2026-12-25):** ChatGPT got the design right at once: one eye, three brushes and paint over the rim. The large image was taller than wide, so ChatGPT made its own 32 × 32 version with shorter brushes, in our exact colours and with a transparent background. It was better than the version Claude Code shrank from the large image, so that one wasn't used.
+- **`grey`, first try (2026-12-25):** ChatGPT followed the prompt and made its own 51 × 77 version, used without any change. In the Unity test it fits the boss's hit box. The empty hood is hard to see on a near-black wall, so check it again with the eye and the painting in place.
 
 ## For the build steps
 
@@ -313,23 +321,18 @@ What the first art step has to change in the game, found by comparing this guide
 
 **Characters and rooms**
 
-- **Scale:** today every object is a 1 × 1 square stretched by its scale. With real sprites the scale becomes 1, and the collider gets the old size (painter 1 × 1.5). The Grey's collider is already right. Floors, walls and platforms use Draw Mode Tiled. Three children undo their parent's scale today and change too: `ShooterRider` (Room 3), `PainterLight` (Room 4) and `ClosedBlock` (the doors).
-- **Brush stroke and blobs:** `PlayerAttack` and `PaintBlob` set a scale in code. They must place a sprite of the right size, and the blob's collider gets its size from the config.
-- **Facing:** only the boss turns today. The painter turns with its facing, the duck toward where it walks, and the paint pot toward the player. Only the art flips, never the collider or the light. The `FacingMarker` square goes away, and the player-movement spec changes first.
+- **Characters, stroke and blobs:** done on 2026-12-27, see `Docs/Specs/characters.md`. The scale, the facing, the hit flash, the eyes in Room 4 and the Grey's eye and brush are finished.
+- **Scale:** floors, walls and platforms are still 1 × 1 squares stretched by their scale. With real sprites the scale becomes 1, the collider gets the old size, and they use Draw Mode Tiled. Two children undo their parent's scale today and change too: `ShooterRider` (Room 3) and `ClosedBlock` (the doors).
 - **Old colours:** Unity multiplies a sprite by its colour, so that colour becomes white. The HUD and the buttons swap sprites instead of colours. The camera background becomes `#1B1A1F`, also so the gap in Room 2 is dark.
-- **Hit flash:** the red tint is almost invisible on a dark grey sprite, so the flash needs a small shader.
-- **Room 4:** the glowing eyes are separate sprites and sit exactly on the eyes of the art, in both directions.
 
 **Boss room**
 
 - **Painting:** the colour returns today by tinting plain squares. A real picture can't lose its colour that way, so it needs a shader or a grey copy that fades out. Only the painting gets its colour back. The hall stays grey.
-- **The Grey's eye** changes colour with each attack, so it is a separate sprite, and the prompt asks for an empty hood. The spec's white eye for the slam becomes cream.
-- **The Grey's brush** is a separate sprite that code moves: a staff while it rests, behind it for the dash, overhead for the slam, and raised to throw the shots. The brush never hurts the player. During the dash it stays behind the body, so it doesn't look like it can hit.
-- **The boss spec** still says the Grey looks like the painter. It changes before the boss is built.
 
 **Screens**
 
-- **Cameras:** the menu, painting screen and Ending go from size 5 to 5.625. Then `bg-studio` fills the screen and one art pixel is exactly 3 × 3 screen pixels. In the rooms it isn't a whole number, so test the Pixel Perfect Camera with the painter before making the other images.
+- **Cameras:** the menu, painting screen and Ending go from size 5 to 5.625. Then `bg-studio` fills the screen and one art pixel is exactly 3 × 3 screen pixels. In the rooms it isn't a whole number: 3.375 in Room 1 and 2.5 in the other rooms and the boss room.
+- **Pixel Perfect Camera:** tested in Room 2 on 2026-12-27 at 1920 × 1080 on a frozen picture, nothing saved. Without it, some pixels are 2 and some 3 screen pixels wide. With Stretch Fill and a reference of 768 × 432 the room keeps its size and all pixels look equally big, but their edges are a little soft. With Windowbox everything is sharp, but the game shrinks to 80 % with a black border. Without a crop the camera shows the space outside the room. Decide this in the step with the backgrounds.
 - **Painting:** the panels and the frame on the menu and the Ending get the new sizes, 5 × 3 and 7.5 × 4.5 units.
 
 **Sound**

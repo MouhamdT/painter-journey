@@ -7,11 +7,11 @@ namespace PainterJourney.Enemies
     /// Enemy type B. It never moves by itself (a platform can carry it) and fires a paint blob firstShotDelay seconds after the room
     /// starts, then one every fireInterval seconds until it dies. Each blob starts at its centre
     /// and flies at blobSpeed toward the player's centre as it was at the moment of firing.
-    /// Touching it is harmless (its collider is a trigger). It listens to its Health: a short red
+    /// Touching it is harmless (its collider is a trigger). It listens to its Health: a short
     /// flash on a hit that doesn't kill it, and at 0 HP it disappears and stops firing.
+    /// Its picture, the child Art, turns toward the player and shakes shortly before every shot.
     /// The room reload brings it back. All numbers come from ShooterConfig.
     /// </summary>
-    [RequireComponent(typeof(SpriteRenderer))]
     [RequireComponent(typeof(BoxCollider2D))]
     [RequireComponent(typeof(Health))]
     public class Shooter : MonoBehaviour
@@ -19,27 +19,23 @@ namespace PainterJourney.Enemies
         // Closer than this to the player's centre counts as no direction to aim in. Not a tuning value.
         private const float MinAimDistance = 0.0001f;
 
-        // Placeholder colour from the enemy-type-b spec. Not a tuning value.
-        private static readonly Color HitColor = new Color32(0xD8, 0x4A, 0x4A, 0xFF);
+        // Cream from the palette in ArtStyle.md. Not a tuning value.
+        private static readonly Color HitColor = new Color32(0xF0, 0xDF, 0xB8, 0xFF);
 
         [SerializeField] private ShooterConfig config;
         [Tooltip("The player it aims at. Its position at the moment of firing is the target.")]
         [SerializeField] private Transform player;
+        [Tooltip("The picture, on the child Art.")]
+        [SerializeField] private CharacterArt art;
         [Tooltip("The blob prefab, created once per shot.")]
         [SerializeField] private PaintBlob blobPrefab;
 
-        private SpriteRenderer body;
         private Health health;
-        private Color normalColor;
         private int lastHealth;
-        private float flashTimeLeft;
         private float nextShotTime;
 
         private void Awake()
         {
-            body = GetComponent<SpriteRenderer>();
-            normalColor = body.color;
-
             health = GetComponent<Health>();
             health.Initialize(config.maxHealth);
             lastHealth = health.Current;
@@ -62,7 +58,7 @@ namespace PainterJourney.Enemies
 
         private void Update()
         {
-            UpdateHitFlash();
+            FacePlayer();
 
             if (Time.time >= nextShotTime)
             {
@@ -70,6 +66,10 @@ namespace PainterJourney.Enemies
                 // Counted from the planned time, not from this frame, so the rhythm doesn't drift.
                 nextShotTime += config.fireInterval;
             }
+
+            // Only a warning for the player. The shot comes at its planned time.
+            bool isAboutToFire = nextShotTime - Time.time <= config.shakeTime;
+            art.Shake(isAboutToFire, config.shakePixels, config.shakesPerSecond);
         }
 
         private void Fire()
@@ -84,17 +84,13 @@ namespace PainterJourney.Enemies
             blob.Launch(direction * config.blobSpeed, config.blobSize, config.blobDamage);
         }
 
-        private void UpdateHitFlash()
+        private void FacePlayer()
         {
-            if (flashTimeLeft <= 0f)
+            // Exactly above or below the player it keeps its side.
+            float toPlayer = player.position.x - transform.position.x;
+            if (toPlayer != 0f)
             {
-                return;
-            }
-
-            flashTimeLeft -= Time.deltaTime;
-            if (flashTimeLeft <= 0f)
-            {
-                body.color = normalColor;
+                art.SetFacing(toPlayer > 0f ? 1 : -1);
             }
         }
 
@@ -104,8 +100,7 @@ namespace PainterJourney.Enemies
             if (current < lastHealth && current > 0)
             {
                 // A hit during the flash restarts it.
-                flashTimeLeft = config.hitFlashDuration;
-                body.color = HitColor;
+                art.Flash(HitColor, config.hitFlashDuration);
             }
             lastHealth = current;
         }

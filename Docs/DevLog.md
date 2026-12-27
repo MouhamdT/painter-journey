@@ -902,3 +902,295 @@ The AI ran all the playtests again with the new keys (193 checks). All of them p
 I compared the sketches of the colors, the enemies, the boss and the rooms, and chose or changed each one before it went into the guide. The AI checked that every generated asset has a prompt, that all image prompts use the same style block, and that only the 8 colors appear. Separate AI reviewers compared the guide with the HA04 brief, the scenes and the scripts, and the problems they found were fixed. Nothing was tested in Play Mode, because the game itself didn't change.
 
 **Time spent:** About 40 minutes
+
+
+## 2026-12-25 · Session 26 · The painter and the duck (HA04)
+
+**Goal:** Generate the first two characters, the painter (the anchor for all other art) and the grey duck, and get them ready for Unity.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app) for the sketches, prompts, checks and clean-up. Retro Diffusion for the images: RD Lite for both characters, and RD Core for one duck that wasn't used.
+
+**Key prompts (summarised):**
+* The image prompts `painter` and `duck` from Docs/ArtStyle.md, pasted into Retro Diffusion as they are.
+* Check the generated images against the style guide.
+* Clean up painter 3 in code (hair and trousers) and test it in Unity.
+* Draw a duck sketch first, as a reference image for the tool.
+* Try RD Lite before using the AI's own drawing of the duck.
+* Use the cleaned-up duck, import it, test it in the rooms and log it.
+
+**What the AI produced:**
+* Reference sketches drawn in code for the painter and the duck, and palette files with only our colors.
+* A clean-up in code of the two images I generated, and the import into Unity.
+* Docs/AssetLog.md with a line for each asset, prompt notes in Docs/ArtStyle.md, and an Assets section in CLAUDE.md.
+
+**Accepted:**
+* The third of four painters.
+* The first RD Lite duck, after the clean-up. The eyes and the beak were redrawn in code, and the rest is from the generated image.
+
+**Changed (and why):**
+* The painter's trousers stay mid grey, although the prompt says dark grey. Dark ones looked see-through on a dark wall.
+* The palette for the duck lost its orange-red, because the first duck got orange eyes and an orange beak.
+* The duck's greys were swapped, so its body is dark and its outline is lighter, as in the style guide.
+
+**Rejected (and why):**
+* The RD Core duck, because it had too much detail and a dark outline that would disappear in the dark rooms.
+* Connecting Claude Code to Retro Diffusion, because it only works with paid balance. I generated the images on the website myself.
+
+**How I verified it:**
+I played the game and checked the sprites that I generated. While we were working I also checked the image the AI drew and the palette. The AI checked the size, colors and import settings of both sprites, and tested how they look in the rooms in Play Mode, without saving them in the scenes.
+
+**Time spent:** About 75 minutes
+
+
+## 2026-12-25 · Session 27 · The paint pot and the Grey (HA04)
+
+**Goal:** Generate the last two characters, the paint pot and the boss, so that all four are ready for the rooms.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app) for the prompts, checks and Unity tests. ChatGPT (6.3 Astra) for the images.
+
+**Key prompts (summarised):**
+* Use ChatGPT for the last two characters instead of Retro Diffusion.
+* The image prompts `paint-pot` and `grey` from Docs/ArtStyle.md, pasted into ChatGPT as they are, with the style sheet attached.
+* Check each image against the style guide.
+* Use ChatGPT's version of the paint pot, move it down one pixel, test it in the rooms and log it.
+* Use the Grey unchanged and log it.
+
+**What the AI produced:**
+* A style sheet with the finished painter and duck, as the reference image for ChatGPT.
+* From ChatGPT, for each character: a large image and a small version in the exact game size.
+* A check of size, colors and background for both, the import into Unity, and the lines in the asset log.
+
+**Accepted:**
+* ChatGPT's 32 × 32 paint pot.
+* The Grey, without any change.
+
+**Changed (and why):**
+* The tool for these two characters is now ChatGPT, and the style guide says so.
+* Both prompts now tell the tool not to draw the characters from the style sheet.
+* The paint pot was moved down one pixel, because it would have floated above the platform.
+
+**Rejected (and why):**
+* The paint pot that Claude Code shrank from the large image. Its brushes looked like candles, and ChatGPT's version was rounder.
+
+**How I verified it:**
+I looked at the pictures of both characters next to the others and in the rooms. I also opened both sprites in Unity and checked their import settings. The AI checked the size, colors and background of both files, and tested them in Play Mode without saving them in the scenes.
+
+**Time spent:** About 20 minutes
+
+
+## 2026-12-25 · Session 28 · Plan for the characters in the game (HA04)
+
+**Goal:** Write the spec and the plan for putting the four finished characters into the rooms in place of the squares.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app), with the `/plan-feature` skill and two reviewer agents.
+
+**Key prompts (summarised):**
+* Plan the characters step: ask me the design questions, then write the spec and the plan, without changing the game.
+* My answers to five design questions about the hit flash, the boss after a hit, the painter at 0 HP, the movement, and the art for the brush stroke and the blobs.
+* Approve the spec and the plan.
+
+**What the AI produced:**
+* Pictures of the choices, made from the real sprites: the hit flash, the painter at 0 HP and the Grey's poses with its brush.
+* Docs/Specs/characters.md with 20 acceptance criteria, and Docs/Plans/characters.md with five tasks.
+* A review of both drafts by two other agents, and the corrections.
+
+**Accepted:**
+* Enemies flash cream and the painter flashes orange-red.
+* The Grey blinks while it can't be hurt, and the painter loses its color at 0 HP.
+* A small bob while walking, a shake before the pot shoots, and pixel art for the stroke and the blobs in this step.
+
+**Changed (and why):**
+* The Grey carries its brush on its back while it rests, not in front like a staff, because there it would cover the eye.
+* The blink got a little slower after the review, so that it ends exactly when the Grey can be hurt again.
+* The plan runs more of the older checks, because the painter changes in every room.
+
+**Rejected (and why):**
+* One flash color for everyone, because then you can't tell who was hit.
+* The dark tint at 0 HP, because the painter would be hard to see on dark walls.
+* Pictures that only slide and turn, because walking would look like gliding.
+
+**How I verified it:**
+I checked the pictures of the choices before I decided. As in every session, I also check the images in the game and test it by playing. The new looks aren't built yet, so I will play them after each task. The AI compared the numbers with the configs, and two reviewer agents checked both files against the code, the older specs and the tests. Nothing in the game changed.
+
+**Time spent:** About 10 minutes
+
+
+## 2026-12-25 · Session 29 · The painter in the game (HA04)
+
+**Goal:** Build task 1 of the characters plan: the real painter in all five rooms, in place of the grey square.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app), with the `/implement-feature` skill.
+
+**Key prompts (summarised):**
+* Build the approved plan for the characters, one task at a time, and stop after each task so that I can check and commit it.
+
+**What the AI produced:**
+* `CharacterArt.cs`, one small script that turns, bobs, shakes, flashes and blinks the picture of a character while its hit box stays still.
+* A small shader for the hit flash, and `painter-grey`, the painter without color for 0 HP.
+* The painter in all five rooms, 35 new play-test checks, and the changes in three older specs.
+
+**Accepted:**
+* The painter in all five rooms, with the orange-red flash and the grey picture at 0 HP.
+
+**Changed (and why):**
+* The painter no longer bobs in the first moment of a jump. Unity still reported the floor for one physics step, and a check found it.
+
+**Rejected (and why):**
+* The old red tint and the dark marker for the facing, because the picture itself now shows both.
+
+**How I verified it:**
+I played the game with the new painter and checked everything myself before committing. The AI compared all hit boxes with the ones from before, tested the painter in Play Mode, and ran the older checks for the rooms, the boss and the whole game again. The Console stayed clean.
+
+**Time spent:** About 15 minutes
+
+
+## 2026-12-27 · Session 30 · The duck and the paint pot in the game (HA04)
+
+**Goal:** Build task 2 of the characters plan: the real duck and paint pot in Rooms 1 to 4, in place of the squares.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app), with the `/implement-feature` skill.
+
+**Key prompts (summarised):**
+* Add my own play test to the last Dev Log entry before I commit it.
+* Start task 2, the duck and the paint pot.
+* Make the shake of the paint pot stronger.
+
+**What the AI produced:**
+* The duck turns toward where it walks and bobs. The paint pot turns toward the painter and shakes for a moment before each shot.
+* A cream flash for both after a hit.
+* Glowing eyes for Room 4, cut out of the finished pictures, so they lie exactly on the eyes.
+* New play-test checks for both enemies, and the changes in three older specs.
+
+**Accepted:**
+* Both enemies with their pictures, the cream flash and the glowing eyes.
+
+**Changed (and why):**
+* The paint pot now shakes 2 pixels to each side instead of 1, because the first version was too weak as a warning.
+* A few of the new checks were wrong at first, not the game. One placed the painter just outside the distance at which the duck notices, and one tested a duck that was switched off.
+
+**Rejected (and why):**
+* The old glowing squares in Room 4, because they didn't fit the eyes in the pictures.
+
+**How I verified it:**
+I played the rooms, looked at both enemies and found the shake of the pot too weak. The AI compared all hit boxes with the ones from before, tested both enemies in Play Mode, and ran the older checks for Rooms 2 to 4 and the whole game again. Rooms 2 and 3 needed a second run, because the test keys didn't reach the game in the first one.
+
+**Time spent:** About 15 minutes
+
+
+## 2026-12-27 · Session 31 · The brush stroke and the paint blobs (HA04)
+
+**Goal:** Build task 3 of the characters plan: real pictures for the brush stroke and the paint blobs, in place of the squares.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app), with the `/implement-feature` skill.
+
+**Key prompts (summarised):**
+* Task 2 is committed, so build task 3, the brush stroke and the blobs, and then stop.
+* Make the brush stroke thinner, so it covers less of the duck.
+
+**What the AI produced:**
+* A sky blue brush stroke and two round paint blobs, drawn in code with the colours of the palette.
+* The stroke is mirrored to the side of the swing. The bigger blob is for the boss.
+* New play-test checks that compare the stroke and the pot's blob on the screen with the pictures, pixel by pixel.
+
+**Accepted:**
+* The three pictures, with the same hit boxes as before.
+
+**Changed (and why):**
+* One new check measured the hit box of a blob too early, before Unity had given it its size. It now waits for one physics step.
+
+**Rejected (and why):**
+* The first brush stroke. It was too thick and covered the duck. The new one fills about a quarter of the hit box instead of half, and the hit box stayed the same.
+
+**How I verified it:**
+I looked at the stroke in the game and found it too thick. The AI compared the hit boxes in the rooms with the ones from before, tested the stroke and the blobs in Play Mode, and ran the older checks for Rooms 2 to 4, the boss and the whole game again.
+
+**Time spent:** About 15 minutes
+
+
+## 2026-12-27 · Session 32 · The Grey in the game (HA04)
+
+**Goal:** Build task 4 of the characters plan: the real boss with its dust sheet, brush and eye, in place of the square.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app), with the `/implement-feature` skill.
+
+**Key prompts (summarised):**
+* Task 3 is committed, so build task 4, the Grey, and then stop.
+* Make the blinking of the Grey calmer.
+
+**What the AI produced:**
+* The Grey as a picture, with an eye that shows the attack: yellow for the dash, cream for the slam, orange-red for the shots. While it rests, the hood is empty.
+* A big worn brush, drawn in code. It has its own place for every attack, and the shots come out of its bristles.
+* It blinks cream for the 0.6 s in which it can't be hurt.
+* New play-test checks for all of this, and the change of the boss spec.
+
+**Accepted:**
+* The six poses, first as a sketch and then in the game.
+
+**Changed (and why):**
+* The Grey now blinks two times instead of three, because the first version was too nervous. The 0.6 s of protection stayed.
+* The old boss checks now look for the new colours. Their times and distances stayed the same.
+
+**Rejected (and why):**
+* The old red after a hit, because all enemies flash cream now, and the white eye, because white isn't in the palette.
+
+**How I verified it:**
+I looked at the Grey in the game and found the blinking too nervous. The AI compared the hit boxes with the ones from before, tested the Grey in Play Mode, and ran the older checks for the boss and the whole game again.
+
+**Time spent:** About 15 minutes
+
+
+## 2026-12-27 · Session 33 · Camera test and the last check of the characters (HA04)
+
+**Goal:** Finish the characters plan with task 5: test the Pixel Perfect Camera and check the whole game once more.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app), with the `/implement-feature` skill.
+
+**Key prompts (summarised):**
+* Task 4 is committed, so do task 5, the camera test and the whole game, and then stop.
+
+**What the AI produced:**
+* Pictures of the same moment in Room 2 without the Pixel Perfect Camera and with three of its settings. Nothing in the game changed.
+* The result of the test in the style guide, and a shorter list of what is left to build.
+
+**Accepted:**
+* Nothing yet. I decide about the camera in the step with the backgrounds.
+
+**Changed (and why):**
+* The build list in the style guide. The points about the characters are done, so they are gone from it.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I checked the characters in the game myself. The AI compared all hit boxes and config values with the ones from before the characters, and ran every play test again.
+
+**Time spent:** About 15 minutes
+
+
+## 2026-12-27 · Session 34 · Review of the characters branch (HA04)
+
+**Goal:** Let a fresh agent review the whole characters branch before the pull request.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app), with the rules of the `/review-feature` skill in a fresh subagent.
+
+**Key prompts (summarised):**
+* Review the whole branch with a fresh agent that runs the tests, reports and changes nothing.
+* Correct the four old lines it found.
+
+**What the AI produced:**
+* A review with the verdict "ready for a pull request": all 20 criteria of the spec are met, and there is one finding.
+* The correction of four lines in the brush-attack spec.
+
+**Accepted:**
+* The finding. The spec still described the red player, the facing marker and the placeholder stroke.
+
+**Changed (and why):**
+* Only these four lines, because the game itself was right.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I checked the corrected lines myself. The review agent ran all seven play-test files itself, and all 283 checks passed. The AI that built the feature checked the finding in the spec before correcting it.
+
+**Time spent:** About 15 minutes

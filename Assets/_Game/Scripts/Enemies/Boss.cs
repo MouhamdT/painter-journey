@@ -6,11 +6,12 @@ using UnityEngine;
 namespace PainterJourney.Enemies
 {
     /// <summary>
-    /// The boss, the Grey: a big copy of the painter without color. It repeats three attacks in
+    /// The boss, the Grey: a tall figure under an old dust sheet with a worn brush. It repeats three attacks in
     /// the same order: a dash along the floor, a jump onto the player that splashes to both sides,
-    /// and a few shots. Each attack starts with its own warning (a pose and the color of the eye)
-    /// and ends with a rest. Only the dash, the falling half of the jump and the blobs hurt.
-    /// After a hit it is red and protected for a moment. At 0 HP it disappears with its blobs.
+    /// and a few shots. Each attack starts with its own warning (a pose, the color of
+    /// the eye and the place of the brush) and ends with a rest with an empty hood. Only the dash, the
+    /// falling half of the jump and the blobs hurt, never the brush.
+    /// After a hit it blinks and is protected for a moment. At 0 HP it disappears with its blobs.
     /// The room reload brings it back. All numbers come from BossConfig.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
@@ -29,14 +30,21 @@ namespace PainterJourney.Enemies
         // Closer than this to the player's centre counts as no direction to aim in. Not a tuning value.
         private const float MinAimDistance = 0.0001f;
 
-        // Poses and placeholder colours from the boss spec. Not tuning values.
+        // Poses and colours from the boss spec. Not tuning values.
         private const float LeanAngle = 12f;
         private const float CrouchHeight = 0.75f;
-        private static readonly Color HitColor = new Color32(0xD8, 0x4A, 0x4A, 0xFF);
-        private static readonly Color RestEye = new Color32(0x1E, 0x1E, 0x1E, 0xFF);
+        private static readonly Color HitColor = new Color32(0xF0, 0xDF, 0xB8, 0xFF);
         private static readonly Color DashEye = new Color32(0xF2, 0xD2, 0x7A, 0xFF);
         private static readonly Color ShotsEye = new Color32(0xE0, 0x60, 0x3A, 0xFF);
-        private static readonly Color SlamEye = new Color32(0xFF, 0xFF, 0xFF, 0xFF);
+        private static readonly Color SlamEye = new Color32(0xF0, 0xDF, 0xB8, 0xFF);
+
+        // Where the middle of the brush is, seen from the feet of a Grey that faces right, and as z
+        // its angle in degrees. 0 is bristles up, and a positive angle tips them back.
+        private static readonly Vector3 BrushOnBack = new Vector3(-0.6f, 1.2f, 0f);
+        private static readonly Vector3 BrushDashWarning = new Vector3(-0.75f, 1.25f, 20f);
+        private static readonly Vector3 BrushDash = new Vector3(-1f, 0.95f, 65f);
+        private static readonly Vector3 BrushOverhead = new Vector3(0f, 2.45f, -75f);
+        private static readonly Vector3 BrushUp = new Vector3(0f, 1.69f, 0f);
 
         [SerializeField] private BossConfig config;
         [SerializeField] private Transform player;
@@ -47,17 +55,17 @@ namespace PainterJourney.Enemies
         [SerializeField] private Collider2D rightWall;
         [Tooltip("Parent of the sprites, with its pivot at the feet. It leans, crouches and turns. The collider doesn't.")]
         [SerializeField] private Transform pose;
-        [SerializeField] private SpriteRenderer body;
+        [SerializeField] private CharacterArt body;
         [SerializeField] private SpriteRenderer eye;
+        [Tooltip("Only a picture that shows which attack comes. It has no collider.")]
+        [SerializeField] private Transform brush;
 
         private readonly List<PaintBlob> blobs = new List<PaintBlob>();
 
         private Rigidbody2D rb;
         private Health health;
         private Health playerHealth;
-        private Color normalColor;
         private int lastHealth;
-        private float flashTimeLeft;
         private Vector2 halfSize;
         private float floorY;
 
@@ -77,7 +85,6 @@ namespace PainterJourney.Enemies
             rb = GetComponent<Rigidbody2D>();
             halfSize = GetComponent<BoxCollider2D>().bounds.extents;
             floorY = rb.position.y;
-            normalColor = body.color;
 
             health = GetComponent<Health>();
             health.Initialize(config.maxHealth);
@@ -86,7 +93,7 @@ namespace PainterJourney.Enemies
 
             timeLeft = config.firstAttackDelay;
             FacePlayer();
-            ShowPose(RestEye);
+            ShowPose(null, BrushOnBack);
         }
 
         private void OnEnable()
@@ -99,20 +106,6 @@ namespace PainterJourney.Enemies
         {
             health.Changed -= OnHealthChanged;
             health.Died -= OnDied;
-        }
-
-        private void Update()
-        {
-            if (flashTimeLeft <= 0f)
-            {
-                return;
-            }
-
-            flashTimeLeft -= Time.deltaTime;
-            if (flashTimeLeft <= 0f)
-            {
-                body.color = normalColor;
-            }
         }
 
         private void FixedUpdate()
@@ -170,17 +163,17 @@ namespace PainterJourney.Enemies
             {
                 case Attack.Dash:
                     timeLeft = config.dashWarning;
-                    ShowPose(DashEye, lean: LeanAngle);
+                    ShowPose(DashEye, BrushDashWarning, lean: LeanAngle);
                     break;
 
                 case Attack.Shots:
                     timeLeft = config.shotWarning;
-                    ShowPose(ShotsEye);
+                    ShowPose(ShotsEye, BrushUp);
                     break;
 
                 case Attack.Slam:
                     timeLeft = config.slamWarning;
-                    ShowPose(SlamEye, height: CrouchHeight);
+                    ShowPose(SlamEye, BrushOverhead, height: CrouchHeight);
                     break;
             }
         }
@@ -194,7 +187,7 @@ namespace PainterJourney.Enemies
             {
                 case Attack.Dash:
                     canHurt = true;
-                    ShowPose(DashEye, lean: -LeanAngle);
+                    ShowPose(DashEye, BrushDash, lean: -LeanAngle);
                     ContinueDash();
                     break;
 
@@ -208,7 +201,7 @@ namespace PainterJourney.Enemies
                     timeLeft = config.slamTime;
                     slamFrom = rb.position;
                     slamToX = KeepInRoom(player.position.x);
-                    ShowPose(SlamEye);
+                    ShowPose(SlamEye, BrushOverhead);
                     ContinueSlam();
                     break;
             }
@@ -321,7 +314,7 @@ namespace PainterJourney.Enemies
             rb.linearVelocity = Vector2.zero;
             timeLeft = health.Current * 2 <= health.Max ? config.restTimeAngry : config.restTime;
             attack = attack == Attack.Shots ? Attack.Dash : attack + 1;
-            ShowPose(RestEye);
+            ShowPose(null, BrushOnBack);
         }
 
         private void Fire(Vector2 origin, Vector2 velocity)
@@ -356,10 +349,16 @@ namespace PainterJourney.Enemies
             pose.localScale = scale;
         }
 
-        /// <summary>A positive lean is back, away from the player. The height is a share of the normal one.</summary>
-        private void ShowPose(Color eyeColor, float lean = 0f, float height = 1f)
+        /// <summary>
+        /// Without an eye color the hood is empty. The brush is one of the places above. A positive
+        /// lean is back, away from the player. The height is a share of the normal one.
+        /// </summary>
+        private void ShowPose(Color? eyeColor, Vector3 brushPlace, float lean = 0f, float height = 1f)
         {
-            eye.color = eyeColor;
+            eye.enabled = eyeColor.HasValue;
+            eye.color = eyeColor.GetValueOrDefault();
+            brush.localPosition = new Vector3(brushPlace.x, brushPlace.y, 0f);
+            brush.localRotation = Quaternion.Euler(0f, 0f, brushPlace.z);
             pose.localScale = new Vector3(facing, height, 1f);
             pose.localRotation = Quaternion.Euler(0f, 0f, lean * facing);
         }
@@ -368,10 +367,9 @@ namespace PainterJourney.Enemies
         {
             if (current < lastHealth && current > 0)
             {
-                // Red means protected, so both last equally long.
+                // Blinking means protected, so both last equally long.
                 health.Protect(config.hitProtection);
-                flashTimeLeft = config.hitProtection;
-                body.color = HitColor;
+                body.Flash(HitColor, config.hitProtection, config.blinkTime);
             }
             lastHealth = current;
         }

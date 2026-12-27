@@ -11,11 +11,11 @@ namespace PainterJourney.Enemies
     /// seconds. It never jumps onto platforms.
     /// A touch hurts the player for contactDamage, then it stands still for hitPause seconds and
     /// can't hurt. The player passes through it (its collider is a trigger). It listens to its
-    /// Health: a short red flash on a hit that doesn't kill it, and at 0 HP it disappears.
+    /// Health: a short flash on a hit that doesn't kill it, and at 0 HP it disappears. Its picture,
+    /// the child Art, turns toward where it goes and bobs while it walks.
     /// The room reload brings it back. All numbers come from ChaserConfig.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
-    [RequireComponent(typeof(SpriteRenderer))]
     [RequireComponent(typeof(BoxCollider2D))]
     [RequireComponent(typeof(Health))]
     public class Chaser : MonoBehaviour
@@ -29,21 +29,20 @@ namespace PainterJourney.Enemies
         // Not a tuning value.
         private const float TimerTolerance = 0.0001f;
 
-        // Placeholder colour from the enemy-type-a spec. Not a tuning value.
-        private static readonly Color HitColor = new Color32(0xD8, 0x4A, 0x4A, 0xFF);
+        // Cream from the palette in ArtStyle.md. Not a tuning value.
+        private static readonly Color HitColor = new Color32(0xF0, 0xDF, 0xB8, 0xFF);
 
         [SerializeField] private ChaserConfig config;
         [Tooltip("The player it watches and chases. Only its x is used.")]
         [SerializeField] private Transform player;
+        [Tooltip("The picture, on the child Art.")]
+        [SerializeField] private CharacterArt art;
         [Tooltip("The pieces of floor it can jump between. Leave it empty in a room without a gap.")]
         [SerializeField] private Collider2D[] floors = new Collider2D[0];
 
         private Rigidbody2D rb;
-        private SpriteRenderer body;
         private Health health;
-        private Color normalColor;
         private int lastHealth;
-        private float flashTimeLeft;
         private bool isChasing;
         private float pauseTimeLeft;
         private float halfWidth;
@@ -63,8 +62,8 @@ namespace PainterJourney.Enemies
             halfWidth = GetComponent<BoxCollider2D>().bounds.extents.x;
             floor = ClosestFloor(rb.position.x);
 
-            body = GetComponent<SpriteRenderer>();
-            normalColor = body.color;
+            // The player always starts on its left.
+            art.SetFacing(-1);
 
             health = GetComponent<Health>();
             health.Initialize(config.maxHealth);
@@ -106,7 +105,12 @@ namespace PainterJourney.Enemies
 
             // Without a gap it walks to the player's x. With one, it can't walk past the edge.
             float targetX = floor == null ? player.position.x : KeepOn(floor, player.position.x);
-            rb.linearVelocity = new Vector2(ChaseSpeed(targetX - rb.position.x), 0f);
+            float speed = ChaseSpeed(targetX - rb.position.x);
+            rb.linearVelocity = new Vector2(speed, 0f);
+            if (speed != 0f)
+            {
+                art.SetFacing(speed > 0f ? 1 : -1);
+            }
 
             if (floor != null && isChasing)
             {
@@ -116,16 +120,8 @@ namespace PainterJourney.Enemies
 
         private void Update()
         {
-            if (flashTimeLeft <= 0f)
-            {
-                return;
-            }
-
-            flashTimeLeft -= Time.deltaTime;
-            if (flashTimeLeft <= 0f)
-            {
-                body.color = normalColor;
-            }
+            bool isWalking = !isJumping && rb.linearVelocity.x != 0f;
+            art.Walk(isWalking, config.bobPixels, config.bobsPerSecond);
         }
 
         private void OnTriggerStay2D(Collider2D other)
@@ -167,6 +163,7 @@ namespace PainterJourney.Enemies
             floor = playerFloor;
             jumpFromX = rb.position.x;
             jumpToX = KeepOn(floor, jumpFromX);
+            art.SetFacing(jumpToX > jumpFromX ? 1 : -1);
             warningTimeLeft = config.jumpWarning;
         }
 
@@ -224,8 +221,7 @@ namespace PainterJourney.Enemies
             if (current < lastHealth && current > 0)
             {
                 // A hit during the flash restarts it.
-                flashTimeLeft = config.hitFlashDuration;
-                body.color = HitColor;
+                art.Flash(HitColor, config.hitFlashDuration);
             }
             lastHealth = current;
         }

@@ -27,7 +27,7 @@ The player can swing the brush with Space or J to damage what's in front of it, 
 | Moving and swinging | Allowed everywhere: standing, running, jumping and falling. Movement doesn't change. The box moves with the player during its 0.1 s |
 | Hits per swing | Each target with a `Health` is hit at most once per swing, also if it stays inside the box for the whole 0.1 s. A target that enters the box during the 0.1 s is hit too |
 | The player's own Health | Never hit by its own swing |
-| Stroke visual | A flat blue rectangle (#4A90D9), exactly the hit box (1.5 × 1.2), shown for the 0.1 s, drawn in front of the player and the dummy |
+| Stroke visual | The picture of a sky blue brush stroke (#7EC8E3, `brush-stroke`), drawn as big as the hit box (1.5 × 1.2) and mirrored to the side of the swing, shown for the 0.1 s, drawn in front of the player and the enemies (characters spec) |
 | Keys | Keyboard: Space or J. Both do the same, so every check below with J is also true for Space. (It was J only until the boss was done. Then the jump moved to W.) The left mouse button and Enter bindings are removed from the `Attack` action. The gamepad, joystick, touch and XR bindings stay but aren't tested |
 | While dead | J does nothing during the death pause |
 | Test dummy | A grey block (#8A8A8A), 1 wide × 1.5 tall, standing on the floor at x = −2 (centre y = −3.25). It has `Health` with 3 HP, flashes red (#D84A4A) for 0.15 s when hit and disappears at 0 HP. The player walks through it (trigger collider, no Rigidbody, no gravity). It never hurts the player. The enemy-type-a spec removes it |
@@ -43,8 +43,8 @@ Useful positions, with the player 1 wide and the dummy spanning x −2.5 to −1
 How to place the player: in Play Mode select Player and type a Transform > Position X in the Inspector. The Y stays on the floor (−3.25). To read HP, select the dummy and look at its Health component.
 
 1. When I open Room01 and press Play, the grey dummy stands on the floor at x = −2, its Health shows 3, and there is no blue stroke on screen.
-2. With the player at its start (x = −6, facing right), when I press J, a blue rectangle 1.5 wide × 1.2 tall appears touching the player's right side (x −5.5 to −4.0) for about 0.1 s, then disappears. The dummy doesn't change.
-3. With the player standing at x = −6 facing left (after a tap of A), when I press J, the blue rectangle appears on the player's left side (x −6.5 to −8.0, against the wall) and the dummy doesn't change.
+2. With the player at its start (x = −6, facing right), when I press J, a sky blue stroke 1.5 wide × 1.2 tall appears touching the player's right side (x −5.5 to −4.0) for about 0.1 s, then disappears. The dummy doesn't change.
+3. With the player standing at x = −6 facing left (after a tap of A), when I press J, the stroke appears mirrored on the player's left side (x −6.5 to −8.0, against the wall) and the dummy doesn't change.
 4. With the player standing at x = −4 facing right, when I press J, the dummy flashes red for about 0.15 s and its Health shows 2.
 5. With the dummy at 2 HP and the player at x = −4 facing right, when I press J twice (two separate presses), the dummy goes to 1 HP after the first one and disappears after the second.
 6. With the dummy gone, when I press J at x = −4 facing right, the blue stroke still appears and nothing else happens. I can walk through the spot where the dummy stood.
@@ -75,7 +75,7 @@ How to place the player: in Play Mode select Player and type a Transform > Posit
 - **The player standing inside the dummy:** that doesn't count as a hit. Only the blue box hits.
 - **A target at 0 HP:** further swings don't call it (the dummy is already gone).
 - **Swinging against a wall:** the box goes into the wall. Nothing happens, and the player isn't pushed.
-- **Swinging while the player is red from a hit:** allowed. The flash and the swing don't affect each other.
+- **Swinging while the player is orange-red from a hit:** allowed. The flash and the swing don't affect each other.
 - **The left mouse button and Enter:** never swing.
 
 ## Examples
@@ -91,19 +91,19 @@ How to place the player: in Play Mode select Player and type a Transform > Posit
 - Knockback on targets or the player.
 - Combos, a charged or heavy attack, an up or down attack, and brush powers (Won't in the Backlog).
 - A cooldown (the student chose none).
-- Attack sound and a real brush sprite or animation (HA04).
+- Attack sound and animation frames (HA04). The picture of the stroke came with the characters spec.
 - Screen shake, hit-stop and particles.
 - Keeping the dummy in the final game. It's a test object and enemy-type-a removes it.
 - Changing the gamepad, joystick, touch or XR bindings.
 
 ## Context for the agent
 
-Read first: `CLAUDE.md`, the three earlier specs in `Docs/Specs/`, and the current code: `Assets/_Game/Scripts/Player/` (`PlayerController` keeps an int `facing`, 1 = right and −1 = left, and mirrors `facingMarker`), `Assets/_Game/Scripts/Core/Health.cs`, `Assets/_Game/Config/PlayerConfig.asset`, `Assets/_Game/Scenes/Room01.unity`. Match their names and style.
+Read first: `CLAUDE.md`, the three earlier specs in `Docs/Specs/`, and the current code: `Assets/_Game/Scripts/Player/` (`PlayerController` keeps an int `facing`, 1 = right and −1 = left, and turns the picture on the child `Art`), `Assets/_Game/Scripts/Core/Health.cs`, `Assets/_Game/Config/PlayerConfig.asset`, `Assets/_Game/Scenes/Room01.unity`. Match their names and style.
 
 What to create or change:
 - A player attack component in `Assets/_Game/Scripts/Player/` (for example `PlayerAttack.cs`), reading `Attack` through an `InputActionReference` from the Inspector. It needs the facing from `PlayerController`, so expose it as a read-only property.
 - `PlayerConfig`: add `attackWidth`, `attackHeight`, `attackDuration` and `attackDamage` under an "Attack" header, with the values above.
-- The stroke: a child object with a SpriteRenderer using the placeholder square, scaled to the hit box, shown only while a swing is active, with a sorting order above the player and the dummy.
+- The stroke: a child object with a SpriteRenderer using the picture `brush-stroke`, scaled to the hit box, shown only while a swing is active, with a sorting order above the player and the dummy.
 - Hit detection: an `OverlapBox` each physics step while the swing is active, with a ContactFilter2D that includes triggers. Find targets with `TryGetComponent<Health>`, skip the player's own Health and hit each Health once per swing.
 - The test dummy in `Assets/_Game/Scripts/Enemies/` (namespace `PainterJourney.Enemies`), for example `TestDummy.cs`, with its own `DummyConfig` ScriptableObject in `Assets/_Game/Config/DummyConfig.asset`. It listens to its Health for the red flash and for disappearing at 0 HP (deactivate the GameObject). Add the SpriteRenderer before the BoxCollider2D, and set Is Trigger on.
 - `Assets/Settings/InputSystem_Actions.inputactions`: remove the `<Mouse>/leftButton` and `<Keyboard>/enter` bindings from `Player/Attack`, through Unity (the Input System API or the Editor, then save and reimport). Read the bindings back afterwards to confirm J is still there and the other two are gone. (Space was added later, see Keys.)

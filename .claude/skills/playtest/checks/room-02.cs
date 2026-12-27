@@ -129,11 +129,11 @@ IEnumerator Run()
     dead.TakeDamage(99);
     float took = 0f;
     yield return FallIn(t => took = t);
-    var look = body.GetComponent<SpriteRenderer>();
+    var look = body.transform.Find("Art").GetComponent<SpriteRenderer>();
     yield return Frames(2);
-    bool red = look.color.r > 0.8f && look.color.g < 0.4f;
+    bool red = look.sharedMaterial.name == "Flash" && look.color == new Color32(0xE0, 0x60, 0x3A, 0xFF);
     Check("C4: a fall puts the player back at the start after about 0.7 s", Near(body.position.x, -9f, 0.02f) && Near(took, 0.7f, 0.1f), $"{At(body.position)} after {took:F2} s");
-    Check("C4: a fall at 3 HP leaves 2 HP and flashes red", hp.Current == 2 && red, $"HP {hp.Current}, red {red}");
+    Check("C4: a fall at 3 HP leaves 2 HP and flashes orange-red", hp.Current == 2 && red, $"HP {hp.Current}, flash {red}");
     yield return Wait(0.5f);
     Check("C6: the enemy that was dead is still dead", Scene() == "Room02" && dead && !dead.gameObject.activeSelf && hp.Current == 2, $"scene {Scene()}, HP {hp.Current}");
 
@@ -164,7 +164,7 @@ IEnumerator Run()
     yield return Frames(2);
     Check("C16: with fallDamage 2, a fall at 3 HP leaves 1 HP", hp.Current == 1, $"HP {hp.Current}");
 
-    // Edge case: a fall while the red flash of another hit is running
+    // Edge case: a fall while the flash of another hit is running
     yield return Fresh();
     ShootersOff();
     foreach (var c in All<Chaser>()) c.enabled = false;
@@ -173,10 +173,10 @@ IEnumerator Run()
     float hit = Time.time;
     yield return Until(() => body.position.y > -4f, 1f);
     float fell = Time.time;
-    look = body.GetComponent<SpriteRenderer>();
+    look = body.transform.Find("Art").GetComponent<SpriteRenderer>();
     yield return Until(() => Time.time > hit + 0.18f, 1f);
-    red = look.color.r > 0.8f && look.color.g < 0.4f;
-    Check("Edge: a fall during the red flash counts too, and the flash starts again", hp.Current == 1 && fell - hit < 0.15f && red, $"HP {hp.Current}, fell {fell - hit:F2} s after the hit, still red {red}");
+    red = look.sharedMaterial.name == "Flash" && look.color == new Color32(0xE0, 0x60, 0x3A, 0xFF);
+    Check("Edge: a fall during the flash counts too, and the flash starts again", hp.Current == 1 && fell - hit < 0.15f && red, $"HP {hp.Current}, fell {fell - hit:F2} s after the hit, still flash {red}");
 
     // Edge case: dead while falling
     yield return Fresh();

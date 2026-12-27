@@ -46,7 +46,7 @@ IEnumerator Fight(int attack, float x)
 void Place(float x, float y) { body.position = new Vector2(x, y); body.transform.position = new Vector3(x, y, 0f); body.linearVelocity = Vector2.zero; }
 string At(Vector2 p) => $"({p.x:F2}, {p.y:F2})";
 bool Same(Color a, string hex) { ColorUtility.TryParseHtmlString(hex, out var b); return Near(a.r, b.r, 0.02f) && Near(a.g, b.g, 0.02f) && Near(a.b, b.b, 0.02f); }
-string Eye() => Same(eye.color, "#F2D27A") ? "yellow" : Same(eye.color, "#E0603A") ? "orange" : Same(eye.color, "#FFFFFF") ? "white" : "dark";
+string Eye() => !eye.enabled ? "none" : Same(eye.color, "#F2D27A") ? "yellow" : Same(eye.color, "#E0603A") ? "orange" : Same(eye.color, "#F0DFB8") ? "cream" : "wrong";
 bool Moves() => rb.linearVelocity.sqrMagnitude > 0.01f;
 IEnumerator UntilEye(string color) { yield return Until(() => Eye() == color, 6f); }
 IEnumerator UntilMoves() { yield return Until(() => Moves(), 4f); }
@@ -96,13 +96,13 @@ IEnumerator Run()
     float stopped = Time.time;
     Check("C2: the first warning comes after 1.5 s, lasts 0.6 s, and the dash has speed 14", Near(warned, 1.5f, 0.06f) && Near(warning, 0.6f, 0.04f) && Near(speed, 14f, 0.01f), $"{warned:F2} s, {warning:F2} s, speed {speed:F1}");
     Check("C3: standing still costs exactly 1 HP", hp.Current == 2, "HP " + hp.Current);
-    Check("C4: it stops 3 units past the player with a dark eye", Near(rb.position.x, -3f, 0.05f) && Eye() == "dark", $"x {rb.position.x:F2}, eye {Eye()}");
-    yield return UntilEye("white");
+    Check("C4: it stops 3 units past the player with an empty hood", Near(rb.position.x, -3f, 0.05f) && Eye() == "none", $"x {rb.position.x:F2}, eye {Eye()}");
+    yield return UntilEye("cream");
     Check("C4: it rests for 1.2 s, then the slam comes", Near(Time.time - stopped, 1.2f, 0.04f), $"{Time.time - stopped:F2} s");
     hp.Initialize(50); // enough to stand through the next two attacks
-    yield return UntilEye("dark");
+    yield return UntilEye("none");
     yield return UntilEye("orange");
-    yield return UntilEye("dark");
+    yield return UntilEye("none");
     yield return UntilEye("yellow");
     Check("The order is dash, slam, shots, then the dash again", Eye() == "yellow", "eye " + Eye());
 
@@ -224,7 +224,7 @@ IEnumerator Run()
     yield return UntilMoves();
     int crouching = hp.Current;
     Place(-5f, -3.24f);
-    yield return UntilEye("dark"); // not UntilStill: straight up, it stands still at the top for a moment
+    yield return UntilEye("none"); // not UntilStill: straight up, it stands still at the top for a moment
     yield return Wait(0.3f);
     Place(rb.position.x, -3.24f);
     yield return UntilEye("orange");
@@ -233,7 +233,7 @@ IEnumerator Run()
 
     // C5 and C6: the slam misses a player who walks away, and the splash can be jumped
     yield return Fight(1, -2f);
-    yield return UntilEye("white");
+    yield return UntilEye("cream");
     t = Time.time;
     yield return UntilMoves();
     float crouched = Time.time - t;
@@ -268,7 +268,7 @@ IEnumerator Run()
     yield return Wait(0.3f);
     int rising = hp.Current;
     Hold(Key.A);
-    yield return UntilEye("dark");
+    yield return UntilEye("none");
     ReleaseAll();
     Check("Edge: the rise is harmless from inside, and there is time to walk away", rising == 3 && hp.Current == 3, $"HP {rising}, then {hp.Current}");
     yield return Fight(1, 10.4f);
@@ -284,15 +284,15 @@ IEnumerator Run()
     float grey = Mathf.Max(Strength(c[0]), Strength(c[1]));
     bossHp.TakeDamage(1);
     bossHp.TakeDamage(1);
+    bool cream = skin.sharedMaterial.name == "Flash" && Same(skin.color, "#F0DFB8");
     yield return Wait(0.3f);
-    bool red = Same(skin.color, "#D84A4A");
     yield return Wait(0.2f);
     bossHp.TakeDamage(1);
     int kept = bossHp.Current;
     yield return Wait(0.13f);
-    bool normal = Same(skin.color, "#3A3A3A");
+    bool normal = skin.sharedMaterial.name != "Flash" && Same(skin.color, "#FFFFFF");
     bossHp.TakeDamage(1);
-    Check("C10: a hit counts once and protects for 0.6 s", red && kept == 11 && normal && bossHp.Current == 10, $"HP {kept} while red, then {bossHp.Current}");
+    Check("C10: a hit counts once and protects for 0.6 s", cream && kept == 11 && normal && bossHp.Current == 10, $"HP {kept} while it blinks, then {bossHp.Current}");
     yield return Wait(0.65f);
     bossHp.TakeDamage(4);
     var halfway = Seen(sky, grass);
@@ -311,7 +311,7 @@ IEnumerator Run()
     warning = Time.time - t;
     yield return UntilStill();
     t = Time.time;
-    yield return UntilEye("white");
+    yield return UntilEye("cream");
     Check("C12: at 6 HP it rests 0.8 s, and the warning still takes 0.6 s", Near(Time.time - t, 0.8f, 0.04f) && Near(warning, 0.6f, 0.04f), $"rest {Time.time - t:F2} s, warning {warning:F2} s");
 
     yield return Fight(1, -5f);
@@ -339,7 +339,7 @@ IEnumerator Run()
     yield return UntilStill();
     t = Time.time;
     Release(Key.W);
-    while (Eye() == "dark" && Time.time < t + 2f)
+    while (Eye() == "none" && Time.time < t + 2f)
     {
         float gap = rb.position.x - body.position.x;
         if (Mathf.Abs(gap) > 2.3f) { Key side = gap > 0f ? Key.D : Key.A; Hold(side); yield return null; Release(side); }
@@ -410,7 +410,7 @@ IEnumerator Run()
 
     // A whole fight with keys only. The robot reacts about 0.2 s late and only knows the rules of the spec.
     yield return Fresh();
-    string phase = "dark";
+    string phase = "none";
     float since = Time.time, nextSwing = 0f, jumpUntil = 0f;
     float away = 1f, slamX = 0f;
     string story = "";
@@ -434,8 +434,8 @@ IEnumerator Run()
             jump = contact < 0.36f && rb.linearVelocity.x * gap <= 0f;
         }
         else if (phase == "orange") go = away;
-        else if (phase == "white" && moving && late) go = Mathf.Abs(body.position.x - slamX) < 4f ? away : 0f;
-        else if (phase == "dark" && late)
+        else if (phase == "cream" && moving && late) go = Mathf.Abs(body.position.x - slamX) < 4f ? away : 0f;
+        else if (phase == "none" && late)
         {
             if (Mathf.Abs(gap) > 2.3f) go = side;
             else if (Comp<PlayerController>().Facing != (int)side) go = side;
