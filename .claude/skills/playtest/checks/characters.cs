@@ -461,8 +461,145 @@ IEnumerator RunStrokeAndBlobs()
     Check("Edge: with blobSize 0.8 the picture and the hit box are both 0.8", Fits(blob, 0.8f), SizeOf(blob));
 }
 
+// --- The Grey ----------------------------------------------------------------------------
+Boss grey = null;
+Rigidbody2D greyBody = null;
+Health greyHp = null;
+SpriteRenderer greyArt = null, greyEye = null, greyBrush = null;
+
+// A fresh fight with this attack first (0 dash, 1 slam, 2 shots) and the painter at x.
+IEnumerator FreshGrey(int attack, float x)
+{
+    yield return Fresh("BossRoom");
+    grey = Comp<Boss>();
+    greyBody = grey.GetComponent<Rigidbody2D>();
+    greyHp = grey.GetComponent<Health>();
+    greyArt = grey.transform.Find("Pose/Body").GetComponent<SpriteRenderer>();
+    greyEye = grey.transform.Find("Pose/Eye").GetComponent<SpriteRenderer>();
+    greyBrush = grey.transform.Find("Pose/Brush").GetComponent<SpriteRenderer>();
+    var field = typeof(Boss).GetField("attack", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+    field.SetValue(grey, System.Enum.ToObject(field.FieldType, attack));
+    Place(x, -3.24f);
+}
+
+bool EyeIs(Color32 color) => greyEye.enabled && Is(greyEye.color, color);
+bool GreyCream() => greyArt.sharedMaterial.name == "Flash" && Is(greyArt.color, cream);
+// The middle of the brush, seen from the middle of the Grey: x toward where it looks, y up.
+Vector2 BrushAt() { Vector2 d = greyBrush.transform.position - grey.transform.position; return new Vector2(d.x * Mathf.Sign(greyArt.transform.lossyScale.x), d.y); }
+// The middle of the bristles, which are the top 16 of the 77 pixels.
+Vector2 Bristles() => greyBrush.transform.TransformPoint(new Vector3(0f, 30.5f * Pixel, 0f));
+bool GreyBox() { var box = grey.GetComponent<BoxCollider2D>(); return Near(box.bounds.size.x, 1.6f, 0.001f) && Near(box.bounds.size.y, 2.4f, 0.001f) && Vector2.Distance(box.bounds.center, greyBody.position) < 0.02f; }
+string V(Vector2 v) => $"({v.x:F2}, {v.y:F2})";
+
+IEnumerator RunGrey()
+{
+    // C1, C13, C17: the picture and the rest
+    yield return FreshGrey(0, -5f);
+    float opened = Time.time - Time.timeSinceLevelLoad;
+    bool pictures = true;
+    foreach (var s in grey.GetComponentsInChildren<SpriteRenderer>(true)) pictures &= s.sprite.name.StartsWith("grey") && Near(Mathf.Abs(s.transform.lossyScale.x), 1f, 0.001f) && Near(s.transform.lossyScale.y, 1f, 0.001f);
+    Check("C1, C17: the Grey is a picture as big as its hit box, with its feet on the floor", pictures && greyArt.sprite.name == "grey" && GreyBox() && Near(greyArt.bounds.size.x, 1.6f, 0.01f) && Near(greyArt.bounds.size.y, 2.4f, 0.01f) && Near(greyArt.bounds.min.y, -4f, 0.005f), $"{greyArt.sprite.name}, {greyArt.bounds.size.x:F2} x {greyArt.bounds.size.y:F2}, feet at y {greyArt.bounds.min.y:F3}");
+    Check("C13: it rests with an empty hood and the brush on its back, bristles up", !greyEye.enabled && BrushAt().x < -0.5f && Bristles().y > greyBrush.transform.position.y + 0.9f, $"eye {greyEye.enabled}, brush at {V(BrushAt())}");
+    Check("The brush is behind the body and has no collider", greyBrush.sortingOrder < greyArt.sortingOrder && greyBrush.GetComponentsInChildren<Collider2D>(true).Length == 0 && grey.GetComponentsInChildren<Collider2D>(true).Length == 1, $"order {greyBrush.sortingOrder} and {greyArt.sortingOrder}");
+    yield return Until(() => greyEye.enabled, 3f);
+    float warned = Time.time - opened;
+    float lean = Mathf.DeltaAngle(0f, greyArt.transform.eulerAngles.z);
+    Check("C13: after 1.5 s it leans back with a yellow eye and the brush behind it", Near(warned, 1.5f, 0.05f) && EyeIs(yellow) && lean < -10f && BrushAt().x < -0.5f && GreyBox(), $"{warned:F2} s, lean {lean:F0}, brush at {V(BrushAt())}");
+    var hood = Seen(greyEye.transform.TransformPoint(new Vector3(-1.5f * Pixel, -1.5f * Pixel, 0f)), greyEye.transform.TransformPoint(new Vector3(0f, -4.5f * Pixel, 0f)));
+    Check("C13: the eye is drawn yellow inside the dark hood", Is(hood[0], yellow) && hood[1].maxColorComponent < 0.15f, $"{Hex(hood[0])} in {Hex(hood[1])}");
+
+    // C15: only the brush passes through the painter
+    yield return Until(() => greyBody.linearVelocity.x < -1f, 2f);
+    bool through = false, box = true, behind = true;
+    while (greyBody.linearVelocity.x < -1f)
+    {
+        Place(greyBody.position.x + 1.65f, -3.24f);
+        through |= greyBrush.bounds.Intersects(body.GetComponent<BoxCollider2D>().bounds) || greyBrush.bounds.Intersects(art.bounds);
+        box &= GreyBox();
+        behind &= BrushAt().x < -0.5f && EyeIs(yellow);
+        yield return new WaitForFixedUpdate();
+    }
+    Check("C15: the brush behind the dashing Grey passes through me and costs no HP", through && behind && hp.Current == 3, $"touched {through}, brush behind {behind}, HP {hp.Current}");
+    Check("C17: the hit box of the Grey doesn't lean", box, $"{box}");
+
+    // C14: the slam
+    yield return FreshGrey(1, -5f);
+    yield return Until(() => greyEye.enabled, 3f);
+    bool crouch = EyeIs(cream) && BrushAt().y > 0.5f && Bristles().y > greyArt.bounds.max.y - 0.1f && GreyBox();
+    var low = BrushAt();
+    yield return Until(() => greyBody.linearVelocity.y > 1f, 2f);
+    yield return Wait(0.2f);
+    Check("C14: for the slam the eye is cream and the brush is overhead, also in the air", crouch && EyeIs(cream) && BrushAt().y > 1.2f, $"brush at {V(low)}, then {V(BrushAt())}");
+    yield return Until(() => !greyEye.enabled, 3f);
+    Check("After the slam the brush goes back on its back", BrushAt().x < -0.5f, V(BrushAt()));
+
+    // C14: the shots
+    yield return FreshGrey(2, -5f);
+    yield return Until(() => greyEye.enabled, 3f);
+    var from = Bristles();
+    bool up = EyeIs(orange) && Near(BrushAt().x, 0f, 0.01f) && from.y > greyArt.bounds.max.y;
+    var seen = new HashSet<PaintBlob>();
+    float aside = 0f, along = 0f, back = 0f;
+    float end = Time.time + 1.6f;
+    while (Time.time < end)
+    {
+        foreach (var b in All<PaintBlob>())
+        {
+            if (!seen.Add(b)) continue;
+            // The blob has flown for a step or two already, so look back along its way.
+            var way = b.GetComponent<Rigidbody2D>().linearVelocity.normalized;
+            Vector2 gone = b.GetComponent<Rigidbody2D>().position - from;
+            along = Mathf.Max(along, Vector2.Dot(gone, way));
+            back = Mathf.Min(back, Vector2.Dot(gone, way));
+            aside = Mathf.Max(aside, Mathf.Abs(gone.x * way.y - gone.y * way.x));
+        }
+        yield return null;
+    }
+    Check("C14: for the shots the eye is orange-red, the brush points up, and all 3 come out of the bristles", up && seen.Count == 3 && aside < 0.05f && back > -0.05f && along < 0.4f, $"{seen.Count} shots, {aside:F3} beside the bristles, first seen {along:F2} away");
+    Check("After the last shot the brush goes back on its back", !greyEye.enabled && BrushAt().x < -0.5f, V(BrushAt()));
+
+    // C16: the blink
+    yield return FreshGrey(0, -5f);
+    greyHp.TakeDamage(1);
+    float hit = Time.time, last = Time.time, longest = 0f, shortest = 9f, ends = 0f;
+    int times = 1;
+    bool was = GreyCream(), first = was;
+    while (Time.time < hit + 0.9f)
+    {
+        yield return null;
+        bool now = GreyCream();
+        if (now == was) continue;
+        longest = Mathf.Max(longest, Time.time - last); shortest = Mathf.Min(shortest, Time.time - last);
+        last = Time.time;
+        if (now) times++; else ends = Time.time - hit;
+        was = now;
+    }
+    Check("C16: after a hit it blinks cream 2 times in 0.6 s, 0.2 s each", first && times == 2 && Near(ends, 0.6f, 0.03f) && Near(longest, 0.2f, 0.03f) && Near(shortest, 0.2f, 0.03f), $"{times} times, {shortest:F2} to {longest:F2} s, ends at {ends:F2} s");
+    greyHp.TakeDamage(1);
+    Check("C16: a hit after the blinking counts", greyHp.Current == 10 && GreyCream(), $"HP {greyHp.Current}");
+
+    // Edge case: a hit during a warning
+    yield return FreshGrey(0, -5f);
+    yield return Until(() => greyEye.enabled, 3f);
+    yield return Wait(0.1f);
+    var place = BrushAt();
+    float angle = greyArt.transform.eulerAngles.z;
+    greyHp.TakeDamage(1);
+    yield return null;
+    bool creamNow = GreyCream();
+    bool stays = EyeIs(yellow) && Vector2.Distance(place, BrushAt()) < 0.01f && Near(angle, greyArt.transform.eulerAngles.z, 0.01f);
+    var spot = Seen(greyArt.transform.TransformPoint(new Vector3(-0.2f, -0.3f, 0f)), greyEye.transform.TransformPoint(new Vector3(-1.5f * Pixel, -1.5f * Pixel, 0f)));
+    Check("Edge: a hit during a warning blinks, but the pose, the brush and the eye stay", creamNow && stays && Is(spot[0], cream) && Is(spot[1], yellow), $"body {Hex(spot[0])}, eye {Hex(spot[1])}, stays {stays}");
+
+    // Edge case: the killing hit
+    yield return FreshGrey(0, -5f);
+    greyHp.TakeDamage(99);
+    Check("Edge: the killing hit makes it disappear at once, with its brush", !grey.gameObject.activeInHierarchy && !greyBrush.gameObject.activeInHierarchy && !GreyCream(), $"there {grey.gameObject.activeInHierarchy}");
+}
+
 IEnumerator Run()
 {
+    yield return RunGrey();
     yield return RunStrokeAndBlobs();
     yield return RunPainter();
     yield return RunEnemies();

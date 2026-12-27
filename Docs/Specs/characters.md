@@ -17,7 +17,7 @@ New numbers. They only change how things look:
 | `ShooterConfig` | `shakeTime` | 0.4 | Seconds the pot shakes before each shot |
 | `ShooterConfig` | `shakePixels` | 2 | How many art pixels it moves to each side |
 | `ShooterConfig` | `shakesPerSecond` | 10 | How often it goes left and right per second |
-| `BossConfig` | `blinkTime` | 0.12 | Seconds of cream, then seconds of normal, while the Grey is protected. 5 × 0.12 = 0.6, so it starts and ends with cream |
+| `BossConfig` | `blinkTime` | 0.2 | Seconds of cream, then seconds of normal, while the Grey is protected. 3 × 0.2 = 0.6, so it starts and ends with cream |
 
 `hitFlashDuration` (0.15 s) and `hitProtection` (0.6 s) keep their values.
 
@@ -31,7 +31,7 @@ New numbers. They only change how things look:
 | Walking | The picture goes up by whole pixels and back down, never below the floor. The painter bobs only when it runs on the ground, the duck only when it walks on the floor |
 | Shot warning | The pot shakes for the last 0.4 s before every shot, also before the first one. The shots come at the same times as before |
 | Hit flash | The whole shape in one colour for 0.15 s: cream (#F0DFB8) for the duck and the pot, orange-red (#E0603A) for the painter |
-| The Grey after a hit | It blinks for the 0.6 s in which it can't be hurt: cream, normal, cream, normal, cream, 0.12 s each. When the last cream ends, a hit counts again |
+| The Grey after a hit | It blinks for the 0.6 s in which it can't be hurt: cream, normal, cream, 0.2 s each. When the last cream ends, a hit counts again |
 | The painter at 0 HP | The colour goes away: a grey version of the picture (`painter-grey`), for the 1 s until the room restarts. In the dark Room 4 it's visible until its light has closed after 0.5 s, as before |
 | Brush stroke | A sky blue pixel stroke (`brush-stroke`), as big as the hit box, mirrored to the side of the swing |
 | Paint blobs | Round orange-red blobs: `blob` for the pot, `blob-boss` for the Grey's shots and splashes. Their hit boxes stay 0.4 and 0.5 |
@@ -68,7 +68,7 @@ To look at one moment for longer, press Pause in the Editor and then Step.
 13. When I open BossRoom and wait, the Grey rests with an empty hood and the brush on its back. After 1.5 s it leans back with a yellow eye and the brush behind it.
 14. Before the slam the eye is cream and the brush is overhead. Before the shots the eye is orange-red, the brush points up, and each of the 3 shots starts where the bristles are during the attack.
 15. With 3 HP, when I jump over the dash and only the brush behind the Grey passes through me, I still have 3 HP.
-16. When I hit the Grey, it blinks cream 3 times in 0.6 s. A hit in that time does nothing, and a hit after it counts.
+16. When I hit the Grey, it blinks cream 2 times in 0.6 s. A hit in that time does nothing, and a hit after it counts.
 17. When I select a character in Play Mode, its green collider outline has the size from the Decisions table, and it doesn't move when the picture turns, bobs or shakes.
 18. With Play Mode stopped, when I set `bobPixels` to 0 on `PlayerConfig.asset` and press Play, the painter doesn't bob. After the test I set it back to 2.
 19. When I play the game from the menu to the Ending, every hit box, speed and time is the same as before this feature, and the older criteria about movement, attack, enemies, rooms and the boss still pass.

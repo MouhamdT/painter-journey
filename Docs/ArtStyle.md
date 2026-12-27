@@ -13,7 +13,7 @@ When the palette, the lines, the view or the mood changes, raise the version her
 | Near black | `#1B1A1F` | Darkness, and the outline of the painter |
 | Dark grey | `#3A3A3A` | Enemies and walls |
 | Mid grey | `#77767D` | Platforms, and the outline of the enemies |
-| Cream | `#F0DFB8` | Skin, canvas, text, and the enemies' flash after a hit |
+| Cream | `#F0DFB8` | Skin, canvas, text, the enemies' flash after a hit, and the Grey's eye before the slam |
 | Yellow | `#F2D27A` | Light, the open door, selected buttons, warnings |
 | Orange-red | `#E0603A` | Danger: enemy paint, the paint pot's eye, and the painter's flash after a hit |
 | Sky blue | `#7EC8E3` | The painter, the brush stroke and HP |
@@ -139,7 +139,7 @@ The other numbers are from Lesson 10 (December 2026). Check them in the tool fir
 | `blob`, `blob-boss` | 13 × 13 and 16 × 16 px | Paint pot, the Grey |
 | `splash`, `drip` | 16 × 16 px | Blobs, enemies |
 | `eyes-duck`, `eye-pot` | 32 × 32 px, only the eye pixels of `duck` and `paint-pot` | Room 4, glowing in the dark |
-| `grey-brush`, `grey-eye` | about 16 × 77 and 8 × 7 px | The Grey |
+| `grey-brush`, `grey-eye` | 16 × 77 and 6 × 6 px. The eye is white in the file, and code gives it its colour | The Grey |
 | `painting-frame` | one for each size of the painting | Menu, painting screen, Ending, boss room |
 | `painting-grey` | same as `painting` | Unpainted parts, boss room |
 | `button`, `button-selected`, `panel` | 9-slice | Menu, Ending, credits |
@@ -332,8 +332,7 @@ What the first art step has to change in the game, found by comparing this guide
 
 - **Painting:** the colour returns today by tinting plain squares. A real picture can't lose its colour that way, so it needs a shader or a grey copy that fades out. Only the painting gets its colour back. The hall stays grey.
 - **The Grey's eye** changes colour with each attack, so it is a separate sprite, and the prompt asks for an empty hood. The spec's white eye for the slam becomes cream.
-- **The Grey's brush** is a separate sprite that code moves: a staff while it rests, behind it for the dash, overhead for the slam, and raised to throw the shots. The brush never hurts the player. During the dash it stays behind the body, so it doesn't look like it can hit.
-- **The boss spec** still says the Grey looks like the painter. It changes before the boss is built.
+- **The Grey's brush** is a separate sprite that code moves: on its back while it rests, behind it for the dash, overhead for the slam, and raised to throw the shots. The brush never hurts the player. During the dash it stays behind the body, so it doesn't look like it can hit.
 
 **Screens**
 

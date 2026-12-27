@@ -1105,3 +1105,35 @@ I played the rooms, looked at both enemies and found the shake of the pot too we
 I looked at the stroke in the game and found it too thick. The AI compared the hit boxes in the rooms with the ones from before, tested the stroke and the blobs in Play Mode, and ran the older checks for Rooms 2 to 4, the boss and the whole game again.
 
 **Time spent:** About 15 minutes
+
+
+## 2026-12-27 · Session 32 · The Grey in the game (HA04)
+
+**Goal:** Build task 4 of the characters plan: the real boss with its dust sheet, brush and eye, in place of the square.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app), with the `/implement-feature` skill.
+
+**Key prompts (summarised):**
+* Task 3 is committed, so build task 4, the Grey, and then stop.
+* Make the blinking of the Grey calmer.
+
+**What the AI produced:**
+* The Grey as a picture, with an eye that shows the attack: yellow for the dash, cream for the slam, orange-red for the shots. While it rests, the hood is empty.
+* A big worn brush, drawn in code. It has its own place for every attack, and the shots come out of its bristles.
+* It blinks cream for the 0.6 s in which it can't be hurt.
+* New play-test checks for all of this, and the change of the boss spec.
+
+**Accepted:**
+* The six poses, first as a sketch and then in the game.
+
+**Changed (and why):**
+* The Grey now blinks two times instead of three, because the first version was too nervous. The 0.6 s of protection stayed.
+* The old boss checks now look for the new colours. Their times and distances stayed the same.
+
+**Rejected (and why):**
+* The old red after a hit, because all enemies flash cream now, and the white eye, because white isn't in the palette.
+
+**How I verified it:**
+I looked at the Grey in the game and found the blinking too nervous. The AI compared the hit boxes with the ones from before, tested the Grey in Play Mode, and ran the older checks for the boss and the whole game again.
+
+**Time spent:** About 15 minutes

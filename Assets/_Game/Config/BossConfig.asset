@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PainterJourney.Enemies.BossConfig
   maxHealth: 12
   hitProtection: 0.6
+  blinkTime: 0.2
   firstAttackDelay: 1.5
   restTime: 1.2
   restTimeAngry: 0.8
