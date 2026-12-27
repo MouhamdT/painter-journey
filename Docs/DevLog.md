@@ -1255,3 +1255,35 @@ I compared the images from both tools and chose one. The AI measured its pixel g
 I chose the image. The AI put it into Room 1 as a test, without saving the scene, and checked that every character is easy to see where it starts. It isn't in the game yet.
 
 **Time spent:** About 10 minutes
+
+
+## 2026-12-27 · Session 37 · Background for Room 2 (HA04)
+
+**Goal:** Generate the picture gallery, the background of Room 2.
+
+**Model:** Gemini for the image, Claude Opus 5.6 (Claude Code desktop app) for the prompt, the changes and the test in Unity.
+
+**Key prompts (summarised):**
+* The saved prompt `bg-room02` (style v1) with the enlarged painter as the reference image.
+* Check the image I downloaded for Room 2.
+
+**What the AI produced:**
+* The picture gallery from Gemini.
+* A version for the game, 704 × 368 pixels in three greys, and pictures of it in Room 2 behind the real characters.
+
+**Accepted:**
+* The image I chose. It has the crack, the crooked empty frames and a calm wall.
+
+**Changed (and why):**
+* More plain wall on the left and at the top, because the image was smaller than the room. The crack now ends above the gap in the floor.
+* Two frames at the edges are gone, because the image cut them off.
+* Three frames moved, because two frames touched the paint pots.
+* The light line low on the wall is dark now, because it ran through the duck's head.
+
+**Rejected (and why):**
+* Scaling the image up to the full width, because the pixels would become uneven.
+
+**How I verified it:**
+I chose the image. The AI put it into Room 2 as a test, without saving the scene, and checked that every character is easy to see where it starts. It isn't in the game yet.
+
+**Time spent:** About 10 minutes
