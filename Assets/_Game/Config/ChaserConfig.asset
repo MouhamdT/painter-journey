@@ -20,3 +20,5 @@ MonoBehaviour:
   contactDamage: 1
   hitPause: 1
   hitFlashDuration: 0.15
+  bobPixels: 2
+  bobsPerSecond: 4

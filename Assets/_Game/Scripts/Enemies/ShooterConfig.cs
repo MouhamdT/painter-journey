@@ -33,8 +33,21 @@ namespace PainterJourney.Enemies
         [Min(1)]
         public int blobDamage = 1;
 
-        [Tooltip("Seconds it stays red after a brush hit that doesn't kill it.")]
+        [Tooltip("Seconds its picture stays cream after a brush hit that doesn't kill it.")]
         [Min(0f)]
         public float hitFlashDuration = 0.15f;
+
+        [Header("Picture")]
+        [Tooltip("Seconds the picture shakes before every shot, as a warning. Keep it below fireInterval.")]
+        [Min(0f)]
+        public float shakeTime = 0.4f;
+
+        [Tooltip("How many art pixels it moves to each side while it shakes.")]
+        [Min(0)]
+        public int shakePixels = 2;
+
+        [Tooltip("How often it goes left and right per second.")]
+        [Min(0f)]
+        public float shakesPerSecond = 10f;
     }
 }

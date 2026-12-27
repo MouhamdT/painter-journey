@@ -36,8 +36,17 @@ namespace PainterJourney.Enemies
         [Min(0f)]
         public float hitPause = 1f;
 
-        [Tooltip("Seconds it stays red after a brush hit that doesn't kill it.")]
+        [Tooltip("Seconds its picture stays cream after a brush hit that doesn't kill it.")]
         [Min(0f)]
         public float hitFlashDuration = 0.15f;
+
+        [Header("Picture")]
+        [Tooltip("How many art pixels the picture goes up with each step. 0 = no bob.")]
+        [Min(0)]
+        public int bobPixels = 2;
+
+        [Tooltip("Steps per second while walking.")]
+        [Min(0f)]
+        public float bobsPerSecond = 4f;
     }
 }

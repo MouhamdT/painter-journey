@@ -1042,3 +1042,36 @@ I checked the pictures of the choices before I decided. As in every session, I a
 I played the game with the new painter and checked everything myself before committing. The AI compared all hit boxes with the ones from before, tested the painter in Play Mode, and ran the older checks for the rooms, the boss and the whole game again. The Console stayed clean.
 
 **Time spent:** About 15 minutes
+
+
+## 2026-12-27 · Session 30 · The duck and the paint pot in the game (HA04)
+
+**Goal:** Build task 2 of the characters plan: the real duck and paint pot in Rooms 1 to 4, in place of the squares.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app), with the `/implement-feature` skill.
+
+**Key prompts (summarised):**
+* Add my own play test to the last Dev Log entry before I commit it.
+* Start task 2, the duck and the paint pot.
+* Make the shake of the paint pot stronger.
+
+**What the AI produced:**
+* The duck turns toward where it walks and bobs. The paint pot turns toward the painter and shakes for a moment before each shot.
+* A cream flash for both after a hit.
+* Glowing eyes for Room 4, cut out of the finished pictures, so they lie exactly on the eyes.
+* New play-test checks for both enemies, and the changes in three older specs.
+
+**Accepted:**
+* Both enemies with their pictures, the cream flash and the glowing eyes.
+
+**Changed (and why):**
+* The paint pot now shakes 2 pixels to each side instead of 1, because the first version was too weak as a warning.
+* A few of the new checks were wrong at first, not the game. One placed the painter just outside the distance at which the duck notices, and one tested a duck that was switched off.
+
+**Rejected (and why):**
+* The old glowing squares in Room 4, because they didn't fit the eyes in the pictures.
+
+**How I verified it:**
+I played the rooms, looked at both enemies and found the shake of the pot too weak. The AI compared all hit boxes with the ones from before, tested both enemies in Play Mode, and ran the older checks for Rooms 2 to 4 and the whole game again. Rooms 2 and 3 needed a second run, because the test keys didn't reach the game in the first one.
+
+**Time spent:** About 15 minutes

@@ -14,13 +14,13 @@ The Shooter is the ranged threat in Room01. It stands on the platform and fires 
 | `blobSpeed` | 3.5 | Units per second (5 until the room-02 spec) |
 | `blobSize` | 0.4 | Width and height of a blob in units |
 | `blobDamage` | 1 | Damage to the player per blob |
-| `hitFlashDuration` | 0.15 | Seconds the Shooter stays red after a brush hit that doesn't kill it |
+| `hitFlashDuration` | 0.15 | Seconds the Shooter stays cream after a brush hit that doesn't kill it |
 
 | Element | Decision |
 |---|---|
-| Look | A 1 × 1 square in dark teal-grey (#3F5A5A), red (#D84A4A) during its hit flash. Blobs are 0.4 × 0.4 squares in bright orange-red (#E0603A) |
+| Look | The picture of the paint pot, 1 × 1. It always turns toward the player, and its whole shape is cream (#F0DFB8) during its hit flash (characters spec). Blobs are 0.4 × 0.4 squares in bright orange-red (#E0603A) |
 | Position | Standing on the middle of the platform: x = 3, centre y = −1.0 (its bottom on the platform top at −1.5). It never moves by itself. In Room03 one Shooter rides on a moving platform (room-03 spec) |
-| Firing | The first blob comes 2.0 s after the room starts, then one every 2.0 s, wherever the player is, until the Shooter dies |
+| Firing | The first blob comes 2.0 s after the room starts, then one every 2.0 s, wherever the player is, until the Shooter dies. The picture shakes for the last 0.4 s before every shot, as a warning (`shakeTime`, characters spec) |
 | Aim | Each blob starts at the Shooter's centre and flies in a straight line toward the player's centre as it was at the moment of firing, at 3.5 units/s. It doesn't follow the player afterwards |
 | A blob hits the player | The player loses 1 HP (through `Health.TakeDamage`) and the blob disappears |
 | A blob hits a wall, the floor or the ceiling | The blob disappears |
@@ -28,7 +28,7 @@ The Shooter is the ranged threat in Room01. It stands on the platform and fires 
 | Other enemies | Blobs fly through the Chaser and the Shooter, without effect |
 | Swatting | If the brush's blue stroke touches a blob, the blob disappears and nobody takes damage |
 | Touching the Shooter | Harmless. The player passes through it (a trigger) |
-| Hit by the brush | It flashes red for 0.15 s and loses 1 HP. Only reachable from the platform: from the floor the brush's box is too low |
+| Hit by the brush | It flashes cream for 0.15 s and loses 1 HP. Only reachable from the platform: from the floor the brush's box is too low |
 | At 0 HP | It disappears at once and fires no more blobs. Blobs already in the air keep flying until they hit something |
 | Restart | The room reload brings the Shooter back with 2 HP, removes all blobs and starts the 2.0 s first-shot timer again |
 | Count | One Shooter, together with the one Chaser |
@@ -40,16 +40,16 @@ How to measure:
 - **Blob speed:** pause Play Mode while a blob is flying, select it in the Hierarchy and read Rigidbody2D > Info > Linear Velocity.
 - **HP:** read the Health component.
 
-1. When I open Room01 and press Play, a dark teal 1 × 1 square stands on the middle of the platform at x = 3, its Health shows 2, and no blob appears during the first 2.0 s.
+1. When I open Room01 and press Play, the paint pot stands on the middle of the platform at x = 3, its Health shows 2, and no blob appears during the first 2.0 s.
 2. With the player standing still at its start (x = −6), when about 2.0 s have passed after Play, one orange-red 0.4 × 0.4 blob leaves the Shooter's centre and flies in a straight line toward the player at 3.5 units/s (Linear Velocity length 3.5).
 3. With the player standing still at its start, when I watch for 7 s, blobs leave at about 2, 4 and 6 s, one every 2.0 s.
-4. With the player standing still at 3 HP, when a blob reaches it, the player's HP drops to 2 (a pip goes dark, the player flashes red) and the blob disappears.
+4. With the player standing still at 3 HP, when a blob reaches it, the player's HP drops to 2 (a pip goes dark, the player flashes orange-red) and the blob disappears.
 5. With a blob flying at the player, when I run away to the side before it arrives, the blob keeps its line, misses the player and disappears when it hits a wall or the floor.
 6. With the player standing on the floor right under the platform (x = 3), when the Shooter fires, the blob flies straight down through the platform and hits the player.
 7. With a blob flying at the player, when I press J so the blue stroke touches the blob, the blob disappears and the player's HP doesn't change.
 8. With the Chaser between the Shooter and the player, when a blob flies through the Chaser, the blob keeps flying and the Chaser's HP doesn't change.
 9. With the player on the platform, when I walk through the Shooter, the player's HP doesn't change.
-10. With the player standing on the platform at x = 1.5 facing right, when I press J, the Shooter flashes red and its Health shows 1.
+10. With the player standing on the platform at x = 1.5 facing right, when I press J, the Shooter flashes cream and its Health shows 1.
 11. With the Shooter at 1 HP, when I hit it once more, it disappears, and no new blobs appear afterwards (a blob already in the air keeps flying until it hits something).
 12. After the Shooter is gone, when the player dies (with "Take 1 damage") and Room01 reloads, the Shooter is back at x = 3 with 2 HP, there are no blobs, and the first new blob comes about 2.0 s after the reload.
 13. With Play Mode stopped, when I set `fireInterval` to 1 on `Assets/_Game/Config/ShooterConfig.asset` and press Play, blobs leave at about 2, 3, 4 and 5 s. After the test I set it back to 2.
@@ -65,7 +65,7 @@ How to measure:
 - **A blob touching the player and the stroke in the same frame:** the swat wins. The blob disappears with no damage.
 - **One swing touching two blobs:** both disappear.
 - **One swing touching a blob and the Shooter:** the blob disappears and the Shooter takes 1 damage.
-- **A brush hit during the Shooter's red flash:** it counts, and the flash timer restarts.
+- **A brush hit during the Shooter's flash:** it counts, and the flash timer restarts.
 - **The Shooter dying while a blob is in the air:** that blob keeps flying and can still hurt or be swatted.
 - **The fall reset (player below y = −10):** the Shooter keeps its rhythm and aims at the player's new position on the next shot.
 - **A blob hitting the ceiling:** it disappears (only possible with the player very high, but still handled).
@@ -85,7 +85,7 @@ How to measure:
 - Blobs that stick, splash or leave paint behind.
 - The door and "room clear" (room-clear-door spec).
 - Knockback, stagger and player invulnerability (rejected in Session 1).
-- Shooter sounds and animations (HA04).
+- Shooter sounds, and animation frames (HA04).
 
 ## Context for the agent
 

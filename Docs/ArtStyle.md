@@ -13,7 +13,7 @@ When the palette, the lines, the view or the mood changes, raise the version her
 | Near black | `#1B1A1F` | Darkness, and the outline of the painter |
 | Dark grey | `#3A3A3A` | Enemies and walls |
 | Mid grey | `#77767D` | Platforms, and the outline of the enemies |
-| Cream | `#F0DFB8` | Skin, canvas, text |
+| Cream | `#F0DFB8` | Skin, canvas, text, and the enemies' flash after a hit |
 | Yellow | `#F2D27A` | Light, the open door, selected buttons, warnings |
 | Orange-red | `#E0603A` | Danger: enemy paint, the paint pot's eye, and the painter's flash after a hit |
 | Sky blue | `#7EC8E3` | The painter, the brush stroke and HP |
@@ -138,7 +138,7 @@ The other numbers are from Lesson 10 (December 2026). Check them in the tool fir
 | `brush-stroke` | 48 × 38 px | Player attack |
 | `blob`, `blob-boss` | 13 × 13 and 16 × 16 px | Paint pot, the Grey |
 | `splash`, `drip` | 16 × 16 px | Blobs, enemies |
-| `eyes-duck`, `eye-pot` | fits the art | Room 4, glowing in the dark |
+| `eyes-duck`, `eye-pot` | 32 × 32 px, only the eye pixels of `duck` and `paint-pot` | Room 4, glowing in the dark |
 | `grey-brush`, `grey-eye` | about 16 × 77 and 8 × 7 px | The Grey |
 | `painting-frame` | one for each size of the painting | Menu, painting screen, Ending, boss room |
 | `painting-grey` | same as `painting` | Unpainted parts, boss room |

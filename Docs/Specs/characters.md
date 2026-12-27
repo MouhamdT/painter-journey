@@ -15,7 +15,7 @@ New numbers. They only change how things look:
 | `ChaserConfig` | `bobPixels` | 2 | The same for the duck |
 | `ChaserConfig` | `bobsPerSecond` | 4 | The same for the duck |
 | `ShooterConfig` | `shakeTime` | 0.4 | Seconds the pot shakes before each shot |
-| `ShooterConfig` | `shakePixels` | 1 | How many art pixels it moves to each side |
+| `ShooterConfig` | `shakePixels` | 2 | How many art pixels it moves to each side |
 | `ShooterConfig` | `shakesPerSecond` | 10 | How often it goes left and right per second |
 | `BossConfig` | `blinkTime` | 0.12 | Seconds of cream, then seconds of normal, while the Grey is protected. 5 × 0.12 = 0.6, so it starts and ends with cream |
 

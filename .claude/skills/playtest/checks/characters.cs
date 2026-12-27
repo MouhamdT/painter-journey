@@ -1,11 +1,13 @@
 // The characters with real art. "C1" is criterion 1 in Docs/Specs/characters.md. Run it from Room01.
-// "Movement 9" and "Attack 2" are criteria of player-movement and brush-attack. They are here
-// because this feature changes the scale of the painter.
+// "Movement 9", "Attack 2", "Duck 4" and "Pot 2" are criteria of player-movement, brush-attack,
+// enemy-type-a and enemy-type-b. They are here because this feature changes these objects.
 const float Pixel = 1f / 32f;
 var sky = new Color32(0x7E, 0xC8, 0xE3, 0xFF);
 var orange = new Color32(0xE0, 0x60, 0x3A, 0xFF);
 var midGrey = new Color32(0x77, 0x76, 0x7D, 0xFF);
 var darkGrey = new Color32(0x3A, 0x3A, 0x3A, 0xFF);
+var cream = new Color32(0xF0, 0xDF, 0xB8, 0xFF);
+var yellow = new Color32(0xF2, 0xD2, 0x7A, 0xFF);
 
 List<T> All<T>() where T : Component
 {
@@ -123,7 +125,242 @@ IEnumerator WatchJump()
     airTime = Time.time - start;
 }
 
+// --- The duck and the pot ---------------------------------------------------------------
+SpriteRenderer Art(Component enemy) => enemy.transform.Find("Art").GetComponent<SpriteRenderer>();
+float SideOf(Component enemy) => Mathf.Sign(Art(enemy).transform.lossyScale.x);
+Vector2 Offset(Component enemy) => Art(enemy).transform.localPosition / Pixel;
+bool FlashingOf(Component enemy) => Art(enemy).sharedMaterial.name == "Flash";
+Vector2 PixelOf(Component enemy, int x, int y) => Art(enemy).transform.TransformPoint(new Vector3((x + 0.5f - 16f) * Pixel, (16f - y - 0.5f) * Pixel, 0f));
+
+// The hit box is 1 x 1 and sits on the enemy itself. The Rigidbody has the real position: what is
+// drawn is smoothed and up to one physics step behind.
+bool BoxOfOne(Component enemy)
+{
+    var box = enemy.GetComponent<BoxCollider2D>();
+    var own = enemy.GetComponent<Rigidbody2D>(); // the pot on the platform has none of its own
+    Vector2 real = own ? own.position : (Vector2)enemy.transform.position;
+    return Near(box.bounds.size.x, 1f, 0.001f) && Near(box.bounds.size.y, 1f, 0.001f) && Vector2.Distance(box.bounds.center, real) < 0.02f;
+}
+
+// How many of the 32 x 32 pixels on the screen are not as they should be in the dark: the eye
+// pixels of the picture in their full color, and everything else almost black.
+int WrongEyePixels(Component enemy, string file, Color32 eye, RectInt area)
+{
+    var picture = new Texture2D(2, 2);
+    ImageConversion.LoadImage(picture, System.IO.File.ReadAllBytes("Assets/_Game/Art/Sprites/" + file + ".png"));
+    var places = new Vector2[32 * 32];
+    for (int i = 0; i < places.Length; i++) places[i] = PixelOf(enemy, i % 32, i / 32);
+    var seen = Seen(places);
+    int wrong = 0;
+    for (int i = 0; i < places.Length; i++)
+    {
+        int x = i % 32, y = i / 32;
+        Color drawn = picture.GetPixel(x, 31 - y);
+        bool isEye = drawn.a > 0.5f && Is(drawn, eye) && area.Contains(new Vector2Int(x, y));
+        if (isEye ? !Is(seen[i], eye) : seen[i].maxColorComponent > 0.1f) wrong++;
+    }
+    Object.Destroy(picture);
+    return wrong;
+}
+
+IEnumerator RunEnemies()
+{
+    var whole = new RectInt(0, 0, 32, 32);
+
+    // C1, C17: the pictures in Rooms 1 to 4
+    foreach (var room in new[] { "Room01", "Room02", "Room03", "Room04" })
+    {
+        yield return Fresh(room, true);
+        bool ok = true;
+        int ducks = 0, pots = 0;
+        foreach (var c in All<Chaser>()) { ducks++; ok &= Art(c).sprite.name == "duck" && BoxOfOne(c) && Near(Art(c).bounds.size.x, 1f, 0.001f) && Near(Art(c).bounds.size.y, 1f, 0.001f) && !c.GetComponent<SpriteRenderer>() && SideOf(c) < 0f; }
+        foreach (var s in All<Shooter>()) { pots++; ok &= Art(s).sprite.name == "paint-pot" && BoxOfOne(s) && Near(Art(s).bounds.size.x, 1f, 0.001f) && Near(Art(s).bounds.size.y, 1f, 0.001f) && !s.GetComponent<SpriteRenderer>(); }
+        Check($"C1, C17: {room}: ducks and pots are pictures as big as their hit boxes", ok && ducks == 1 && pots == (room == "Room01" ? 1 : 2), $"{ducks} duck, {pots} pots");
+    }
+
+    // Duck 4, C4: it notices, walks, bobs and turns
+    yield return Fresh("Room01", true);
+    var duck = Comp<Chaser>();
+    var duckBody = duck.GetComponent<Rigidbody2D>();
+    Comp<Shooter>().gameObject.SetActive(false);
+    Place(-1f, -3.25f);
+    yield return Wait(0.5f);
+    Check("Duck 3: it waits while the painter is 7 units away", duckBody.linearVelocity == Vector2.zero && Offset(duck) == Vector2.zero && SideOf(duck) < 0f, $"speed {duckBody.linearVelocity.x:F1}");
+    Place(0f, -3.25f);
+    yield return Until(() => duckBody.linearVelocity.x != 0f, 0.5f);
+    Check("Duck 4: at 6 units it walks left at 4", Near(duckBody.linearVelocity.x, -4f, 0.01f), $"speed {duckBody.linearVelocity.x:F1}");
+    Place(-7f, -3.25f);
+    float high = 0f, low = 0f, before = 0f;
+    int steps = 0;
+    bool still = true;
+    float end = Time.time + 1f;
+    while (Time.time < end)
+    {
+        float now = Offset(duck).y;
+        high = Mathf.Max(high, now); low = Mathf.Min(low, now);
+        if (now > 0.5f && before < 0.5f) steps++;
+        before = now;
+        still &= BoxOfOne(duck);
+        yield return null;
+    }
+    Check("C1: a walking duck bobs 2 pixels up, 4 times per second", Near(high, 2f, 0.01f) && Near(low, 0f, 0.01f) && steps == 4, $"{low:F0} to {high:F0} pixels, {steps} times in 1 s");
+    Check("C17: the duck's hit box doesn't move with the bob", still, $"still {still}");
+    Check("Duck 5: it follows when the painter is far away", Near(duckBody.linearVelocity.x, -4f, 0.01f), $"speed {duckBody.linearVelocity.x:F1}");
+    Place(duckBody.position.x + 2.5f, -3.25f);
+    yield return Until(() => duckBody.linearVelocity.x > 0f, 0.5f);
+    Check("C4: it turns when it starts to walk back", SideOf(duck) > 0f && duckBody.linearVelocity.x > 0f, $"side {SideOf(duck):F0}, speed {duckBody.linearVelocity.x:F1}");
+
+    // Duck 6: it waits under the platform
+    Place(3f, -0.75f);
+    yield return Until(() => duckBody.linearVelocity.x == 0f, 3f);
+    float side = SideOf(duck);
+    yield return Frames(3);
+    still = true;
+    end = Time.time + 0.4f;
+    while (Time.time < end) { still &= Offset(duck) == Vector2.zero && SideOf(duck) == side && duckBody.linearVelocity.x == 0f; yield return null; }
+    Check("Duck 6: under the painter it stands still, without a bob, and keeps its side", still && Near(duckBody.position.x, 3f, 0.1f) && hp.Current == 3, $"x {duckBody.position.x:F2}, still {still}, HP {hp.Current}");
+
+    // Duck 7 and 8: the touch and the pause
+    Place(5.5f, -3.25f);
+    yield return Until(() => hp.Current == 2, 2f);
+    float touched = Time.time;
+    yield return Wait(0.1f);
+    still = duckBody.linearVelocity.x == 0f && Offset(duck) == Vector2.zero;
+    yield return Until(() => hp.Current == 1, 2f);
+    Check("Duck 7: after a touch it stands still, without a bob", still, $"still {still}");
+    Check("Duck 8: the next touch hurts 1.0 s later", Near(Time.time - touched, 1f, 0.05f), $"{Time.time - touched:F2} s");
+
+    // C7: the cream flash of the duck
+    yield return Fresh("Room01", true);
+    duck = Comp<Chaser>();
+    var pot = Comp<Shooter>();
+    duck.GetComponent<Health>().TakeDamage(1);
+    pot.GetComponent<Health>().TakeDamage(1);
+    var c1 = Seen(PixelOf(duck, 10, 20), PixelOf(duck, 19, 8), PixelOf(pot, 16, 23), PixelOf(pot, 4, 21), PixelOf(pot, 8, 24));
+    bool all = true;
+    foreach (var color in c1) all &= Is(color, cream);
+    Check("C7: the whole duck and the whole pot are cream after a hit", all, $"duck {Hex(c1[0])} {Hex(c1[1])}, pot {Hex(c1[2])} {Hex(c1[3])} {Hex(c1[4])}");
+    yield return Wait(0.5f);
+    duck.GetComponent<Health>().TakeDamage(1);
+    float hit = Time.time;
+    yield return Until(() => !FlashingOf(duck), 1f);
+    Check("C7: for 0.15 s", Near(Time.time - hit, 0.15f, 0.03f), $"{Time.time - hit:F2} s");
+
+    // C5: the pot turns toward the painter
+    duck.gameObject.SetActive(false);
+    Place(1.6f, -0.75f);
+    yield return Frames(3);
+    float first = SideOf(pot);
+    Place(3f, 0.5f);
+    yield return null;
+    float above = SideOf(pot);
+    Place(4.4f, -0.75f);
+    yield return Frames(3);
+    Check("C5: the pot turns when the painter passes it, and keeps its side when it is exactly above", first < 0f && above < 0f && SideOf(pot) > 0f, $"side {first:F0}, above {above:F0}, then {SideOf(pot):F0}");
+
+    // C6, Pot 2 to 4: the shake and the shots, with a hit during the second shake
+    ReleaseAll();
+    SceneManager.LoadScene("Room01");
+    yield return null;
+    yield return Until(() => Scene() == "Room01", 5f);
+    Find();
+    pot = Comp<Shooter>();
+    Comp<Chaser>().gameObject.SetActive(false);
+    var starts = new List<float>();
+    var shots = new List<float>();
+    bool wasShaking = false, sides = true, hitWhileShaking = false, shakesInCream = false;
+    still = true;
+    float left = 0f, right = 0f, blobSpeed = 0f, hurt = 0f;
+    var from = Vector2.zero;
+    int known = 0;
+    while (Time.timeSinceLevelLoad < 4.9f)
+    {
+        float now = Time.timeSinceLevelLoad;
+        float x = Offset(pot).x;
+        bool shaking = x != 0f;
+        if (shaking && !wasShaking) starts.Add(now);
+        wasShaking = shaking;
+        left = Mathf.Min(left, x); right = Mathf.Max(right, x);
+        still &= BoxOfOne(pot);
+        var blobs = All<PaintBlob>();
+        if (blobs.Count > known) { shots.Add(now); if (shots.Count == 1) { blobSpeed = blobs[0].GetComponent<Rigidbody2D>().linearVelocity.magnitude; from = blobs[0].transform.position; } }
+        known = blobs.Count;
+        if (now > 3.7f && !hitWhileShaking) { hitWhileShaking = true; pot.GetComponent<Health>().TakeDamage(1); }
+        if (hitWhileShaking && shaking && FlashingOf(pot)) shakesInCream = true;
+        if (hurt == 0f && hp.Current == 2) hurt = now;
+        yield return null;
+    }
+    Check("C6, Pot 3: the blobs still come at 2 and 4 s", shots.Count == 2 && Near(shots[0], 2f, 0.05f) && Near(shots[1], 4f, 0.05f), string.Join(" and ", shots.ConvertAll(v => v.ToString("F2"))) + " s");
+    Check("C6: it shakes 2 pixels to each side for 0.4 s before each shot", starts.Count == 2 && shots.Count == 2 && Near(shots[0] - starts[0], 0.4f, 0.03f) && Near(shots[1] - starts[1], 0.4f, 0.03f) && Near(left, -2f, 0.01f) && Near(right, 2f, 0.01f), $"from {string.Join(" and ", starts.ConvertAll(v => v.ToString("F2")))} s, {left:F0} to {right:F0} pixels");
+    Check("C17: the pot's hit box doesn't shake", still, $"still {still}");
+    Check("Pot 2: a blob leaves the centre at 3.5 units/s", Near(blobSpeed, 3.5f, 0.01f) && Vector2.Distance(from, new Vector2(3f, -1f)) < 0.2f, $"{blobSpeed:F2} from ({from.x:F2}, {from.y:F2})");
+    Check("Pot 4: a blob costs 1 HP", hurt > 4f && hp.Current == 2, $"HP {hp.Current} at {hurt:F2} s");
+    Check("Edge: a pot that is hit while it shakes goes on shaking in cream", shakesInCream, $"{shakesInCream}");
+
+    // Edge case: the pot on the moving platform
+    yield return Fresh("Room03", true);
+    Shooter rider = null;
+    foreach (var s in All<Shooter>()) if (s.name == "ShooterRider") rider = s;
+    float startX = rider.transform.position.x;
+    Place(rider.transform.position.x - 3f, 3f);
+    yield return null; yield return null;
+    first = SideOf(rider);
+    Place(rider.transform.position.x + 3f, 3f);
+    yield return null; yield return null;
+    float second = SideOf(rider);
+    yield return Until(() => Offset(rider).x != 0f, 3f);
+    var size = Art(rider).bounds.size;
+    Check("Edge: the pot on the moving platform keeps its size, turns and shakes", first < 0f && second > 0f && Offset(rider).x != 0f && Near(size.x, 1f, 0.001f) && Near(size.y, 1f, 0.001f) && Mathf.Abs(rider.transform.position.x - startX) > 0.3f, $"{size.x:F2} x {size.y:F2}, side {first:F0} then {second:F0}, moved {Mathf.Abs(rider.transform.position.x - startX):F1}");
+
+    // Edge case: the duck at the gap
+    yield return Fresh("Room02", true);
+    foreach (var s in All<Shooter>()) s.gameObject.SetActive(false);
+    duck = Comp<Chaser>();
+    duckBody = duck.GetComponent<Rigidbody2D>();
+    Place(0f, -3.25f);
+    yield return Until(() => duckBody.linearVelocity.x < 0f, 1f);
+    Place(-9f, -3.25f);
+    yield return Until(() => duckBody.linearVelocity.x == 0f, 3f);
+    yield return Frames(3);
+    bool waits = Offset(duck) == Vector2.zero && SideOf(duck) < 0f;
+    yield return Until(() => duckBody.position.y > -3.45f, 1f);
+    bool noBob = true;
+    float top = -3.5f;
+    while (duckBody.position.y > -3.45f) { noBob &= Offset(duck) == Vector2.zero && SideOf(duck) < 0f; top = Mathf.Max(top, duckBody.position.y); yield return null; }
+    Check("Edge: at the gap the duck waits and jumps without a bob, facing the way it jumps", waits && noBob && Near(top, -2f, 0.05f), $"waits {waits}, no bob {noBob}, top at y {top:F2}");
+
+    // C12: the glowing eyes in the dark, on both sides
+    yield return Fresh("Room04", true);
+    duck = Comp<Chaser>();
+    duck.enabled = false;
+    var potsHere = All<Shooter>();
+    foreach (var s in potsHere) s.enabled = false;
+    foreach (var light in body.GetComponentsInChildren<UnityEngine.Rendering.Universal.Light2D>()) light.enabled = false;
+    yield return Frames(2);
+    var middle = new RectInt(10, 18, 12, 11);
+    foreach (int facing in new[] { -1, 1 })
+    {
+        duck.GetComponentInChildren<CharacterArt>().SetFacing(facing);
+        int wrong = WrongEyePixels(duck, "duck", yellow, whole);
+        string found = $"duck {wrong}";
+        foreach (var s in potsHere) { s.GetComponentInChildren<CharacterArt>().SetFacing(facing); int w = WrongEyePixels(s, "paint-pot", orange, middle); wrong += w; found += $", {s.name} {w}"; }
+        Check($"C12: facing {(facing < 0 ? "left" : "right")}, exactly the eyes of the pictures glow", wrong == 0, "wrong pixels: " + found);
+    }
+
+    // Edge case: a hit in the dark. A duck that is switched off doesn't notice hits.
+    duck.enabled = true;
+    duck.GetComponent<Health>().TakeDamage(1);
+    var night = Seen(PixelOf(duck, 10, 20), PixelOf(duck, 17, 5));
+    Check("Edge: in the dark a hit can't be seen on the body, and the eyes stay", FlashingOf(duck) && night[0].maxColorComponent < 0.1f && Is(night[1], yellow), $"body {Hex(night[0])}, eye {Hex(night[1])}");
+}
+
 IEnumerator Run()
+{
+    yield return RunPainter();
+    yield return RunEnemies();
+}
+
+IEnumerator RunPainter()
 {
     // C1, C17: the picture and the hit box in every room
     foreach (var room in new[] { "Room01", "Room02", "Room03", "Room04", "BossRoom" })
