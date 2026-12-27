@@ -25,8 +25,8 @@ These are the values from the interview. All the numbers in the first table live
 | Ceiling | Bottom at y = 4, 1 thick, x from −9 to 9 |
 | Platform | x from 1 to 5 (4 wide), top at y = −1.5 (2.5 above the floor), 0.5 thick, so its underside is at y = −2 |
 | Player | 1 wide × 1.5 tall. Starts standing on the floor at x = −6 (centre y = −3.25), facing right |
-| Facing marker | A small darker square on the player's front side, near the top. It is on the right when facing right and on the left when facing left |
-| Colors | Placeholder flat greys: dull grey background, darker grey floor, walls, ceiling and platform, light grey player, dark grey marker |
+| Facing | The picture of the painter turns to the side it faces. It bobs while it runs on the ground (characters spec) |
+| Colors | The painter has its real picture since the characters spec. The room still has placeholder flat greys: dull grey background, darker grey floor, walls, ceiling and platform |
 
 On a moving platform (room-03 spec), the platform's speed is added to the player's. The player keeps it in the air until it lands. On normal ground it is 0, so nothing below changes.
 
@@ -44,11 +44,11 @@ How to measure in Play Mode:
 - **The top of a jump:** press the Pause button during the jump, then use the Step button frame by frame to find the highest Position Y.
 
 1. When I open File > Build Profiles > Scene List, Room01 (`Assets/_Game/Scenes/Room01.unity`) is the first scene and SampleScene is not in the list.
-2. When I open Room01 and press Play, the player is standing on the floor at x = −6, y = −3.25. The darker marker is on its right side, and the whole room (floor, both walls, ceiling and platform) is visible in the Game view. The Console shows no errors or warnings.
-3. From the start position, when I hold D, the player runs right at Linear Velocity x = 7 from the first frame. It reaches the right wall in about 2 s and the marker stays on the right.
-4. From the start position, when I hold A, the marker flips to the left side on the first frame and the player runs left at Linear Velocity x = −7 until it touches the left wall.
-5. While the player is running right at x = 7, when I release D, Linear Velocity x drops to 0 on the same frame. The player stops in place without sliding, and the marker stays on the right.
-6. While I hold D and the player is running, when I also press A (both held), the player stops (Linear Velocity x = 0) and the marker stays on the right.
+2. When I open Room01 and press Play, the player is standing on the floor at x = −6, y = −3.25. It faces right, and the whole room (floor, both walls, ceiling and platform) is visible in the Game view. The Console shows no errors or warnings.
+3. From the start position, when I hold D, the player runs right at Linear Velocity x = 7 from the first frame. It reaches the right wall in about 2 s and keeps facing right.
+4. From the start position, when I hold A, the painter turns to the left on the first frame and runs left at Linear Velocity x = −7 until it touches the left wall.
+5. While the player is running right at x = 7, when I release D, Linear Velocity x drops to 0 on the same frame. The player stops in place without sliding and keeps facing right.
+6. While I hold D and the player is running, when I also press A (both held), the player stops (Linear Velocity x = 0) and keeps facing right.
 7. From the start position, when I hold → (right arrow) instead of D, the player runs right at x = 7, the same as with D. ← (left arrow) runs left at x = −7, the same as with A.
 8. From the start position, when I press or hold W, S, ↑ or ↓, nothing happens: the player doesn't move, doesn't jump and doesn't flip.
 9. Standing still on the floor, when I press and hold W, the player jumps straight up. Its centre reaches y = 0.25 ± 0.1 (feet 3.5 above the floor) and it lands back on the floor about 1.0 s after take-off.
@@ -59,7 +59,7 @@ How to measure in Play Mode:
 14. From the start position, when I hold D and press and hold W with the player at about x = −2, the player lands on the platform and stands on it, with its centre at y = −0.75 (feet at −1.5).
 15. Standing on the platform, when I hold W, the player jumps 3.5 units above the platform (centre about y = 2.75). Its head stays below the ceiling and it lands back on the platform.
 16. Standing on the platform, when I hold D and walk off its right edge (x = 5), the player falls to the floor. Pressing W while it falls does nothing.
-17. During a full jump while holding D, when I switch to holding A, the player moves left at Linear Velocity x = −7 from that frame, still in the air, and the marker flips to the left.
+17. During a full jump while holding D, when I switch to holding A, the player moves left at Linear Velocity x = −7 from that frame, still in the air, and the painter turns to the left.
 18. From the start position, when I hold D until the player reaches the right wall and keep holding, the player stops with its right side against the wall (centre x = 7.5 ± 0.05). It stays inside the room and doesn't shake, and Linear Velocity x is 0.
 19. Standing against the right wall while holding D, when I press and hold W, the player rises and falls next to the wall without sticking to it. It lands on the floor about 1.0 s after take-off, the same as in criterion 9.
 20. Standing on the floor under the platform (x = 3), when I press and hold W, the player's head hits the underside of the platform (centre at y = −2.75). It stops rising at once, falls back to the floor and never ends up on top of or inside the platform.
@@ -95,7 +95,7 @@ How to measure in Play Mode:
 ## Out of scope
 
 - Health, damage, death and restarting the room (health-and-restart spec), including fall damage.
-- The brush attack and the Attack action on Space and J (brush-attack spec). The facing marker exists so the attack has a direction later.
+- The brush attack and the Attack action on Space and J (brush-attack spec). The facing exists so the attack has a direction later.
 - Enemies (enemy-type-a and enemy-type-b specs).
 - Room clear and the door (room-clear-door spec).
 - Camera follow or any camera change. The template camera stays as it is.
@@ -105,7 +105,7 @@ How to measure in Play Mode:
 - Wall slide, wall jump, double jump, dash, crouch, sprint and the dodge roll. The template's Crouch and Sprint actions stay unused.
 - Slow walking with a gamepad stick, and any gamepad testing.
 - Changing or removing any binding in InputSystem_Actions.
-- Sprites, animations, particles, sound and art beyond the flat grey placeholders.
+- Particles, sound and art for the room. The characters spec adds the picture of the painter.
 - Deleting SampleScene. It's only removed from the build list.
 
 ## Context for the agent
@@ -127,5 +127,5 @@ How to build it:
 - For the ground check, count only contacts whose normal points up (the floor and the platform top), so walls and the platform's sides and underside don't count as ground. Avoid adding new layers or tags if possible.
 - Jump take-off speed: with g = |Physics2D.gravity.y| × gravityScale and h = ½ × g × Time.fixedDeltaTime (a half physics step), speed = h + √(h² + 2 × g × jumpHeight). The plain √(2 × g × jumpHeight) only gives about 3.36 units in Unity, because physics runs in 0.02 s steps. The half-step correction makes the feet really rise jumpHeight (3.5). Read gravity from `Physics2D.gravity` instead of hard-coding 9.81.
 - Read input only through the Input System and the `Move` and `Jump` actions of the InputSystem_Actions asset, referenced from the Inspector. No `Input.GetAxis`, no `Find*` calls and no singletons. Use only the x of `Move`.
-- Flip a child visual (the marker or a visual root), not the root's collider or Rigidbody.
+- Flip the child `Art`, not the root's collider or Rigidbody.
 - The start position for the fall reset is wherever the player was placed in the scene when Play started, not a hard-coded number.

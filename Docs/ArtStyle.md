@@ -15,7 +15,7 @@ When the palette, the lines, the view or the mood changes, raise the version her
 | Mid grey | `#77767D` | Platforms, and the outline of the enemies |
 | Cream | `#F0DFB8` | Skin, canvas, text |
 | Yellow | `#F2D27A` | Light, the open door, selected buttons, warnings |
-| Orange-red | `#E0603A` | Danger: enemy paint and the paint pot's eye |
+| Orange-red | `#E0603A` | Danger: enemy paint, the paint pot's eye, and the painter's flash after a hit |
 | Sky blue | `#7EC8E3` | The painter, the brush stroke and HP |
 | Green | `#6DBE5A` | Grass and trees |
 
@@ -134,6 +134,7 @@ The other numbers are from Lesson 10 (December 2026). Check them in the tool fir
 | `wall`, `floor` | 32 × 32 px, tiled | Rooms, boss room |
 | `platform`, `platform-moving` | 32 × 16 px, tiled | Rooms, Room 3 |
 | `door-closed`, `door-open` | 32 × 64 px | Rooms, boss room |
+| `painter-grey` | 32 × 48 px | The painter at 0 HP, without colour |
 | `brush-stroke` | 48 × 38 px | Player attack |
 | `blob`, `blob-boss` | 13 × 13 and 16 × 16 px | Paint pot, the Grey |
 | `splash`, `drip` | 16 × 16 px | Blobs, enemies |

@@ -25,7 +25,7 @@ Room 2 comes after the first painting screen. It's harder than Room 1 because th
 | Step platform | x 4.5 to 7, top at y = −1.5. Nobody stands on it. It's the way up to the high platform |
 | High platform | x 8 to 11, top at y = 1.0. It's 2.5 above the step, and a full jump is 3.5 |
 | Enemies | One Chaser on the right floor at x = 5, so it notices the player at x = −1, right after the gap. Shooter 1 on the low platform at (1, −1). Shooter 2 on the high platform at (9.5, 1.5), about 9 units from Shooter 1. They use the existing configs |
-| Falling into the gap | Below y = −10 the player goes back to the start, loses 1 HP and flashes red. Dead enemies stay dead |
+| Falling into the gap | Below y = −10 the player goes back to the start, loses 1 HP and flashes orange-red. Dead enemies stay dead |
 | Falling at 1 HP | The player dies at the start position and Room02 restarts after 1 s, like any death |
 | Chaser at the gap | It walks on the floor and jumps only over the gap, never onto a platform. When the player is on the other side, it walks to the edge (x = −1.5 or −5.5, its whole body on the floor), stands still for 0.4 s as a warning, then jumps across at its normal speed (4) and lands on the other edge 1.0 s later. It can jump back the same way. In Room01 it acts as before |
 | Which side the player is on | The piece of floor closest to the player's x, at any height. If the player changes side during the warning, the Chaser doesn't jump |
@@ -46,7 +46,7 @@ To start here quickly, open `Assets/_Game/Scenes/Room02.unity` and press Play.
 1. When I open Room02 and press Play, I see the whole room with a hole in the floor from x = −5 to −2, three platforms (the high one touches the right wall), one Chaser, two Shooters and a closed door. The player is at x = −9 with 3 HP.
 2. With the player at the left edge (x = −5), when I hold D and W for a full jump, the player lands on the low platform and loses no HP from the Chaser.
 3. With the player on the low platform, when I jump right, I can land on the step, and a full jump from the step lands on the high platform.
-4. With the player at 3 HP, when it falls into the gap, about 0.7 s later it is back at x = −9 with 2 HP and flashes red.
+4. With the player at 3 HP, when it falls into the gap, about 0.7 s later it is back at x = −9 with 2 HP and flashes orange-red.
 5. With the player at 1 HP, when it falls into the gap, it dies, and Room02 (not Room01) restarts about 1 s later with 3 HP, all three enemies and a closed door.
 6. With one enemy already dead, when the player falls into the gap and survives, that enemy stays dead.
 7. With the player standing on the left floor after the Chaser noticed it, when I wait, the Chaser walks to x = −1.5, stands still for 0.4 s, jumps 1.5 high over the gap, lands at x = −5.5 about 1.0 s later and keeps chasing at 4 units/s.
@@ -64,7 +64,7 @@ To start here quickly, open `Assets/_Game/Scenes/Room02.unity` and press Play.
 
 ## Edge cases
 
-- **Falling while the red flash from another hit is running:** both hits count, and the flash starts again.
+- **Falling while the flash from another hit is running:** both hits count, and the flash starts again.
 - **Dead while falling:** the player is frozen in the air, so it doesn't fall and loses nothing more.
 - **A blob hits the player at the start position after a fall:** it counts. The player can dodge or swat it.
 - **The last enemy dies while the player is falling:** the player goes back to the start with 1 HP less, and the door opens as usual.

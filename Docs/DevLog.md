@@ -1013,3 +1013,32 @@ I looked at the pictures of both characters next to the others and in the rooms.
 I checked the pictures of the choices before I decided. As in every session, I also check the images in the game and test it by playing. The new looks aren't built yet, so I will play them after each task. The AI compared the numbers with the configs, and two reviewer agents checked both files against the code, the older specs and the tests. Nothing in the game changed.
 
 **Time spent:** About 10 minutes
+
+
+## 2026-12-25 · Session 29 · The painter in the game (HA04)
+
+**Goal:** Build task 1 of the characters plan: the real painter in all five rooms, in place of the grey square.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app), with the `/implement-feature` skill.
+
+**Key prompts (summarised):**
+* Build the approved plan for the characters, one task at a time, and stop after each task so that I can check and commit it.
+
+**What the AI produced:**
+* `CharacterArt.cs`, one small script that turns, bobs, shakes, flashes and blinks the picture of a character while its hit box stays still.
+* A small shader for the hit flash, and `painter-grey`, the painter without color for 0 HP.
+* The painter in all five rooms, 35 new play-test checks, and the changes in three older specs.
+
+**Accepted:**
+* The painter in all five rooms, with the orange-red flash and the grey picture at 0 HP.
+
+**Changed (and why):**
+* The painter no longer bobs in the first moment of a jump. Unity still reported the floor for one physics step, and a check found it.
+
+**Rejected (and why):**
+* The old red tint and the dark marker for the facing, because the picture itself now shows both.
+
+**How I verified it:**
+I played the game with the new painter and checked everything myself before committing. The AI compared all hit boxes with the ones from before, tested the painter in Play Mode, and ran the older checks for the rooms, the boss and the whole game again. The Console stayed clean.
+
+**Time spent:** About 15 minutes

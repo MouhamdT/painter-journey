@@ -33,7 +33,7 @@ namespace PainterJourney.Player
         [Min(0)]
         public int fallDamage = 1;
 
-        [Tooltip("Seconds the player stays red after a hit that doesn't kill it.")]
+        [Tooltip("Seconds the player's picture stays orange-red after a hit that doesn't kill it.")]
         [Min(0f)]
         public float hitFlashDuration = 0.15f;
 
@@ -57,5 +57,14 @@ namespace PainterJourney.Player
         [Tooltip("Damage to each target hit by a swing.")]
         [Min(1)]
         public int attackDamage = 1;
+
+        [Header("Picture")]
+        [Tooltip("How many art pixels the picture goes up with each step. 0 = no bob.")]
+        [Min(0)]
+        public int bobPixels = 2;
+
+        [Tooltip("Steps per second while running on the ground.")]
+        [Min(0f)]
+        public float bobsPerSecond = 5f;
     }
 }

@@ -25,3 +25,5 @@ MonoBehaviour:
   attackHeight: 1.2
   attackDuration: 0.1
   attackDamage: 1
+  bobPixels: 2
+  bobsPerSecond: 5
