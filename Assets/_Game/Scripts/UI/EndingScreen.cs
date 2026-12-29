@@ -8,7 +8,7 @@ namespace PainterJourney.UI
     /// <summary>
     /// The Ending's text and its two actions. On opening it writes "N of M parts painted" from
     /// RunProgress and PaintingConfig, and shows the art of those parts. When every part is painted,
-    /// the title says that the painting is finished and the frame is golden. MainMenu and QuitGame are
+    /// the title says that the painting is finished, the frame is golden and the win jingle plays. MainMenu and QuitGame are
     /// hooked to the buttons' OnClick in the Inspector,
     /// and the EventSystem in the scene handles the selection, the keyboard and the mouse, as on
     /// the main menu.
@@ -29,14 +29,17 @@ namespace PainterJourney.UI
         [SerializeField] private SpriteRenderer frame;
         [Tooltip("The golden frame. It replaces the grey one when every part is painted.")]
         [SerializeField] private Sprite finishedFrame;
+        [SerializeField] private SoundConfig sounds;
 
+        private bool isFinished;
         private bool isLeaving;
 
         private void Awake()
         {
             int painted = config.PartToShow(RunProgress.PartsPainted);
             progressText.text = $"{painted} of {config.totalParts} parts painted";
-            if (painted >= config.totalParts)
+            isFinished = painted >= config.totalParts;
+            if (isFinished)
             {
                 titleText.text = FinishedTitle;
                 frame.sprite = finishedFrame;
@@ -45,6 +48,15 @@ namespace PainterJourney.UI
             for (int i = 0; i < partArt.Length; i++)
             {
                 partArt[i].SetActive(i < painted);
+            }
+        }
+
+        private void Start()
+        {
+            // Not in Awake: the scene's sound player may not be ready there.
+            if (isFinished)
+            {
+                sounds.Play(Sound.JingleWin);
             }
         }
 
@@ -57,6 +69,7 @@ namespace PainterJourney.UI
             }
 
             isLeaving = true;
+            sounds.Play(Sound.ButtonPress);
             SceneManager.LoadScene(MenuScene);
         }
 
@@ -69,6 +82,7 @@ namespace PainterJourney.UI
             }
 
             isLeaving = true;
+            sounds.Play(Sound.ButtonPress);
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else

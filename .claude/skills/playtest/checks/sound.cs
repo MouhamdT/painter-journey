@@ -392,6 +392,111 @@ IEnumerator BossFight()
     Check("C13: at 0 HP boss-defeated, its blobs vanish silently, and the door opens after 0.5 s", flying == 2 && All<PaintBlob>().Count == 0 && Only("boss-defeated", "door-opens") && Near(When("door-opens") - died, 0.5f, 0.06f), $"{flying} blobs in the air, {Heard()}, door after {When("door-opens") - died:F2} s");
 }
 
+Transform Named(string name) { foreach (var t in All<Transform>()) if (t.name == name) return t; return null; }
+void MouseAt(Vector2 at, bool down)
+{
+    var state = new MouseState { position = at };
+    if (down) state = state.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Left);
+    InputSystem.QueueStateEvent(Mouse.current, state);
+}
+string Selected() { var now = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject; return now == null ? "nothing" : now.name; }
+
+IEnumerator Screens()
+{
+    // C16: the menu with the keys
+    MouseAt(new Vector2(2f, 2f), false);
+    yield return Open("MainMenu");
+    Forget();
+    yield return Listen(0.5f);
+    Check("C16: the menu opens without a sound", Only() && Selected() == "StartButton", $"{Heard()}, selected {Selected()}");
+    yield return Tap(Key.S);
+    yield return Listen(0.3f);
+    bool one = Only("button-move") && Selected() == "QuitButton";
+    yield return Tap(Key.W);
+    yield return Listen(0.3f);
+    Check("C16: S makes button-move once, and W back once more", one && Only("button-move", "button-move") && Selected() == "StartButton", $"{Heard()}, selected {Selected()}");
+
+    // The same with the mouse
+    Forget();
+    Vector2 quit = Named("QuitButton").position, start = Named("StartButton").position;
+    MouseAt(quit, false);
+    yield return Listen(0.3f);
+    Check("C16: the mouse on Quit makes button-move once", Only("button-move") && Selected() == "QuitButton", $"{Heard()}, selected {Selected()}");
+    yield return Open("MainMenu");
+    Forget();
+    yield return Listen(0.5f);
+    Check("Edge: the menu opens without a sound while the mouse rests on Quit", Only(), $"{Heard()}, selected {Selected()}");
+    MouseAt(start, false);
+    yield return Listen(0.3f);
+    MouseAt(new Vector2(2f, 2f), false);
+    yield return Listen(0.2f);
+
+    // Enter twice, the second time before the room is there
+    Forget();
+    Hold(Key.Enter);
+    yield return ListenUntil(() => false, 0.02f);
+    Release(Key.Enter);
+    yield return ListenUntil(() => false, 0.02f);
+    Hold(Key.Enter);
+    yield return ListenUntil(() => Scene() == "Room01", 3f);
+    Release(Key.Enter);
+    yield return Listen(0.3f);
+    Check("C16: Enter twice on Start makes button-press once", Scene() == "Room01" && Only("button-press"), $"{Heard()}, scene {Scene()}");
+
+    // C15: the painting screen after Room 2
+    RunProgress.RoomCleared(2);
+    yield return Open("PaintingReveal");
+    Forget();
+    float opened = Time.time;
+    var pivot = Comp<SpriteMask>().transform;
+    yield return Listen(0.2f);
+    yield return Tap(Key.Space);
+    yield return ListenUntil(() => pivot.lossyScale.y > 0f, 2f);
+    float grows = Time.time;
+    yield return Listen(0.4f);
+    yield return Tap(Key.Space);
+    yield return ListenUntil(() => Named("PartText") != null, 3f);
+    float done = Time.time;
+    Check("C15: painting-wipe starts with the wipe after 0.5 s, and Space before the prompt is silent", Only("painting-wipe") && Near(When("painting-wipe"), grows, 0.03f) && Near(grows - opened, 0.5f, 0.1f) && Scene() == "PaintingReveal", $"{Heard()}, wipe after {grows - opened:F2} s, sound {(When("painting-wipe") - grows) * 1000f:F0} ms off, prompt after {done - grows:F2} s");
+    yield return Listen(0.1f);
+    Forget();
+    float pressed = Time.unscaledTime;
+    yield return Tap(Key.Space);
+    yield return ListenUntil(() => Scene() == "Room03", 3f);
+    float goesOn = Time.unscaledTime - pressed;
+    var voice = System.Array.Find(Voices(), v => v.clip != null && v.clip.name == "continue");
+    bool plays = voice != null && voice.isPlaying;
+    yield return ListenUntil(() => voice == null || !voice.isPlaying, 1f);
+    Check("C15: Space makes continue, and the next room doesn't cut it off", Scene() == "Room03" && Count("continue") == 1 && heard.Count == 1 && plays, $"{Heard()}, room there after {goesOn:F2} s, still playing {plays}");
+
+    // C17: the Ending
+    foreach (int parts in new[] { 5, 4 })
+    {
+        RunProgress.RoomCleared(parts);
+        yield return Open("Ending");
+        Forget();
+        yield return Listen(1f);
+        // Forget drops a sound that started before it, so look at the voices too.
+        int jingles = 0;
+        foreach (var v in Voices()) if (v.isPlaying && v.clip.name == "jingle-win") jingles++;
+        Check($"C17: the Ending with {parts} parts has {(parts == 5 ? "the win jingle once" : "no jingle")}", jingles == (parts == 5 ? 1 : 0) && Count("jingle-win") == 0 && Count("button-move") == 0, $"{jingles} playing, later {Heard()}");
+        if (parts == 5) foreach (var v in Voices()) v.Stop();
+    }
+
+    // A click on the Ending's button, and the mouse stays there while the menu opens
+    Vector2 back = Named("MainMenuButton").position;
+    MouseAt(back, false);
+    yield return Listen(0.3f);
+    Forget();
+    MouseAt(back, true);
+    yield return ListenUntil(() => false, 0.03f);
+    MouseAt(back, false);
+    yield return ListenUntil(() => Scene() == "MainMenu", 3f);
+    yield return Listen(0.5f);
+    Check("Edge: a click on the Ending's button makes button-press once, and the menu opens silently", Scene() == "MainMenu" && Only("button-press"), $"{Heard()}, scene {Scene()}, selected {Selected()}");
+    MouseAt(new Vector2(2f, 2f), false);
+}
+
 IEnumerator Run()
 {
     yield return Painter();
@@ -399,4 +504,5 @@ IEnumerator Run()
     yield return Enemies();
     yield return DoorAndLight();
     yield return BossFight();
+    yield return Screens();
 }

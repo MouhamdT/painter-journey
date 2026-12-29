@@ -1775,3 +1775,31 @@ I tested the sounds of the enemies and the rooms, and they are fine. The AI ran 
 I tested the sounds of the boss fight, and they are fine. The AI first ran the new check with the old blobs, and it failed as it should. After the fix all 41 sound checks and all 40 older boss checks pass with a clean Console. The warnings start in the same frame as the eye colour and end about 0.06 seconds before the attack. All hit boxes and configs are the same as before. The AI can't hear the game.
 
 **Time spent:** About 25 minutes
+
+
+## 2026-12-29 · Session 54 · The sounds of the menu, the painting screen and the Ending (HA04)
+
+**Goal:** Build task 5 of the sound plan: the buttons, the new part of the painting, Space to continue and the win jingle.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build task 5 after my commit of task 4, then stop so I can test it.
+
+**What the AI produced:**
+* Sounds for selecting and pressing a button, for the wipe on the painting screen and for Space, and the win jingle on the finished Ending.
+* 10 new sound checks for these screens.
+
+**Accepted:**
+* A menu opens without a sound, also when the mouse already rests on a button.
+
+**Changed (and why):**
+* One new check showed a wrong time in its text. The result was right, and the AI corrected the text.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I tested the sounds of the menu, the painting screen and the Ending, and they are fine. The AI ran all 51 sound checks and the older checks for the double Enter, the core loop and the backgrounds: 180 of 180 pass with a clean Console. All hit boxes and configs are the same as before. The sound of the Quit button isn't checked, because Quit stops the game at once. The AI can't hear the game.
+
+**Time spent:** About 25 minutes

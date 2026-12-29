@@ -1393,6 +1393,7 @@ MonoBehaviour:
   wipePivot: {fileID: 1399316303}
   partText: {fileID: 1590393014}
   promptText: {fileID: 1453601600}
+  sounds: {fileID: 11400000, guid: 505c10c3147c2453787df11938201e17, type: 2}
 --- !u!4 &1600859948
 Transform:
   m_ObjectHideFlags: 0

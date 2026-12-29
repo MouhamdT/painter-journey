@@ -1,4 +1,5 @@
 using System.Collections;
+using PainterJourney.Core;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -17,6 +18,7 @@ namespace PainterJourney.UI
         private const string FirstRoom = "Room01";
 
         [SerializeField] private MenuConfig config;
+        [SerializeField] private SoundConfig sounds;
 
         private bool isReady;
         private bool isLeaving;
@@ -39,6 +41,7 @@ namespace PainterJourney.UI
             }
 
             isLeaving = true;
+            sounds.Play(Sound.ButtonPress);
             SceneManager.LoadScene(FirstRoom);
         }
 
@@ -51,6 +54,7 @@ namespace PainterJourney.UI
             }
 
             isLeaving = true;
+            sounds.Play(Sound.ButtonPress);
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else

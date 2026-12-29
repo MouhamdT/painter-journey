@@ -859,6 +859,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PainterJourney.UI.MainMenu
   config: {fileID: 11400000, guid: 8ad77f928508d438789e6eee7e6a0aef, type: 2}
+  sounds: {fileID: 11400000, guid: 505c10c3147c2453787df11938201e17, type: 2}
 --- !u!4 &1163077668
 Transform:
   m_ObjectHideFlags: 0
@@ -993,6 +994,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PainterJourney.UI.MenuButton
   label: {fileID: 965496035}
+  sounds: {fileID: 11400000, guid: 505c10c3147c2453787df11938201e17, type: 2}
 --- !u!222 &1234993412
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1145,6 +1147,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PainterJourney.UI.MenuButton
   label: {fileID: 953554235}
+  sounds: {fileID: 11400000, guid: 505c10c3147c2453787df11938201e17, type: 2}
 --- !u!114 &1549837574
 MonoBehaviour:
   m_ObjectHideFlags: 0
