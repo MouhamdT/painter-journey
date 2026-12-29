@@ -189,24 +189,41 @@ IEnumerator Open(string scene)
 }
 
 // Every thing in the painting belongs to one room, so no cloud may cross the border between two parts.
-string CutClouds()
+string CutClouds(string folder = "Assets/_Game/Art/Backgrounds/")
 {
-    var picture = new Texture2D(2, 2);
-    ImageConversion.LoadImage(picture, System.IO.File.ReadAllBytes("Assets/_Game/Art/Backgrounds/painting.png"));
-    string cut = "";
-    var cream = new Color32(0xF0, 0xDF, 0xB8, 255);
+    Texture2D Load(string name)
+    {
+        var picture = new Texture2D(2, 2);
+        ImageConversion.LoadImage(picture, System.IO.File.ReadAllBytes(folder + name + ".png"));
+        return picture;
+    }
     // The clouds are the only cream things in the upper 36 rows.
-    for (int border = 38; border < 190; border += 38)
-        for (int y = picture.height - 1; y >= picture.height - 36; y--)
-            if (Is(picture.GetPixel(border - 1, y), cream) && Is(picture.GetPixel(border, y), cream)) { cut += $" between parts {border / 38} and {border / 38 + 1}"; break; }
-    Object.Destroy(picture);
+    var cream = new Color32(0xF0, 0xDF, 0xB8, 255);
+    bool Cut(Texture2D left, int leftX, Texture2D right, int rightX)
+    {
+        for (int y = left.height - 1; y >= left.height - 36; y--)
+            if (Is(left.GetPixel(leftX, y), cream) && Is(right.GetPixel(rightX, y), cream)) return true;
+        return false;
+    }
+    // The boss room shows the whole painting, and the painting screen and the Ending show the cut parts.
+    string cut = "";
+    var whole = Load("painting");
+    for (int n = 1; n < 5; n++)
+    {
+        Texture2D part = Load($"painting-part{n}"), next = Load($"painting-part{n + 1}");
+        if (Cut(whole, n * 38 - 1, whole, n * 38)) cut += $", painting between parts {n} and {n + 1}";
+        if (Cut(part, part.width - 1, next, 0)) cut += $", files of parts {n} and {n + 1}";
+        Object.Destroy(part);
+        Object.Destroy(next);
+    }
+    Object.Destroy(whole);
     return cut;
 }
 
 IEnumerator Screens()
 {
     string cut = CutClouds();
-    Check("C11: no cloud is cut by the border between two parts", cut == "", cut == "" ? "all clouds are inside one part" : "cut" + cut);
+    Check("C11: no cloud is cut by the border between two parts", cut == "", cut == "" ? "all clouds are inside one part, in the painting and in the cut files" : "cut" + cut);
     yield return Open("MainMenu");
     Studio("C9 menu", 1f, 1.1875f, 0, "painting-frame", "TitleText", "StartButton");
     Check("C9 menu: the controls line is below the buttons", OnScreen("ControlsText").y < OnScreen("QuitButton").x, $"{OnScreen("QuitButton").x - OnScreen("ControlsText").y:F0} between them");

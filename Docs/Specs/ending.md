@@ -61,7 +61,7 @@ To start here quickly, open `Assets/_Game/Scenes/Ending.unity` and press Play, o
 Read first: `CLAUDE.md`, all specs in `Docs/Specs/`, especially `Docs/Specs/painting-reveal.md` and `Docs/Specs/main-menu.md`, and the current scenes and UI code (`Assets/_Game/Scenes/`, `Assets/_Game/Scripts/UI/`, including `MainMenu.cs` and `PaintingConfig`). Reuse their look, components and button handling instead of writing new versions.
 
 What to create or change:
-- Fill in `Assets/_Game/Scenes/Ending.unity`: the painting as SpriteRenderers (the placeholder square), a uGUI Canvas (Screen Space Overlay, reference 1920 × 1080) with TextMeshPro text and two Buttons, and an EventSystem with the Input System UI Input Module, with Main Menu as the first selected object.
+- Fill in `Assets/_Game/Scenes/Ending.unity`: the painting as SpriteRenderers with the real pictures (backgrounds spec), a uGUI Canvas (Screen Space Overlay, reference 1920 × 1080) with TextMeshPro text and two Buttons, and an EventSystem with the Input System UI Input Module, with Main Menu as the first selected object.
 - `Assets/_Game/Scripts/UI/EndingScreen.cs` (namespace `PainterJourney.UI`), or extend the menu script if that's cleaner. It sets the progress text from `PaintingConfig` and has Main Menu (`SceneManager.LoadScene("MainMenu")`) and Quit (the same as the menu's) for the buttons' OnClick.
 
 Rules from CLAUDE.md that matter here:

@@ -147,7 +147,7 @@ The other numbers are from Lesson 10 (December 2026). Check them in the tool fir
 | Credits screen, and a Credits button in the menu | | Built from the asset log |
 | Player sounds | `.wav` | Footstep, jump, land, brush swing, brush hit, blob washed away, hurt, fall |
 | Enemy sounds | `.wav` | Duck notices you, duck jumps the gap, duck dies, pot shoots, pot dies, blob splash |
-| Boss sounds | `.wav` | Warning, dash, slam, shot, hurt, defeated |
+| Boss sounds | `.wav` | Three warnings (dash, shots, slam), dash, slam, shot, hurt, defeated |
 | Other sounds | `.wav` | Door opens, light grows (Room 4), painting wipe, continue, button move, button press |
 | `jingle-win` | `.wav` | The Ending opens with the finished painting |
 | `jingle-lose` | `.wav`, under 1 s | The painter reaches 0 HP |

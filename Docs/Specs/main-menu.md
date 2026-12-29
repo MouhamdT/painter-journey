@@ -65,7 +65,7 @@ The game opens on a main menu with the title, an empty grey painting as a teaser
 Read first: `CLAUDE.md`, all specs in `Docs/Specs/`, especially `Docs/Specs/painting-reveal.md` (the frame and panel look to reuse), and the current scenes and UI code (`Assets/_Game/Scenes/`, `Assets/_Game/Scripts/UI/`). Match their names and style.
 
 What to create or change:
-- `Assets/_Game/Scenes/MainMenu.unity` with the camera (dark background), the small painting as SpriteRenderers with the placeholder square, and a uGUI Canvas (Screen Space Overlay, Canvas Scaler with screen size, reference 1920 × 1080) with TextMeshPro text and two uGUI Buttons.
+- `Assets/_Game/Scenes/MainMenu.unity` with the camera (dark background), the small painting as SpriteRenderers with the real pictures (backgrounds spec), and a uGUI Canvas (Screen Space Overlay, Canvas Scaler with screen size, reference 1920 × 1080) with TextMeshPro text and two uGUI Buttons.
 - An EventSystem with the Input System UI Input Module (not the old Standalone Input Module, because the old Input Manager is off). Set Start as the first selected object. Use the Button's colour tint (or a small script) so the selected and hovered states are yellow #F2D27A.
 - `Assets/_Game/Scripts/UI/MainMenu.cs` (namespace `PainterJourney.UI`) with methods for Start (`SceneManager.LoadScene("Room01")`) and Quit (`Application.Quit()`, plus `EditorApplication.isPlaying = false` inside `#if UNITY_EDITOR`), hooked to the buttons' OnClick in the Inspector.
 - The build list: MainMenu at the top, then Room01, Room02, Room03, Room04, BossRoom, PaintingReveal, Ending.

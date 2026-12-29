@@ -1657,3 +1657,34 @@ I checked the two clouds myself, and they look better. The review ran all eight 
 The AI compared the length of each planned sound with the real times in the configs. It found that the two paint pots of a room always shoot at the same moment, so that sound plays only once. It read the prices page of Stable Audio: the free plan has a commercial licence and about 12 tracks a month.
 
 **Time spent:** About 35 minutes
+
+
+## 2026-12-29 · Session 50 · The 30 sound files (HA04)
+
+**Goal:** Build task 1 of the sound plan: all sound effects and both jingles as files, and the two small leftovers of the backgrounds review.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Approve the spec and the plan. Make the 30 sounds after my commit, then stop so I can listen to them.
+
+**What the AI produced:**
+* `ArtSource/sounds.py`, a script that makes every sound from a few numbers, and the 30 `.wav` files with the import settings of the style guide.
+* A page outside the project with a play button for each sound.
+* A better check for cut clouds. It now also reads the five cut parts of the painting.
+
+**Accepted:**
+* All 30 sounds as they are.
+
+**Changed (and why):**
+* Several boss sounds, above all the warning before the slam. Most of their sound was so deep that laptop speakers hardly play it.
+* The import setting that makes mono files louder is off, so Unity keeps the loudness of the script.
+* The specs of the menu and the Ending no longer mention the placeholder square.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I listened to the sounds on the page, and all of them are fine. The AI measured all 30 files: the length against the spec, the loudness, clicks at the start and the end, and how deep they are. Unity has all of them as mono, Decompress On Load and ADPCM. The new cloud check finds the old cut parts, and all 76 background checks pass. The AI can't hear, so it couldn't judge how the sounds sound.
+
+**Time spent:** About 30 minutes
