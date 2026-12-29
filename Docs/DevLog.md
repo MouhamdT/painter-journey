@@ -1620,9 +1620,40 @@ I ran the game myself before the commit and checked that it works. The AI ran al
 * The sizes of the painting in the art guide and one line about the camera in the player movement spec. Both were old.
 
 **Rejected (and why):**
-* Nothing. On a screen that isn't 16:9, Rooms 2 to 4 and the boss room show black bars at the top and bottom. The whole room stays visible, so this was left as it is.
+* Nothing. On a screen that isn't 16:9, Rooms 2 to 4 and the boss room show black bars at the top and bottom, or at the sides on a wider screen. The whole room stays visible, so this was left as it is.
 
 **How I verified it:**
 I checked the two clouds myself, and they look better. The review ran all eight checks files, and all 358 checks passed. After the fix the AI ran the background checks, the whole game from the menu to the Ending, the check for a double Enter and the boss again. All 169 passed, with no errors in the Console. It also looked at pictures of the painting screen after Rooms 3 and 4 from the running game. Nobody has tested a real build yet.
 
 **Time spent:** About 40 minutes
+
+
+## 2026-12-29 · Session 49 · Second review, merge and the plan for the sound (HA04)
+
+**Goal:** Finish the backgrounds with a short review of the last fix and the pull request, then plan sound and music.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app). The review ran in a fresh subagent.
+
+**Key prompts (summarised):**
+* Review only the last commit and write the pull request text if it is clean.
+* Plan sound and music: ask me the design questions first, then write the spec and the plan. Build nothing yet.
+
+**What the AI produced:**
+* A review of the two moved clouds with no "must fix" and three small notes. One is corrected in Session 48. The other two are in task 1 of the new plan.
+* The title and the description of pull request 9. I merged it.
+* `Docs/Specs/sound.md` and `Docs/Plans/sound.md`: one music track, 28 sound effects and two jingles, in six tasks.
+
+**Accepted:**
+* My five decisions: one track with three moods, soft and dark retro sounds, a different warning for each attack of the boss, music that goes quiet for a jingle and then carries on, and no volume setting in HA04.
+
+**Changed (and why):**
+* The asset list had one warning sound for the boss. The spec has three, so I can hear which attack comes.
+* The promise in the HLD of faster music in fights. With one track, the music is only faster in the boss room.
+
+**Rejected (and why):**
+* A second music track, realistic sounds, a rattle before each shot of a paint pot and a mute key. They cost more work or free tries than they give, or they aren't needed for HA04.
+
+**How I verified it:**
+The AI compared the length of each planned sound with the real times in the configs. It found that the two paint pots of a room always shoot at the same moment, so that sound plays only once. It read the prices page of Stable Audio: the free plan has a commercial licence and about 12 tracks a month.
+
+**Time spent:** About 35 minutes
