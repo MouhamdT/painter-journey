@@ -1471,3 +1471,31 @@ I compared the pictures for each question and chose. The AI looked up which olde
 I tested everything myself before the commit. The AI ran the 13 new checks and the older ones for the whole game, Room 2, Room 3 and the characters. All passed, with no errors in the Console. Every hit box and every config is the same as before. One check of Room 4 fails for now, because it compares its brightness with the old plain wall of Room 3. Task 2 changes that check together with Room 4.
 
 **Time spent:** About 20 minutes
+
+
+## 2026-12-29 · Session 44 · Background in Room 4 (HA04)
+
+**Goal:** Build task 2 of the backgrounds plan: the cellar in the dark Room 4.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build task 2 after my commit, then stop: the cellar picture and the light lines in the dark.
+
+**What the AI produced:**
+* The picture `bg-room04` on the back wall. It is dark like the rest of the room and appears in the painter's light.
+* A light line on top of the floor and the three ledges.
+
+**Accepted:**
+* The task as planned.
+
+**Changed (and why):**
+* Three checks of Room 4 and their criteria in the spec. The wall is a picture now, so they compare it with the picture's own colours and look for the light lines, not for the old plain grey.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I checked Room 4 myself before the commit. The AI ran all checks of Room 4, the new background checks, the characters and the whole game from the menu to the Ending. All 181 passed, with no errors in the Console. Every hit box and every config is the same as before. It also looked at pictures from the running game, in the dark and lit.
+
+**Time spent:** About 15 minutes

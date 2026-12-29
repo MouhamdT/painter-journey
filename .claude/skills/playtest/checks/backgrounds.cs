@@ -75,8 +75,16 @@ IEnumerator Room(string scene, string file, float side, float low, float high, f
     yield return null;
     yield return Until(() => Scene() == scene, 5f);
     yield return Frames(3);
+    if (scene == "Room04")
+    {
+        // The last dead enemy lights up the whole room. How it looks in the dark is checked in room-04.
+        foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
+            foreach (var target in root.GetComponentsInChildren<Health>())
+                if (!target.GetComponent<PlayerController>()) target.TakeDamage(99);
+        yield return Wait(1f);
+    }
 
-    var background = Named<SpriteRenderer>("Background");
+    var background = Named<SpriteRenderer>(scene == "Room04" ? "BackWall" : "Background");
     var b = background.bounds;
     bool fits = Near(b.min.x, -side, 0.001f) && Near(b.max.x, side, 0.001f) && Near(b.min.y, low, 0.001f) && Near(b.max.y, high, 0.001f);
     bool behind = true;
@@ -153,4 +161,6 @@ IEnumerator Run()
         yield return null;
     }
     Check("C2: the lines move with the two platforms", worst < 0.001f && moved > 2f, $"moved {moved:F2}, biggest distance {worst:F4}");
+
+    yield return Room("Room04", "bg-room04", 11f, -4f, 7.5f, 4f, 1, 4);
 }
