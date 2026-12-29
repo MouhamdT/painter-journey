@@ -224,6 +224,56 @@ IEnumerator Screens()
     }
 }
 
+// C2 and C13 in the boss room: the hall, and the painting that gets its color back.
+IEnumerator Hall()
+{
+    yield return Room("BossRoom", "bg-hall", 11f, -4f, 7.5f, 6.1f, 1, 1);
+    var painting = Named<SpriteRenderer>("Painting");
+    var frame = Named<SpriteRenderer>("Frame");
+    var hall = Named<SpriteRenderer>("Background");
+    var p = painting.bounds;
+    var f = frame.bounds;
+    Check("C13: the painting hangs in its frame at (0, 2), twice as big as on the menu", Near(p.size.x, 11.875f, 0.001f) && Near(p.size.y, 7.125f, 0.001f) && Near(f.size.x, 12.875f, 0.001f) && Near(f.size.y, 8.125f, 0.001f)
+        && Vector2.Distance(p.center, new Vector2(0f, 2f)) < 0.001f && Vector2.Distance(f.center, p.center) < 0.001f && frame.sprite.name == "painting-frame", $"{p.size.x:F2} x {p.size.y:F2}, with the frame {f.size.x:F2} x {f.size.y:F2}");
+
+    // The Grey, its brush and the player stand in front of some places, so look only above them.
+    var boss = Comp<Boss>().GetComponent<Health>();
+    foreach (int hp in new[] { 12, 6, 0 })
+    {
+        if (boss.Current > hp) { yield return Wait(0.65f); boss.TakeDamage(boss.Current - hp); yield return Frames(2); }
+        var photo = Photo();
+        float above = 1.5f;
+        int grey = WrongPixels(photo, painting, "painting-grey", 1, (x, y) => y < above || UnderCorner(p, x, y), out int looked);
+        int color = WrongPixels(photo, painting, "painting", 1, (x, y) => y < above || UnderCorner(p, x, y), out int _);
+        int around = WrongPixels(photo, frame, "painting-frame", 1, (x, y) => y < above, out int inFrame);
+        int wall = WrongPixels(photo, hall, "bg-hall", 1, (x, y) => y < above || (x > f.min.x && x < f.max.x && y < f.max.y), out int inHall);
+        // Halfway, a color must lie in the middle between the two pictures: the sky.
+        Color sky = At(photo, -1f, 4.8f), middle = new Color32((0x3A + 0x7E) / 2, (0x3A + 0xC8) / 2, (0x3A + 0xE3) / 2, 255);
+        Object.Destroy(photo);
+        bool good = hp == 12 ? grey == 0 : hp == 0 ? color == 0 : Is(sky, middle) && grey > looked / 2 && color > looked / 2;
+        Check($"C13: at {hp} HP the painting {(hp == 12 ? "is completely grey" : hp == 0 ? "has all of its color" : "has half of its color")}, and the hall and the frame are grey", good && looked > 10000 && around == 0 && inFrame > 1000 && wall == 0 && inHall > 40000, $"{grey} not grey, {color} not in color of {looked}, sky {Hex(sky)}, frame {around} of {inFrame} and hall {wall} of {inHall} wrong");
+    }
+
+    // C14: the player dies, and the painting is grey again
+    yield return Open("BossRoom");
+    boss = Comp<Boss>().GetComponent<Health>();
+    boss.TakeDamage(6);
+    yield return Frames(2);
+    var before = Photo();
+    Color half = At(before, -1f, 4.8f);
+    Object.Destroy(before);
+    var old = Comp<PlayerController>();
+    old.GetComponent<Health>().TakeDamage(99);
+    float died = Time.time;
+    yield return Until(() => !old, 3f);
+    float took = Time.time - died;
+    yield return Frames(3);
+    var again = Photo();
+    int left = WrongPixels(again, Named<SpriteRenderer>("Painting"), "painting-grey", 1, (x, y) => y < 1.5f || UnderCorner(p, x, y), out int all);
+    Object.Destroy(again);
+    Check("C14: when the player dies, BossRoom restarts after 1 s with a grey painting", Near(took, 1f, 0.1f) && left == 0 && all > 10000 && !Is(half, new Color32(0x3A, 0x3A, 0x3A, 255)), $"{took:F2} s, sky {Hex(half)} before, {left} of {all} not grey after");
+}
+
 IEnumerator Run()
 {
     yield return Room("Room01", "bg-room01", 8f, -4f, 4f, 0f, 3, 2);
@@ -271,5 +321,6 @@ IEnumerator Run()
 
     yield return Room("Room04", "bg-room04", 11f, -4f, 7.5f, 4f, 1, 4);
 
+    yield return Hall();
     yield return Screens();
 }

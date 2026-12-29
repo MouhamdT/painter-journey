@@ -1531,3 +1531,35 @@ I checked Room 4 myself before the commit. The AI ran all checks of Room 4, the 
 I checked the change of the cloud myself before the commit, and it looks better. The AI ran the background checks, the whole game from the menu to the Ending and the check for a double Enter. All 111 passed, with no errors in the Console. After the change of the cloud it ran the background checks and the whole game again. Every hit box and every config is the same as before. It also looked at pictures of the three screens from the running game.
 
 **Time spent:** About 35 minutes
+
+
+## 2026-12-29 · Session 46 · The great hall and the painting in the boss room (HA04)
+
+**Goal:** Build task 4 of the backgrounds plan: the boss room.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build task 4 after my commit, then stop: the great hall, the grey painting, and the colour that returns with every hit.
+* Make the curtains darker and simpler, so the Grey is easier to see.
+
+**What the AI produced:**
+* The great hall in the boss room, with the painting in its grey frame between the curtains. The old landscape made of squares is gone.
+* A small shader that mixes the grey and the coloured painting. `ColorReturn.cs` tells it how much colour is back. Before, it changed the colours of the squares.
+* A light line on the floor.
+
+**Accepted:**
+* The task as planned.
+
+**Changed (and why):**
+* The two places where the boss check measures the colour, because the painting is smaller than the old landscape. The spec of the boss now describes the hall and the painting.
+* The first version of the shader had an error. One file with Unity's colour functions was missing.
+* The curtains. They were as dark grey as the Grey's cloak. Now they are near black like the wall, with only a few thin lines, and the Grey stands out.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I checked the darker curtains myself before the commit, and they look better. The AI ran the background checks, the boss, the characters and the whole game from the menu to the Ending. All 240 passed, with no errors in the Console. After the change of the curtains it ran them again. The first time the game got no keys for a while, so some boss and character checks failed. In the next runs all of them passed. At 6 of 12 HP the painting has exactly half of its colour. Every hit box and every config is the same as before. It also looked at pictures of the fight at 12, 6 and 0 HP.
+
+**Time spent:** About 30 minutes

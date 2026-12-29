@@ -2,7 +2,7 @@
 
 ## Goal
 
-The Grey is the last fight. It is a tall figure under an old dust sheet, with one eye in the dark hood and a huge worn brush. It took the color out of the world. It waits in a room where the painting itself is the back wall: the house, the tree and the pond, all in grey. Every hit brings a part of the color back, so the wall shows how the fight is going. The boss has three attacks. Each one starts with its own warning and can be dodged with the moves the player already has. Beating it paints the last part, and the Ending shows the finished painting (the win condition in Docs/HLD.md).
+The Grey is the last fight. It is a tall figure under an old dust sheet, with one eye in the dark hood and a huge worn brush. It took the color out of the world. It waits in the great hall, where the painting hangs between the curtains, all in grey. Every hit brings a part of the color back, so the painting shows how the fight is going. The boss has three attacks. Each one starts with its own warning and can be dodged with the moves the player already has. Beating it paints the last part, and the Ending shows the finished painting (the win condition in Docs/HLD.md).
 
 ## Decisions
 
@@ -43,10 +43,10 @@ The Grey is the last fight. It is a tall figure under an old dust sheet, with on
 | What hurts | Only the dash, the falling half of the slam, the shots and the splashes. One dash or slam costs 1 HP at most, and so do the shots at close range. Touching the boss at any other time is harmless |
 | Rest | After each attack it stands still with an empty hood. This is the best time to hit it, but a hit counts at any time when it isn't blinking |
 | Angry | From 6 HP down the rests are shorter. The warnings never change |
-| HP of the boss | No bar. The color of the back wall shows it |
-| The color comes back | The back wall shows sky, grass, the house, the tree and the pond in grey. Each hit brings back 1/12 of the color. At 0 HP everything is in full color |
+| HP of the boss | No bar. The color of the painting shows it |
+| The color comes back | The whole painting hangs on the back wall in grey. Each hit brings back 1/12 of its color. At 0 HP it is in full color. The hall and the frame stay grey (backgrounds spec) |
 | The boss dies | It disappears, its shots disappear with it, and the door opens after 0.5 s, as in the other rooms |
-| The player dies | BossRoom restarts after 1 s, with 3 HP, 12 HP for the boss and a grey wall |
+| The player dies | BossRoom restarts after 1 s, with 3 HP, 12 HP for the boss and a grey painting |
 | Order of screens | ... → Room04 → painting (part 4) → BossRoom → painting (part 5) → Ending |
 | Painting, part 5 | Sky and grass as in the other parts, and the painter with a red beret at an easel |
 | Ending | All 5 parts in color, "5 of 5 parts painted", and the title "The painting is finished" instead of "The journey continues…" |
@@ -64,7 +64,7 @@ How the player can avoid each attack, worked out from the config values and meas
 
 To start here quickly, open `Assets/_Game/Scenes/BossRoom.unity` and press Play.
 
-1. When I open BossRoom and press Play, I see the player on the left, the Grey under its dust sheet at x = 5, a grey landscape on the back wall, a closed door at the bottom right and 3 HP pips.
+1. When I open BossRoom and press Play, I see the player on the left, the Grey under its dust sheet at x = 5, the grey painting on the back wall of the hall, a closed door at the bottom right and 3 HP pips.
 2. When I wait 1.5 s, the boss leans back with a yellow eye for 0.6 s and then dashes toward me at 14 units per second.
 3. With the player standing still, when I jump just before the boss arrives, it passes under me, and I keep 3 HP. When I don't jump, I lose exactly 1 HP.
 4. When the dash is over, the boss stands 3 units behind me, or at the wall, and rests for 1.2 s with an empty hood.
@@ -74,7 +74,7 @@ To start here quickly, open `Assets/_Game/Scenes/BossRoom.unity` and press Play.
 8. When the slam hits me, I lose exactly 1 HP, and no splash appears.
 9. When I touch the boss while it rests or warns, I lose no HP.
 10. When I hit the boss, it blinks cream 2 times in 0.6 s and loses 1 HP. When I hit it again while it blinks, it loses nothing.
-11. After each hit, the back wall has a little more color: nothing at 12 HP, half at 6 HP, everything at 0 HP.
+11. After each hit, the painting has a little more color: nothing at 12 HP, half at 6 HP, everything at 0 HP.
 12. When the boss has 6 HP or less, it rests for 0.8 s instead of 1.2 s. Its warnings take as long as before.
 13. When the boss dies, it and its shots disappear, and the door opens 0.5 s later.
 14. When I die, BossRoom restarts after about 1 s with everything as at the start.
@@ -103,8 +103,8 @@ To start here quickly, open `Assets/_Game/Scenes/BossRoom.unity` and press Play.
 ## Examples
 
 - Before: 3 HP, the boss leans back 8 units away. I do: wait, then press W when it starts. After: it passes under me and rests 3 units behind me. I turn and hit it twice.
-- Before: the boss has 7 HP, and the wall is almost half in color. I do: hit it once. After: the house, the tree and the pond are half in color, and the boss rests less from now on.
-- Before: the boss has 1 HP. I do: hit it. After: the whole landscape is in color, the boss is gone, and the door opens.
+- Before: the boss has 7 HP, and the painting is almost half in color. I do: hit it once. After: the painting is half in color, and the boss rests less from now on.
+- Before: the boss has 1 HP. I do: hit it. After: the whole painting is in color, the boss is gone, and the door opens.
 
 ## Out of scope
 
