@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25000cec751ab423c89f615c9459648d, type: 3}
+  m_Name: SoundConfig
+  m_EditorClassIdentifier: Assembly-CSharp::PainterJourney.Core.SoundConfig
+  sameSoundGap: 0.05
+  landMinAirTime: 0.1
+  sounds:
+  - sound: 0
+    clip: {fileID: 8300000, guid: 3c423c2c148324f1f9f844e2b7f037cc, type: 3}
+    volume: 0.25
+    randomPitch: 0.08
+  - sound: 1
+    clip: {fileID: 8300000, guid: 0fc95bc24540645a4b93865043f737fa, type: 3}
+    volume: 0.4
+    randomPitch: 0.08
+  - sound: 2
+    clip: {fileID: 8300000, guid: 688b42d306f114c528f9c85bde716f8e, type: 3}
+    volume: 0.35
+    randomPitch: 0.08
+  - sound: 3
+    clip: {fileID: 8300000, guid: ba9c3a588e1784ba6be1dcbaee1f1186, type: 3}
+    volume: 0.4
+    randomPitch: 0.08
+  - sound: 4
+    clip: {fileID: 8300000, guid: 729126e2908554470a0b12e3d3fbd191, type: 3}
+    volume: 0.7
+    randomPitch: 0.08
+  - sound: 5
+    clip: {fileID: 8300000, guid: dd1ed501def594d22a72768813e6655f, type: 3}
+    volume: 0.6
+    randomPitch: 0.08
+  - sound: 6
+    clip: {fileID: 8300000, guid: c78afbf1fe68e4e9eb8cfc1ab858a5ae, type: 3}
+    volume: 0.8
+    randomPitch: 0
+  - sound: 7
+    clip: {fileID: 8300000, guid: b54f0532861dd4bb28d3d8ba67bf625b, type: 3}
+    volume: 0.7
+    randomPitch: 0
+  - sound: 8
+    clip: {fileID: 8300000, guid: fe75d7ffc844e403e96b4c7e30da463a, type: 3}
+    volume: 0.6
+    randomPitch: 0
+  - sound: 9
+    clip: {fileID: 8300000, guid: f2512184984224f5584d41e7543080ea, type: 3}
+    volume: 0.5
+    randomPitch: 0
+  - sound: 10
+    clip: {fileID: 8300000, guid: 46cb475f06c124346945b24bda7297b3, type: 3}
+    volume: 0.7
+    randomPitch: 0
+  - sound: 11
+    clip: {fileID: 8300000, guid: eff037edd33064e9a8f5f7ada6c4fdb3, type: 3}
+    volume: 0.5
+    randomPitch: 0.08
+  - sound: 12
+    clip: {fileID: 8300000, guid: 3be7a70c2b2ab4d8f9a172f2ab526943, type: 3}
+    volume: 0.7
+    randomPitch: 0
+  - sound: 13
+    clip: {fileID: 8300000, guid: cfb768dfa7ace4b13beaa62e1b89ecd1, type: 3}
+    volume: 0.35
+    randomPitch: 0.08
+  - sound: 14
+    clip: {fileID: 8300000, guid: 401eb1de425874b41b9f68e1dcffe8d4, type: 3}
+    volume: 0.8
+    randomPitch: 0
+  - sound: 15
+    clip: {fileID: 8300000, guid: 56097e8d116814a26859265659c5562b, type: 3}
+    volume: 0.8
+    randomPitch: 0
+  - sound: 16
+    clip: {fileID: 8300000, guid: 6c9ed38e04ebe4810a265404a0373e63, type: 3}
+    volume: 0.8
+    randomPitch: 0
+  - sound: 17
+    clip: {fileID: 8300000, guid: fe794376e67b242f990a2fe78bc912ba, type: 3}
+    volume: 0.7
+    randomPitch: 0
+  - sound: 18
+    clip: {fileID: 8300000, guid: 2da82eccd9e1d41afaa75df969fb0377, type: 3}
+    volume: 0.55
+    randomPitch: 0.08
+  - sound: 19
+    clip: {fileID: 8300000, guid: 05ddc772813334e928ced9b801e8e169, type: 3}
+    volume: 0.9
+    randomPitch: 0
+  - sound: 20
+    clip: {fileID: 8300000, guid: 56aed7c9d27f945faa3a9305eb2dfa8d, type: 3}
+    volume: 0.7
+    randomPitch: 0
+  - sound: 21
+    clip: {fileID: 8300000, guid: 23c52d20ce28f44e7b72309af253dc4d, type: 3}
+    volume: 0.9
+    randomPitch: 0
+  - sound: 22
+    clip: {fileID: 8300000, guid: bcbdbb7e679fe4637ad113f8f6b97e6c, type: 3}
+    volume: 0.6
+    randomPitch: 0
+  - sound: 23
+    clip: {fileID: 8300000, guid: 01580fcf565ba4edb8fb95b3be43e19b, type: 3}
+    volume: 0.45
+    randomPitch: 0
+  - sound: 24
+    clip: {fileID: 8300000, guid: 94bba834a1412459f92989591c12c1fa, type: 3}
+    volume: 0.5
+    randomPitch: 0
+  - sound: 25
+    clip: {fileID: 8300000, guid: 9991384c78d7b47309a2a36433bac673, type: 3}
+    volume: 0.5
+    randomPitch: 0
+  - sound: 26
+    clip: {fileID: 8300000, guid: 52a3935a9637f4b54b0147870e1deda9, type: 3}
+    volume: 0.3
+    randomPitch: 0
+  - sound: 27
+    clip: {fileID: 8300000, guid: ae0d158bbc365447c9373f26f05bd24e, type: 3}
+    volume: 0.5
+    randomPitch: 0
+  - sound: 28
+    clip: {fileID: 8300000, guid: f7bb6a28b98b74d928b3a0aa6d1cb088, type: 3}
+    volume: 0.8
+    randomPitch: 0
+  - sound: 29
+    clip: {fileID: 8300000, guid: bd0c5113f408d48f5b12d6cde4fe1ea7, type: 3}
+    volume: 0.8
+    randomPitch: 0

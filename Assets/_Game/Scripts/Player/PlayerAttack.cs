@@ -13,7 +13,7 @@ namespace PainterJourney.Player
     /// is swatted. The picture of the stroke is drawn as big as the box while the swing runs,
     /// mirrored to the side of the swing.
     /// A press during a running swing, or while the player is dead, is ignored.
-    /// All numbers come from PlayerConfig.
+    /// All numbers come from PlayerConfig, and the sound of the swing from SoundConfig.
     /// </summary>
     [RequireComponent(typeof(PlayerController))]
     [RequireComponent(typeof(BoxCollider2D))]
@@ -24,6 +24,7 @@ namespace PainterJourney.Player
         [SerializeField] private InputActionReference attackAction;
         [Tooltip("Child sprite with the picture of the stroke, drawn as big as the hit box during a swing. It is hidden the rest of the time.")]
         [SerializeField] private SpriteRenderer stroke;
+        [SerializeField] private SoundConfig sounds;
 
         private readonly List<Collider2D> overlaps = new List<Collider2D>();
         private readonly HashSet<Health> hitThisSwing = new HashSet<Health>();
@@ -90,6 +91,7 @@ namespace PainterJourney.Player
             hitThisSwing.Clear();
 
             ShowStroke();
+            sounds.Play(Sound.BrushSwing);
 
             // A target that is already inside the box is hit on the first frame of the swing.
             HitTargetsInBox();

@@ -1688,3 +1688,33 @@ The AI compared the length of each planned sound with the real times in the conf
 I listened to the sounds on the page, and all of them are fine. The AI measured all 30 files: the length against the spec, the loudness, clicks at the start and the end, and how deep they are. Unity has all of them as mono, Decompress On Load and ADPCM. The new cloud check finds the old cut parts, and all 76 background checks pass. The AI can't hear, so it couldn't judge how the sounds sound.
 
 **Time spent:** About 30 minutes
+
+
+## 2026-12-29 · Session 51 · The sound player and the painter's sounds (HA04)
+
+**Goal:** Build task 2 of the sound plan: the part of the game that plays all sounds, and the first sounds in the game.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* All 30 sounds are fine. Go on with the next task after my commit.
+
+**What the AI produced:**
+* `SoundConfig` with the file, volume and random pitch of all 30 sounds, and `SoundPlayer`, which plays them and stays while scenes load. The prefab `Sound` is in all 8 scenes.
+* The painter's sounds: footsteps, jump, landing, brush swing, hurt, fall and the lose jingle.
+* 19 new sound checks for Play Mode.
+
+**Accepted:**
+* One footstep at each bob of the picture, so the sound and the picture fit together.
+
+**Changed (and why):**
+* Saving the scenes also stored a wrong camera view in Rooms 2 to 4 and the boss room. The AI saw it in the diff and put it back.
+* Two mistakes in the new checks: one filled the Console with warnings, and one listened for only 6 milliseconds and reported silence.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I played the game and listened, and the sounds are fine. The AI ran the 19 sound checks and the older checks for the characters, Room 2 and the core loop: 188 of 188 pass, and the Console is clean. All hit boxes and the older configs are the same as before. The AI can't hear the game.
+
+**Time spent:** About 45 minutes
