@@ -15,9 +15,9 @@ There are no new gameplay numbers, so no config changes. The painting's timing s
 | Boss room | `bg-hall` on the wall. The painting hangs in its frame between the curtains. The old landscape made of squares goes away |
 | Menu, painting screen, Ending | `bg-studio` fills the whole screen |
 | Room 4 | `bg-room04` replaces the plain `BackWall` and reacts to the light like it. The darkness and the light keep their numbers |
-| Light line | A mid grey line (#77767D), 4 art pixels high (0.125 units), on top of every floor and platform, only inside the room. It has no hit box. It moves with the platforms in Room 3. The real platform pictures replace it later |
+| Light line | A mid grey edge (#77767D), 4 art pixels high (0.125 units), on top of every floor and platform. Since the tiles-and-ui spec it is part of their pictures, so it moves with the platforms in Room 3 |
 | Behind the rooms | The camera colour is near black (#1B1A1F) in every scene, so the gap in Room 2 is a dark hole |
-| Camera of Room 1 | Size 5.625 instead of 5, so one art pixel is exactly 3 × 3 screen pixels at 1920 × 1080. Everything looks about 11 % smaller. The walls get 1 unit thicker on the outside, only as a picture |
+| Camera of Room 1 | Size 5.625 instead of 5, so one art pixel is exactly 3 × 3 screen pixels at 1920 × 1080. Everything looks about 11 % smaller. Around the walls it is near black (tiles-and-ui spec) |
 | Cameras of the menu, painting screen and Ending | Size 5.625 instead of 5, for the same reason |
 | Rooms 2 to 4 and the boss room | They show the same part of the room as before. All art pixels are equally big (Pixel Perfect Camera, 768 × 432, Stretch Fill), and their edges are a little soft |
 | The painting | One picture of 190 × 114 pixels. Its five parts are 38 pixels wide each and touch each other, without lines between them |
@@ -41,7 +41,7 @@ Size and place of the painting. At 1920 × 1080 all its pixels are equally big, 
 1. When I press Play in Room01, Room02, Room03 and Room04 (after its last enemy is dead), I see the entrance hall, the gallery, the stairwell and the cellar. No plain grey wall is left behind the characters, and there is no gap between the picture and the floor, the walls or the ceiling.
 2. In every room and in the boss room, when I look at any floor or platform, it has a light line on top, 0.125 high. In Room03 the lines move with the two moving platforms.
 3. In Room02, when I look at the gap in the floor, it is near black.
-4. In Room01 at 1920 × 1080, the camera shows x −10 to 10 and y −5.625 to 5.625, and there are walls up to the edges of the screen.
+4. In Room01 at 1920 × 1080, the camera shows x −10 to 10 and y −5.625 to 5.625, and around the walls it is near black.
 5. In Room02, Room03, Room04 and BossRoom, the camera shows x −12 to 12 and y −5 to 8.5, as before, without a black border.
 6. When I run through Room02, the pixels of the painter all look equally big, and its outline doesn't flicker.
 7. When I press Play in Room04, the room is almost black. A place on the wall 2 units away from the painter has its full brightness, and one 8 units away is almost black. When the last enemy dies, I see the whole cellar.

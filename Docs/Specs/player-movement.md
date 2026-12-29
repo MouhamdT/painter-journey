@@ -26,7 +26,7 @@ These are the values from the interview. All the numbers in the first table live
 | Platform | x from 1 to 5 (4 wide), top at y = −1.5 (2.5 above the floor), 0.5 thick, so its underside is at y = −2 |
 | Player | 1 wide × 1.5 tall. Starts standing on the floor at x = −6 (centre y = −3.25), facing right |
 | Facing | The picture of the painter turns to the side it faces. It bobs while it runs on the ground (characters spec) |
-| Colors | The painter has its real picture since the characters spec. The wall behind the room has its picture and the floor and the platform have a light line on top since the backgrounds spec. The floor, walls, ceiling and platform are still flat placeholder greys |
+| Colors | The painter has its real picture since the characters spec. The wall behind the room has its picture since the backgrounds spec. The floor, walls, ceiling and platform are made of dark stones since the tiles-and-ui spec, and the floor and the platform have a bright edge on top |
 
 On a moving platform (room-03 spec), the platform's speed is added to the player's. The player keeps it in the air until it lands. On normal ground it is 0, so nothing below changes.
 

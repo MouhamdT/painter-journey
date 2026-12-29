@@ -10,8 +10,8 @@ When the palette, the lines, the view or the mood changes, raise the version her
 
 | Colour | Hex | Job |
 |---|---|---|
-| Near black | `#1B1A1F` | Darkness, and the outline of the painter |
-| Dark grey | `#3A3A3A` | Enemies and walls |
+| Near black | `#1B1A1F` | Darkness, the stones of walls and floors, and the outline of the painter |
+| Dark grey | `#3A3A3A` | Enemies, the back walls of the rooms, and the edges of the stones |
 | Mid grey | `#77767D` | Platforms, and the outline of the enemies |
 | Cream | `#F0DFB8` | Skin, canvas, text, the enemies' flash after a hit, and the Grey's eye before the slam |
 | Yellow | `#F2D27A` | Light, the open door, selected buttons, warnings |
@@ -329,8 +329,8 @@ What the first art step has to change in the game, found by comparing this guide
 **Characters and rooms**
 
 - **Characters, stroke and blobs:** done on 2026-12-27, see `Docs/Specs/characters.md`. The scale, the facing, the hit flash, the eyes in Room 4 and the Grey's eye and brush are finished.
-- **Scale:** floors, walls and platforms are still 1 × 1 squares stretched by their scale. With real sprites the scale becomes 1, the collider gets the old size, and they use Draw Mode Tiled. Two children undo their parent's scale today and change too: `ShooterRider` (Room 3) and `ClosedBlock` (the doors).
-- **Light line:** since 2026-12-29 every floor and platform has a child `LightLine`, a mid grey line 4 pixels high. It makes them visible on the dark walls. When the real floor and platform pictures come, they bring their own bright edge, and `LightLine` goes away. So do the four plain pieces under `OutsideWalls` in Room 1.
+- **Scale:** done on 2026-12-29 for floors, walls and platforms. Their pictures use Draw Mode Tiled at scale 1, with Mesh Type Full Rect, and the hit boxes kept their size. Unity changes the scale of an object when its picture type changes, so set the scale last. `ClosedBlock` (the doors) still undoes its parent's scale.
+- **Light line:** done on 2026-12-29. The bright edge is part of `floor`, `platform` and `platform-moving`. The old objects `LightLine` and `OutsideWalls` are gone.
 - **Room 4:** done on 2026-12-29. `bg-room04` is on `BackWall` and uses the lit material, so the darkness works on it.
 - **Old colours:** Unity multiplies a sprite by its colour, so that colour becomes white. The HUD and the buttons swap sprites instead of colours. The camera background becomes `#1B1A1F`, also so the gap in Room 2 is dark.
 

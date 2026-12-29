@@ -65,8 +65,8 @@ Color[] Seen(params Vector2[] places)
     Object.Destroy(target);
     return colors;
 }
-// The brightness of the plain wall in the picture (#3A3A3A) and of the floor (#4C4C4C).
-const float WallGrey = 58f / 255f, FloorGrey = 76f / 255f;
+// The brightness of the plain wall in the picture (#3A3A3A) and of the bright edge of the floor (#77767D).
+const float WallGrey = 58f / 255f, FloorGrey = 119f / 255f;
 bool Is(Color c, float r, float g, float b) => Near(c.r, r / 255f, 0.05f) && Near(c.g, g / 255f, 0.05f) && Near(c.b, b / 255f, 0.05f);
 
 IEnumerator JumpTo(Key side, System.Func<float> stopX)
@@ -139,7 +139,7 @@ IEnumerator Run()
     yield return Until(() => glow.enabled, 3f);
     float opened = Time.time - killed;
     yield return Frames(3);
-    var spots = new[] { new Vector2(-7.61f, -1.81f), new Vector2(8f, -2f), new Vector2(-4f, -4.5f), new Vector2(-3.75f, 2.79f) };
+    var spots = new[] { new Vector2(-7.61f, -1.81f), new Vector2(8f, -2f), new Vector2(-4f, -4.06f), new Vector2(-3.75f, 2.79f) };
     var lit = Seen(spots);
     Check("C5: the door opens 0.5 s after the last enemy, and the room has full brightness", Near(opened, 0.5f, 0.06f) && Near(room.intensity, 1f, 0.001f) && !lamp.enabled, $"{opened:F2} s, brightness {room.intensity:F2}, painter's light {lamp.enabled}");
     var real = new[] { WallGrey, WallGrey, FloorGrey, WallGrey };

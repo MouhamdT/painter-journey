@@ -18,7 +18,7 @@
 
 ### 1. Stones for walls, floors and platforms
 
-- **Files:** `ArtSource/tiles.py`, `checks/tiles-and-ui.cs`, `checks/backgrounds.cs`, ArtStyle.md, AssetLog.md, backgrounds.md
+- **Files:** `ArtSource/tiles.py`, `checks/tiles-and-ui.cs`, `checks/backgrounds.cs`, `checks/room-04.cs` (the colour of the floor), ArtStyle.md, AssetLog.md, backgrounds.md, player-movement.md
 - **Scene or asset changes:** `wall`, `floor`, `platform` and `platform-moving` in `Assets/_Game/Art/Tiles/`. In all five rooms: draw mode Tiled, scale 1, the old size for picture and hit box, walls in front of the floor. `LightLine` and `OutsideWalls` go away. The pot on the moving platform gets its normal scale
 - **Covers criteria:** 1, 2, 3, 4, 5, 6
 - **Check:** a list of all hit boxes before and after must be the same. The new checks compare the stones on the screen with the picture files, pixel by pixel. Then `backgrounds`, `room-02`, `room-03`, `room-04`, `characters`
@@ -50,7 +50,7 @@
 
 ## Risks
 
-- **An older checks file looks for the plain pieces that go away.** `backgrounds` looks for `LightLine` and for grey around Room 1. I change these checks together with their spec, and they then measure the bright edge in the picture. I change no tolerance and no time.
+- **An older checks file looks for the plain pieces that go away.** `backgrounds` looks for `LightLine` and for grey around Room 1. I change these checks together with their spec, and they then measure the bright edge in the picture. `room-04` compares the floor with the old plain grey, and now with its bright edge. I change no tolerance and no time.
 - **Thin lines between tiles.** Rooms 2 to 4 and the boss room don't show an art pixel as a whole number of screen pixels, so gaps could appear. The check compares the pixels on the screen. If it finds gaps, I show you before I go on.
 - **The hit boxes must not move.** Scale and size change on more than 40 objects. The list from before and after shows every difference.
 - **The boss room:** dark stones in front of a nearly black wall. Only their pattern shows where the wall begins. You judge that in Play Mode, and the grey stones are still there as plan B.

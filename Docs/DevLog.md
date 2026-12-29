@@ -1900,3 +1900,34 @@ I changed the sound output while the game was playing, and the music goes on. Th
 I chose the walls from mock-ups of the rooms. The AI read the real sizes of all texts, buttons and hit boxes from the scenes, and checked that the font has every character except "…".
 
 **Time spent:** About 20 minutes
+
+
+## 2026-12-29 · Session 58 · Stones for the rooms (HA04)
+
+**Goal:** Build task 1 of the tiles-and-ui plan: real pictures for all walls, floors, ceilings and platforms.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* I approve the spec and the plan. Build the stones, then stop.
+
+**What the AI produced:**
+* `ArtSource/tiles.py`, which draws four pictures in code: `wall`, `floor`, `platform` and `platform-moving`.
+* The stones on all 34 walls, floors, ceilings and platforms in the five rooms.
+* 17 new checks. They compare every pixel of the stones on the screen with the picture files.
+
+**Accepted:**
+* Only what the player can stand on has a bright edge. It is part of the picture now, so the extra lines are gone.
+
+**Changed (and why):**
+* Unity had changed the scale of the 12 platforms, so they were only half as high. The list of hit boxes from before and after showed it, and the AI set them back.
+* The ceilings are behind the walls now. In the corners it was a matter of chance which one was in front.
+* The older checks for the light line and for Room 1 look for the new pictures. With my OK, the Room 4 check compares the floor with its new colour.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I looked at the stones in the game, and they are fine. The AI compared all 62 hit boxes with the list from before: they are the same. All 17 new checks pass, and so do `backgrounds`, `room-02`, `room-03` and `room-04`. In `characters`, one check failed once by one frame and then passed twice in a row.
+
+**Time spent:** About 45 minutes

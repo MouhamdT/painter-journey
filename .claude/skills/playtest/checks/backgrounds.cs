@@ -2,7 +2,7 @@
 // Every expected number comes from the spec. The pictures are compared with their files.
 var midGrey = new Color32(0x77, 0x76, 0x7D, 0xFF);
 var nearBlack = new Color32(0x1B, 0x1A, 0x1F, 0xFF);
-var wallGrey = new Color32(0x4C, 0x4C, 0x4C, 0xFF);
+var darkGrey = new Color32(0x3A, 0x3A, 0x3A, 0xFF);
 
 bool Is(Color c, Color32 w) => Near(c.r, w.r / 255f, 0.03f) && Near(c.g, w.g / 255f, 0.03f) && Near(c.b, w.b / 255f, 0.03f);
 string Hex(Color c) => "#" + ColorUtility.ToHtmlStringRGB(c);
@@ -109,7 +109,7 @@ IEnumerator Room(string scene, string file, float side, float low, float high, f
     int wrong = WrongPixels(photo, background, file, pixelSize, (x, y) => y < freeFrom, out int looked);
     Check($"C1: {scene} shows the real colors of the picture", wrong == 0 && looked > 10000, $"{wrong} of {looked} art pixels are wrong");
 
-    // C2: a line on top of everything the player can stand on
+    // C2: a bright edge on top of everything the player can stand on
     int good = 0, all = 0;
     string bad = "";
     foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
@@ -117,15 +117,15 @@ IEnumerator Room(string scene, string file, float side, float low, float high, f
         {
             if (!IsGround(box.name) || box.isTrigger) continue;
             all++;
-            var line = box.transform.Find("LightLine");
-            var l = line ? line.GetComponent<SpriteRenderer>().bounds : default;
+            var l = box.GetComponent<SpriteRenderer>().bounds;
             var g = box.bounds;
             float from = Mathf.Max(g.min.x, -side), to = Mathf.Min(g.max.x, side);
-            bool ok = line && !line.GetComponent<Collider2D>() && Near(l.max.y, g.max.y, 0.001f) && Near(l.size.y, 0.125f, 0.001f) && Near(l.min.x, from, 0.001f) && Near(l.max.x, to, 0.001f)
-                && Is(At(photo, from + 0.05f, g.max.y - 0.06f), midGrey) && Is(At(photo, to - 0.05f, g.max.y - 0.06f), midGrey);
+            bool ok = Vector2.Distance(l.min, g.min) < 0.001f && Vector2.Distance(l.max, g.max) < 0.001f;
+            foreach (float x in new[] { from + 0.05f, to - 0.05f })
+                ok &= Is(At(photo, x, g.max.y - 0.03f), midGrey) && Is(At(photo, x, g.max.y - 0.09f), midGrey) && !Is(At(photo, x, g.max.y - 0.16f), midGrey);
             if (ok) good++; else bad += " " + box.name;
         }
-    Check($"C2: {scene} has a light line of 0.125 on every floor and platform", good == all && all == grounds, $"{good} of {all}{bad}");
+    Check($"C2: {scene} has a bright edge of 0.125 on every floor and platform", good == all && all == grounds, $"{good} of {all}{bad}");
     Object.Destroy(photo);
 }
 
@@ -383,11 +383,20 @@ IEnumerator EvenPixels()
             yield return Wait(1f);
         }
         var photo = Photo();
-        bool walls = true;
-        foreach (var place in new[] { new Vector2(-11.98f, 8.48f), new Vector2(11.98f, 8.48f), new Vector2(-11.98f, -4.98f), new Vector2(11.98f, -4.98f), new Vector2(0f, 8.48f), new Vector2(0f, -4.98f), new Vector2(-11.98f, 2f), new Vector2(11.98f, 2f) })
-            walls &= Is(At(photo, place.x, place.y), wallGrey);
+        // A border would hide the edges of the outermost stones, which are 1.5 art pixels from the end of the room.
+        const float In = 1.5f / 32f;
+        float[] stones = { 0f, 0f, 0f, 0f };
+        for (int i = 0; i < 100; i++)
+        {
+            float x = Mathf.Lerp(-11.9f, 11.9f, i / 99f), y = Mathf.Lerp(-4.9f, 8.4f, i / 99f);
+            if (Is(At(photo, -12f + In, y), darkGrey)) stones[0]++;
+            if (Is(At(photo, 12f - In, y), darkGrey)) stones[1]++;
+            if (Is(At(photo, x, -5f + In), darkGrey)) stones[2]++;
+            if (Is(At(photo, x, 8.5f - In), darkGrey)) stones[3]++;
+        }
+        bool walls = Mathf.Min(stones) > 60f;
         Object.Destroy(photo);
-        Check($"C5: {scene} shows x -12 to 12 and y -5 to 8.5, without a black border", Vector2.Distance(low, new Vector2(-12f, -5f)) < 0.001f && Vector2.Distance(high, new Vector2(12f, 8.5f)) < 0.001f && walls, $"{low.x:F3} to {high.x:F3} and {low.y:F3} to {high.y:F3}, walls {walls}");
+        Check($"C5: {scene} shows x -12 to 12 and y -5 to 8.5, without a black border", Vector2.Distance(low, new Vector2(-12f, -5f)) < 0.001f && Vector2.Distance(high, new Vector2(12f, 8.5f)) < 0.001f && walls, $"{low.x:F3} to {high.x:F3} and {low.y:F3} to {high.y:F3}, stones at {string.Join(", ", stones)} of 100 places");
         int wrong = NotEven(out int looked);
         Check($"C6: {scene}: all pixels are equally big", wrong == 0 && looked > 600000, $"{wrong} of {looked} screen pixels are wrong");
     }
@@ -429,14 +438,12 @@ IEnumerator Run()
     var cam = Comp<Camera>();
     float halfWide = cam.orthographicSize * 16f / 9f;
     var room1 = Photo();
-    bool walls = true;
+    bool dark = true;
     foreach (var place in new[] { new Vector2(-9.9f, 5.5f), new Vector2(9.9f, 5.5f), new Vector2(-9.9f, -5.5f), new Vector2(9.9f, -5.5f), new Vector2(0f, 5.5f), new Vector2(0f, -5.5f), new Vector2(9.5f, -3f), new Vector2(-9.5f, 0f), new Vector2(9.5f, 0f) })
-        walls &= Is(At(room1, place.x, place.y), wallGrey);
+        dark &= Is(At(room1, place.x, place.y), nearBlack);
     Object.Destroy(room1);
-    int outside = 0, colliders = 0;
-    foreach (var piece in Named<Transform>("OutsideWalls").GetComponentsInChildren<SpriteRenderer>()) { outside++; if (piece.GetComponent<Collider2D>()) colliders++; }
     Check("C4: Room01 shows x -10 to 10 and y -5.625 to 5.625", Near(halfWide, 10f, 0.001f) && Near(cam.orthographicSize, 5.625f, 0.001f) && Near(cam.transform.position.x, 0f, 0.001f) && Near(cam.transform.position.y, 0f, 0.001f), $"half {halfWide:F3} x {cam.orthographicSize:F3}");
-    Check("C4: there are walls up to the edges, and the new ones have no hit box", walls && outside == 4 && colliders == 0, $"walls {walls}, {outside} pieces, {colliders} hit boxes");
+    Check("C4: around the walls it is near black, without the old plain pieces", dark && !Named<Transform>("OutsideWalls"), $"near black {dark}");
 
     yield return Room("Room02", "bg-room02", 11f, -4f, 7.5f, 2.5f, 1, 5);
 
@@ -448,23 +455,24 @@ IEnumerator Run()
 
     yield return Room("Room03", "bg-room03", 11f, -4f, 7.5f, 5f, 1, 6);
 
-    // C2: the lines move with the platforms in Room 3
+    // C2: the bright edges move with the platforms in Room 3
     var one = Named<BoxCollider2D>("MovingPlatform1");
     var two = Named<BoxCollider2D>("MovingPlatform2");
-    float worst = 0f, moved = 0f, start = one.transform.position.x;
-    float end = Time.time + 2f;
-    while (Time.time < end)
+    float moved = 0f, start = one.transform.position.x;
+    int right = 0;
+    for (int i = 0; i < 4; i++)
     {
+        yield return Wait(0.5f);
+        var now = Photo();
         foreach (var box in new[] { one, two })
         {
-            var l = box.transform.Find("LightLine").GetComponent<SpriteRenderer>().bounds;
             var p = box.GetComponent<SpriteRenderer>().bounds;
-            worst = Mathf.Max(worst, Mathf.Abs(l.center.x - p.center.x), Mathf.Abs(l.max.y - p.max.y));
+            if (Is(At(now, p.min.x + 0.1f, p.max.y - 0.06f), midGrey) && Is(At(now, p.max.x - 0.1f, p.max.y - 0.06f), midGrey)) right++;
         }
+        Object.Destroy(now);
         moved = Mathf.Max(moved, Mathf.Abs(one.transform.position.x - start));
-        yield return null;
     }
-    Check("C2: the lines move with the two platforms", worst < 0.001f && moved > 2f, $"moved {moved:F2}, biggest distance {worst:F4}");
+    Check("C2: the bright edges move with the two platforms", right == 8 && moved > 2f, $"moved {moved:F2}, {right} of 8 right");
 
     yield return Room("Room04", "bg-room04", 11f, -4f, 7.5f, 4f, 1, 4);
 
