@@ -135,7 +135,7 @@ The other numbers are from Lesson 10 (December 2026). Check them in the tool fir
 | `painter-grey` | 32 × 48 px | The painter at 0 HP, without colour |
 | `brush-stroke` | 48 × 38 px | Player attack |
 | `blob`, `blob-boss` | 13 × 13 and 16 × 16 px | Paint pot, the Grey |
-| `splash`, `drip` | 16 × 16 px | Blobs, enemies |
+| `splash` | 16 × 16 px | Where a blob hits the room |
 | `eyes-duck`, `eye-pot` | 32 × 32 px, only the eye pixels of `duck` and `paint-pot` | Room 4, glowing in the dark |
 | `grey-brush`, `grey-eye` | 16 × 77 and 6 × 6 px. The eye is white in the file, and code gives it its colour | The Grey |
 | `painting-frame`, `painting-frame-gold` | 206 × 130 px, scaled with the painting | Menu, painting screen, Ending, boss room. The golden one only on the finished Ending |
@@ -329,8 +329,9 @@ What the first art step has to change in the game, found by comparing this guide
 **Characters and rooms**
 
 - **Characters, stroke and blobs:** done on 2026-12-27, see `Docs/Specs/characters.md`. The scale, the facing, the hit flash, the eyes in Room 4 and the Grey's eye and brush are finished.
-- **Scale:** done on 2026-12-29 for floors, walls and platforms. Their pictures use Draw Mode Tiled at scale 1, with Mesh Type Full Rect, and the hit boxes kept their size. Unity changes the scale of an object when its picture type changes, so set the scale last. `ClosedBlock` (the doors) still undoes its parent's scale.
+- **Scale:** done on 2026-12-29 for floors, walls, platforms and doors. The first three use Draw Mode Tiled at scale 1, with Mesh Type Full Rect, and the hit boxes kept their size. Unity changes the scale of an object when its picture type changes, so set the scale last.
 - **Light line:** done on 2026-12-29. The bright edge is part of `floor`, `platform` and `platform-moving`. The old objects `LightLine` and `OutsideWalls` are gone.
+- **Doors and splash:** done on 2026-12-29. `door-closed` is on `ClosedBlock` and `door-open` on `Door`, both exactly as big as their hit box. The splash uses the material `Glow` like the blobs, so it is also bright in Room 4. `drip` is off the list: falling orange-red drops would look like shots.
 - **Room 4:** done on 2026-12-29. `bg-room04` is on `BackWall` and uses the lit material, so the darkness works on it.
 - **Old colours:** Unity multiplies a sprite by its colour, so that colour becomes white. The HUD and the buttons swap sprites instead of colours. The camera background becomes `#1B1A1F`, also so the gap in Room 2 is dark.
 

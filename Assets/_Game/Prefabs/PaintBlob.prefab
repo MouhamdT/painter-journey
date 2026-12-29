@@ -180,3 +180,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PainterJourney.Enemies.PaintBlob
   sounds: {fileID: 11400000, guid: 505c10c3147c2453787df11938201e17, type: 2}
+  splash: {fileID: 8733875015333518679, guid: e35edd2ff60fb4e3ba0f56a0cca43244, type: 3}

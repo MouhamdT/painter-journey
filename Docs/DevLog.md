@@ -1931,3 +1931,34 @@ I chose the walls from mock-ups of the rooms. The AI read the real sizes of all 
 I looked at the stones in the game, and they are fine. The AI compared all 62 hit boxes with the list from before: they are the same. All 17 new checks pass, and so do `backgrounds`, `room-02`, `room-03` and `room-04`. In `characters`, one check failed once by one frame and then passed twice in a row.
 
 **Time spent:** About 45 minutes
+
+
+## 2026-12-29 · Session 59 · Doors and paint splash (HA04)
+
+**Goal:** Build task 2 of the tiles-and-ui plan: real pictures for the doors, and a splash where a paint blob hits the room.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build the doors and the paint splash, then stop.
+
+**What the AI produced:**
+* Three pictures in `ArtSource/tiles.py`: `door-closed`, `door-open` and `splash`.
+* The door pictures in all five rooms.
+* The prefab `PaintSplash` with a small script. `PaintBlob` creates it where it hits the floor, a wall, the ceiling or the door.
+* The field `splashTime` in `RoomConfig`, 0.2 seconds.
+* 32 new checks for the doors and the splash.
+
+**Accepted:**
+* The splash has no hit box, so it can never hurt the player.
+
+**Changed (and why):**
+* The doors aren't stretched any more. Their hit boxes have the real size now, 1 × 2.
+
+**Rejected (and why):**
+* The paint drip. Orange-red means danger in this game, and falling drops would look like shots.
+
+**How I verified it:**
+I looked at the doors and the splash in the game, and they are fine. The AI looked at photos of the doors and splashes from the running game. All 49 checks of this feature pass, and so do `core-loop`, `sound`, `boss` and `room-04`. All 62 hit boxes are the same as before.
+
+**Time spent:** About 20 minutes

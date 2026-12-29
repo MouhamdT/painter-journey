@@ -66,12 +66,12 @@ IEnumerator Open(string scene)
     yield return Frames(3);
 }
 
-// How many art pixels of the stones differ from the file. The tiles start at the bottom left.
+// How many art pixels of a picture differ from the file. The tiles start at the bottom left.
 // "size" is how many screen pixels an art pixel is wide: with 3, all 3 x 3 of them must match.
 string firstWrong = "";
-int WrongStones(Texture2D photo, SpriteRenderer drawn, int size, List<Bounds> inFront, out int looked)
+int WrongPixels(Texture2D photo, SpriteRenderer drawn, string file, int size, List<Bounds> inFront, out int looked)
 {
-    var real = File("Tiles/" + TileOf(drawn.name), out int width, out int height);
+    var real = File("Tiles/" + file, out int width, out int height);
     var seen = photo.GetPixels32();
     var cam = Comp<Camera>();
     float perUnit = 540f / cam.orthographicSize;
@@ -133,7 +133,7 @@ IEnumerator Stones(string scene, int size, int parts)
         foreach (var drawn in root.GetComponentsInChildren<SpriteRenderer>())
         {
             if (TileOf(drawn.name) != null) pieces.Add((drawn, drawn.GetComponent<BoxCollider2D>()));
-            else if (drawn.sprite.name == "Square" && drawn.name != "Door" && drawn.name != "ClosedBlock") plain++;
+            else if (drawn.sprite.name == "Square") plain++;
         }
     int good = 0;
     string bad = "";
@@ -167,7 +167,7 @@ IEnumerator Stones(string scene, int size, int parts)
         bool moves = drawn.name.StartsWith("Moving");
         if (!moves)
         {
-            int here = WrongStones(photo, drawn, size, inFront, out int seen);
+            int here = WrongPixels(photo, drawn, TileOf(drawn.name), size, inFront, out int seen);
             wrong += here;
             looked += seen;
             if (here > 0) bad += $" {drawn.name} {here}, last at {firstWrong}";
@@ -209,6 +209,184 @@ IEnumerator Rider()
     Check("C4: the pot rides along at its normal size", moved > 2f && worst < 0.001f && normal, $"moved {moved:F2}, distance off by {worst:F4}, normal size {normal}");
 }
 
+// --- Doors ---------------------------------------------------------------------------------
+List<T> All<T>() where T : Component
+{
+    var found = new List<T>();
+    foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects()) found.AddRange(root.GetComponentsInChildren<T>());
+    return found;
+}
+Rigidbody2D Painter() => Comp<PlayerController>().GetComponent<Rigidbody2D>();
+void KillAll() { foreach (var target in All<Health>()) if (!target.GetComponent<PlayerController>()) target.TakeDamage(99); }
+
+// A door picture is right when it is white, not stretched, and exactly as big as its hit box of 1 x 2.
+bool DoorPicture(SpriteRenderer drawn, string picture)
+{
+    var box = drawn.GetComponent<BoxCollider2D>().bounds;
+    return drawn.sprite.name == picture && drawn.color == Color.white && drawn.transform.lossyScale == Vector3.one
+        && Vector2.Distance(drawn.bounds.min, box.min) < 0.001f && Vector2.Distance(box.size, new Vector2(1f, 2f)) < 0.001f && Vector2.Distance(drawn.bounds.size, box.size) < 0.001f;
+}
+
+IEnumerator Doors(string scene, int size)
+{
+    yield return Open(scene);
+    var door = Comp<Door>().GetComponent<SpriteRenderer>();
+    var closed = Named<SpriteRenderer>("ClosedBlock");
+    var body = Painter();
+    Vector2 start = body.position, place = closed.transform.position;
+    bool picture = DoorPicture(closed, "door-closed");
+    body.position = place + new Vector2(-2f, -0.25f);
+    Hold(Key.D);
+    yield return Wait(0.4f);
+    float stopped = body.position.x;
+    ReleaseAll();
+    Check($"C7: in {scene} the closed door is 1 x 2 and I can't walk through it", picture && closed.gameObject.activeInHierarchy && !door.enabled && Near(stopped, place.x - 1f, 0.02f) && Scene() == scene, $"picture {closed.sprite.name}, right {picture}, stopped {place.x - stopped:F2} before its middle");
+    // In Room 4 the closed door stands in the dark, so its colours are only compared in the other rooms
+    int wrongClosed = 0;
+    body.position = start;
+    body.linearVelocity = Vector2.zero;
+    yield return Frames(3);
+    if (picture && scene != "Room04")
+    {
+        var before = Photo();
+        wrongClosed = WrongPixels(before, closed, "door-closed", size, new List<Bounds>(), out _);
+        Object.Destroy(before);
+    }
+    KillAll();
+    float killed = Time.time;
+    yield return Until(() => door.enabled, 3f);
+    float opened = Time.time - killed;
+    yield return Wait(0.2f);
+    bool light = DoorPicture(door, "door-open");
+    int wrongOpen = 0, looked = 0;
+    if (light)
+    {
+        var after = Photo();
+        wrongOpen = WrongPixels(after, door, "door-open", size, new List<Bounds>(), out looked);
+        Object.Destroy(after);
+    }
+    Check($"C8: in {scene} the open door takes its place 0.5 s after the last enemy", light && Near(opened, 0.5f, 0.06f) && !closed.gameObject.activeInHierarchy && (Vector2)door.transform.position == place, $"picture {door.sprite.name}, right {light}, after {opened:F2} s");
+    Check($"C7 and C8: in {scene} all pixels of both doors are right", picture && light && looked > 1500 && wrongClosed == 0 && wrongOpen == 0, $"closed {wrongClosed}, open {wrongOpen} of {looked} are wrong");
+    body.position = place + new Vector2(-2f, -0.25f);
+    Hold(Key.D);
+    yield return Until(() => Scene() == "PaintingReveal", 2f);
+    ReleaseAll();
+    Check($"C8: in {scene} touching the open door loads the painting", Scene() == "PaintingReveal", "scene " + Scene());
+}
+
+// --- Paint splash --------------------------------------------------------------------------
+List<SpriteRenderer> Splashes()
+{
+    var found = new List<SpriteRenderer>();
+    foreach (var drawn in All<SpriteRenderer>()) if (drawn.name.StartsWith("PaintSplash")) found.Add(drawn);
+    return found;
+}
+PaintBlob Shoot(string prefab, Vector2 from, Vector2 velocity)
+{
+    var blob = Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<PaintBlob>("Assets/_Game/Prefabs/" + prefab + ".prefab"), from, Quaternion.identity);
+    blob.Launch(velocity, prefab == "PaintBlob" ? 0.4f : 0.5f, 1);
+    return blob;
+}
+// Where a straight line meets the edge of the room.
+Vector2 EdgeOfRoom(Vector2 from, Vector2 direction)
+{
+    foreach (var hit in Physics2D.RaycastAll(from, direction, 30f)) if (hit.collider.GetComponent<RoomBounds>()) return hit.point;
+    return Vector2.positiveInfinity;
+}
+int mostSplashes;
+IEnumerator WatchSplashes(float seconds)
+{
+    mostSplashes = 0;
+    float end = Time.time + seconds;
+    while (Time.time < end) { mostSplashes = Mathf.Max(mostSplashes, Splashes().Count); yield return null; }
+}
+
+IEnumerator OneSplash(string where, string prefab, Vector2 from, Vector2 direction)
+{
+    Vector2 wanted = EdgeOfRoom(from, direction);
+    var material = Shoot(prefab, from, direction * 6f).GetComponent<SpriteRenderer>().sharedMaterial;
+    yield return Until(() => Splashes().Count > 0, 2f);
+    var seen = Splashes();
+    if (seen.Count == 0) { Check("C9: a splash " + where, false, "no splash"); yield break; }
+    float start = Time.time;
+    Vector2 at = seen[0].transform.position, big = seen[0].bounds.size;
+    bool right = seen.Count == 1 && seen[0].sprite.name == "splash" && seen[0].color == Color.white && seen[0].sharedMaterial == material && All<PaintBlob>().Count == 0;
+    yield return Until(() => Splashes().Count == 0, 2f);
+    float visible = Time.time - start;
+    Check("C9: a splash " + where, right && Vector2.Distance(at, wanted) < 0.02f && Vector2.Distance(big, new Vector2(0.5f, 0.5f)) < 0.001f && Near(visible, 0.2f, 0.03f), $"at ({at.x:F2}, {at.y:F2}), wanted ({wanted.x:F2}, {wanted.y:F2}), {big.x:F2} x {big.y:F2}, {visible:F2} s");
+}
+
+IEnumerator SplashChecks()
+{
+    yield return Open("Room01");
+    foreach (var target in All<Health>()) if (!target.GetComponent<PlayerController>()) target.gameObject.SetActive(false);
+    yield return OneSplash("on the floor", "PaintBlob", new Vector2(-3f, -2.5f), Vector2.down);
+    yield return OneSplash("on the left wall", "PaintBlob", new Vector2(-6f, 0f), Vector2.left);
+    yield return OneSplash("on the right wall, from the boss", "PaintBlobBoss", new Vector2(6f, 0f), Vector2.right);
+    yield return OneSplash("on the ceiling", "PaintBlob", new Vector2(-3f, 2.5f), Vector2.up);
+    yield return OneSplash("on the closed door", "PaintBlob", new Vector2(6f, -3f), Vector2.right);
+
+    Shoot("PaintBlob", new Vector2(-6f, 0f), Vector2.left * 6f);
+    Shoot("PaintBlob", new Vector2(-6f, 1.5f), Vector2.left * 6f);
+    yield return WatchSplashes(0.7f);
+    Check("Edge: two blobs on the same wall make two splashes", mostSplashes == 2, $"{mostSplashes} at once");
+
+    // C10 and C11
+    var body = Painter();
+    var hp = body.GetComponent<Health>();
+    body.position = new Vector2(-3f, -3.25f);
+    yield return Wait(0.2f);
+    Hold(Key.D); yield return Wait(0.05f); ReleaseAll();
+    yield return Wait(0.2f);
+    var flying = Shoot("PaintBlob", body.position + Vector2.right * 4f, Vector2.left * 6f);
+    yield return Until(() => flying.transform.position.x - body.position.x < 2.2f, 2f);
+    yield return Tap(Key.Space);
+    yield return WatchSplashes(0.5f);
+    Check("C10: no splash when I wash a blob away", !flying && mostSplashes == 0 && hp.Current == 3, $"blob gone {!flying}, {mostSplashes} splashes, HP {hp.Current}");
+    Shoot("PaintBlob", body.position + Vector2.up * 1.5f, Vector2.down * 6f);
+    yield return Until(() => All<PaintBlob>().Count > 0 && hp.Current == 2, 1f);
+    yield return WatchSplashes(0.5f);
+    Check("C10: no splash when a blob hits me", All<PaintBlob>().Count == 0 && mostSplashes == 0 && hp.Current == 2, $"{mostSplashes} splashes, HP {hp.Current}");
+    yield return Wait(1.5f);
+    Shoot("PaintBlob", new Vector2(-6f, -3.25f), Vector2.left * 6f);
+    yield return Until(() => Splashes().Count > 0, 2f);
+    bool there = Splashes().Count == 1;
+    if (there) body.position = Splashes()[0].transform.position + Vector3.right * 0.5f;
+    yield return Wait(0.1f);
+    bool touching = Splashes().Count == 1 && Splashes()[0].bounds.Intersects(body.GetComponent<Collider2D>().bounds) && !Splashes()[0].GetComponent<Collider2D>();
+    yield return Wait(0.3f);
+    Check("C11: touching a splash costs no HP", there && touching && hp.Current == 2, $"touched {touching}, HP {hp.Current}");
+
+    // The open door
+    yield return Open("Room01");
+    KillAll();
+    var door = Comp<Door>().GetComponent<SpriteRenderer>();
+    yield return Until(() => door.enabled, 3f);
+    yield return Until(() => All<PaintBlob>().Count == 0 && Splashes().Count == 0, 3f);
+    yield return OneSplash("on the open door", "PaintBlob", new Vector2(6f, -3f), Vector2.right);
+
+    // Edge: in the dark, far away from the light
+    yield return Open("Room04");
+    foreach (var target in All<Health>()) if (!target.GetComponent<PlayerController>()) target.gameObject.SetActive(false);
+    Shoot("PaintBlob", new Vector2(9f, 0.5f), Vector2.right * 6f);
+    yield return Until(() => Splashes().Count > 0, 2f);
+    Color inTheDark = Color.black;
+    if (Splashes().Count > 0)
+    {
+        var photo = Photo();
+        inTheDark = At(photo, Splashes()[0].transform.position.x - 0.015f, Splashes()[0].transform.position.y - 0.015f);
+        Object.Destroy(photo);
+    }
+    Check("Edge: in the dark Room04 a splash is as bright as the blob", Is(inTheDark, new Color32(0xE0, 0x60, 0x3A, 0xFF)), "colour #" + ColorUtility.ToHtmlStringRGB(inTheDark));
+
+    yield return Open("BossRoom");
+    yield return Until(() => All<PaintBlob>().Count > 0, 20f);
+    int blobs = All<PaintBlob>().Count;
+    KillAll();
+    yield return WatchSplashes(0.6f);
+    Check("C10: no splash when the boss dies and its blobs disappear", blobs > 0 && All<PaintBlob>().Count == 0 && mostSplashes == 0, $"{blobs} blobs before, {mostSplashes} splashes");
+}
+
 IEnumerator Run()
 {
     yield return Stones("Room01", 3, 5);
@@ -217,4 +395,10 @@ IEnumerator Run()
     yield return Stones("Room04", 1, 7);
     yield return Stones("BossRoom", 1, 4);
     yield return Rider();
+    yield return Doors("Room01", 3);
+    yield return Doors("Room02", 1);
+    yield return Doors("Room03", 1);
+    yield return Doors("Room04", 1);
+    yield return Doors("BossRoom", 1);
+    yield return SplashChecks();
 }

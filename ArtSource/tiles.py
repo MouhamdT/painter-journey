@@ -1,4 +1,4 @@
-"""Draws the walls, floors and platforms of The Painter's Journey.
+"""Draws the walls, floors, platforms, doors and the paint splash of The Painter's Journey.
 
     python3 ArtSource/tiles.py
 
@@ -16,6 +16,9 @@ PALETTE = {
     '#': (0x1B, 0x1A, 0x1F),  # near black
     'd': (0x3A, 0x3A, 0x3A),  # dark grey
     'm': (0x77, 0x76, 0x7D),  # mid grey
+    'c': (0xF0, 0xDF, 0xB8),  # cream
+    'Y': (0xF2, 0xD2, 0x7A),  # yellow
+    'O': (0xE0, 0x60, 0x3A),  # orange-red
 }
 CLEAR = '.'
 
@@ -94,12 +97,74 @@ def platform_moving():
     return art
 
 
+# Doors
+
+def door_frame():
+    """A light frame with a dark hole. Both doors stand in it, so only the inside changes."""
+    art = blank(32, 64, '#')
+    rect(art, 1, 1, 30, 63, 'm')
+    rect(art, 3, 3, 28, 63, '#')
+    return art
+
+
+def door_closed():
+    """Three old boards with two iron bands and a handle."""
+    art = door_frame()
+    for x in (5, 13, 21):
+        rect(art, x, 5, x + 5, 63, 'd')
+    for y in (13, 47):
+        rect(art, 5, y - 1, 26, y + 4, '#')
+        rect(art, 5, y, 26, y + 3, 'm')
+        for x in (7, 15, 23):
+            rect(art, x, y + 1, x + 1, y + 2, '#')
+    rect(art, 6, 30, 9, 36, 'm')
+    rect(art, 7, 32, 8, 35, '#')
+    return art
+
+
+def door_open():
+    """The same frame, full of light. The door is swung to the right, seen from its thin side."""
+    art = door_frame()
+    rect(art, 4, 4, 21, 63, 'Y')
+    rect(art, 8, 10, 17, 63, 'c')
+    rect(art, 24, 5, 26, 63, 'd')
+    for y in (13, 47):
+        rect(art, 24, y, 26, y + 3, 'm')
+    return art
+
+
+# Paint
+
+def splash():
+    """What a blob leaves for a moment where it hits the room."""
+    return from_text('''
+        ................
+        ...OO.......OO..
+        ...OO...O...OO..
+        ........O.......
+        .OO...OOOO..O...
+        .OOO.OOOOOOOO...
+        ..OOOOYYOOOO....
+        ...OOYYOOOOOO...
+        ...OOYOOOOOOOOO.
+        ..OOOOOOOOOOOOO.
+        .OOOOOOOOOOO....
+        .OO..OOOOOOO....
+        ......OO..OOO...
+        .OO...OO...OO.O.
+        .OO...........O.
+        ................''')
+
+
 # name: (function, folder, width, height, tiles sideways, tiles up and down)
 PICTURES = {
     'wall': (wall, 'Tiles', 32, 32, True, True),
     'floor': (floor, 'Tiles', 32, 32, True, False),
     'platform': (platform, 'Tiles', 32, 16, True, False),
     'platform-moving': (platform_moving, 'Tiles', 32, 16, True, False),
+    'door-closed': (door_closed, 'Tiles', 32, 64, False, False),
+    'door-open': (door_open, 'Tiles', 32, 64, False, False),
+    'splash': (splash, 'Sprites', 16, 16, False, False),
 }
 
 

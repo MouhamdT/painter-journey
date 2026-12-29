@@ -13,9 +13,9 @@ When both enemies in Room01 are dead, the room is clear: a door in the right wal
 | Element | Decision |
 |---|---|
 | Door position | In the right wall, standing on the floor: x 8 to 9, y −4 to −2 (1 wide × 2 tall). The right wall above it now runs from y = −2 to 5. The player (1.5 tall) fits through |
-| Closed door | A dark brown-grey block (#4A4038), solid like the wall. The player stops against it at x = 7.5 |
+| Closed door | Dark old boards with two iron bands in a mid grey frame (`door-closed`, tiles-and-ui spec), solid like the wall. The player stops against it at x = 7.5 |
 | Room clear | When every enemy in the room's list has died (the Chaser and the Shooter, in any order) |
-| Opening | 0.5 s after the last enemy dies, the closed door disappears (its sprite and solid collider turn off) and the doorway shows a warm yellow glow (#F2D27A) of the same size |
+| Opening | 0.5 s after the last enemy dies, the closed door disappears (its sprite and solid collider turn off) and the doorway shows the open door full of warm yellow light (`door-open`), of the same size |
 | Leaving | The moment the player touches the glowing doorway, the PaintingReveal scene loads |
 | Blobs | Blobs disappear at the doorway, closed or open (it counts as a room boundary), so they never fly out of the room |
 | PaintingReveal scene | This spec creates `Assets/_Game/Scenes/PaintingReveal.unity` as a placeholder: the camera and a plain dark background, with nothing else. The painting-reveal spec fills it in |
@@ -26,7 +26,7 @@ When both enemies in Room01 are dead, the room is clear: a door in the right wal
 
 To kill enemies quickly for a check, select the enemy in Play Mode and use "Take 1 damage" in the ⋮ menu of its Health component, or fight it normally.
 
-1. When I open Room01 and press Play, a dark brown-grey door 1 wide × 2 tall sits at the bottom of the right wall (x 8 to 9, y −4 to −2), and the rest of the right wall is unchanged.
+1. When I open Room01 and press Play, a door of dark old boards, 1 wide × 2 tall, sits at the bottom of the right wall (x 8 to 9, y −4 to −2), and the rest of the right wall is unchanged.
 2. With both enemies alive, when I hold D and run to the right wall, the player stops against the door at x = 7.5 and nothing loads.
 3. With both enemies alive, when I kill only the Chaser and wait 3 s, the door stays closed.
 4. After a reload, with both enemies alive, when I kill only the Shooter and wait 3 s, the door stays closed.

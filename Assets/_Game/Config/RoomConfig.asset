@@ -15,6 +15,7 @@ MonoBehaviour:
   doorOpenDelay: 0.5
   platformSpeed: 3
   platformWait: 0.5
+  splashTime: 0.2
   rooms:
   - Room01
   - Room02
