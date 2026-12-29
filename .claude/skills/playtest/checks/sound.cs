@@ -36,7 +36,8 @@ IEnumerator Open(string scene)
     ReleaseAll();
     SceneManager.LoadScene(scene);
     yield return null;
-    yield return Until(() => Scene() == scene, 5f);
+    Hear(); // also what starts in the frame in which the scene opens
+    yield return ListenUntil(() => Scene() == scene, 5f);
 }
 IEnumerator Room(string scene, bool enemies = false)
 {
@@ -411,8 +412,8 @@ IEnumerator Screens()
 {
     // C16: the menu with the keys
     MouseAt(new Vector2(2f, 2f), false);
-    yield return Open("MainMenu");
     Forget();
+    yield return Open("MainMenu");
     yield return Listen(0.5f);
     Check("C16: the menu opens without a sound", Only() && Selected() == "StartButton", $"{Heard()}, selected {Selected()}");
     yield return Tap(Key.S);
@@ -428,10 +429,11 @@ IEnumerator Screens()
     MouseAt(quit, false);
     yield return Listen(0.3f);
     Check("C16: the mouse on Quit makes button-move once", Only("button-move") && Selected() == "QuitButton", $"{Heard()}, selected {Selected()}");
-    yield return Open("MainMenu");
     Forget();
+    yield return Open("MainMenu");
+    MouseAt(quit + Vector2.one, false); // a mouse that lies still sends nothing, so it trembles by one pixel
     yield return Listen(0.5f);
-    Check("Edge: the menu opens without a sound while the mouse rests on Quit", Only(), $"{Heard()}, selected {Selected()}");
+    Check("Edge: the menu opens without a sound while the mouse rests on Quit", Only() && Selected() == "QuitButton", $"{Heard()}, selected {Selected()}");
     MouseAt(start, false);
     yield return Listen(0.3f);
     MouseAt(new Vector2(2f, 2f), false);
@@ -479,13 +481,10 @@ IEnumerator Screens()
     foreach (int parts in new[] { 5, 4 })
     {
         RunProgress.RoomCleared(parts);
-        yield return Open("Ending");
         Forget();
+        yield return Open("Ending");
         yield return Listen(1f);
-        // Forget drops a sound that started before it, so look at the voices too.
-        int jingles = 0;
-        foreach (var v in Voices()) if (v.isPlaying && v.clip.name == "jingle-win") jingles++;
-        Check($"C17: the Ending with {parts} parts has {(parts == 5 ? "the win jingle once" : "no jingle")}", jingles == (parts == 5 ? 1 : 0) && Count("jingle-win") == 0 && Count("button-move") == 0, $"{jingles} playing, later {Heard()}");
+        Check($"C17: the Ending with {parts} parts has {(parts == 5 ? "the win jingle once" : "no jingle")}", parts == 5 ? Only("jingle-win") : Only(), Heard());
         if (parts == 5) foreach (var v in Voices()) v.Stop();
     }
 
@@ -605,6 +604,21 @@ IEnumerator MusicChecks()
     var track = (UnityEditor.AudioImporter)UnityEditor.AssetImporter.GetAtPath(UnityEditor.AssetDatabase.GetAssetPath(config.music));
     var trackSet = track.defaultSampleSettings;
     Check("C19: 30 sounds and the track have the right import settings", right == 30 && track.assetPath.EndsWith(".ogg") && trackSet.loadType == AudioClipLoadType.Streaming && trackSet.compressionFormat == AudioCompressionFormat.Vorbis, $"{right} sounds, {track.assetPath}, {trackSet.loadType}, {trackSet.compressionFormat}");
+
+    // Edge: the sound system restarts, for example because headphones are plugged in
+    yield return Open("Room02");
+    yield return Wait(1f);
+    place = Music().time;
+    float restarted = Time.unscaledTime;
+    AudioSettings.Reset(AudioSettings.GetConfiguration());
+    yield return Wait(1f);
+    later = Music().time - place;
+    passed = Time.unscaledTime - restarted;
+    Check("Edge: after a restart of the sound system the music goes on from the same place", MusicIs(1f, 22000f, 1f) && Near(later, passed, 0.3f), $"playing {Music().isPlaying}, {MusicState()}, {later:F2} s further after {passed:F2} s");
+    Forget();
+    config.Play(Sound.Jump);
+    yield return Listen(0.1f);
+    Check("Edge: the other sounds still play after it", Only("jump"), Heard());
 }
 
 IEnumerator Run()

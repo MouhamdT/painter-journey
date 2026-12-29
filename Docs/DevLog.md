@@ -1838,3 +1838,36 @@ I tested the sounds of the menu, the painting screen and the Ending, and they ar
 I listened to the place where the track starts again, and I keep it as it is. I also tested the music in the game, and it is fine. The AI ran all nine checks files: 423 of 423 checks pass with a clean Console, 64 of them for sound and music. The music goes on from the same place after a restart, and it loses no time at the loop. All hit boxes are the same as before the first sound was built, and in the configs only the music numbers are new. The AI can't hear the game.
 
 **Time spent:** About 1 hour
+
+
+## 2026-12-29 · Session 56 · Review of the sound, and drafts for the rest (HA04)
+
+**Goal:** Review the whole sound branch, fix what matters, and prepare the last two features at the same time.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Review the branch with a fresh agent, and change nothing until I choose.
+* Prepare the rest of the homework in parallel.
+* Fix both findings, and allow the door's sound in the spec.
+
+**What the AI produced:**
+* A review by an agent that didn't write the code: nothing must be fixed, two smaller findings and one question.
+* Drafts outside the project, made by two more agents: 13 small pictures with mock-ups of the rooms, the text of the credits screen and a list of three free fonts.
+* The two fixes and two new checks.
+
+**Accepted:**
+* The music goes on by itself when Unity's sound system restarts. Before, it stayed off until the game was closed.
+* If the painter dies right after the last enemy, the door still opens with its sound.
+* For the next features: dark stones for the walls, and the font "Not Jam Novel 13" (CC0).
+
+**Changed (and why):**
+* Four checks for a silent menu and Ending. They could never fail, because they threw away the sounds from the moment of opening.
+
+**Rejected (and why):**
+* Grey stones for the walls: they nearly disappear into the bricks of Room 4.
+
+**How I verified it:**
+I changed the sound output while the game was playing, and the music goes on. The AI first saw the checks fail: the music check because of the real problem, and the repaired ones with the protection in `MenuButton` switched off for a moment. After the fix, all 119 checks for the sound, the menu buttons and the whole game pass with a clean Console. It could only simulate a restart of the sound system.
+
+**Time spent:** About 45 minutes

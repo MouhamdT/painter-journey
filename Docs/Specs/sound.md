@@ -99,12 +99,14 @@ The sounds. "Longest" is the time that the game leaves for it:
 - **Two different sounds at once:** both play. Up to 8 sounds play together. The ninth replaces the oldest one.
 - **A fall or a hit that takes the last HP:** only `jingle-lose`.
 - **The painter dies, and the pots still shoot during the 1 second before the restart:** they still make their sound.
+- **The painter dies less than 0.5 seconds after the last enemy, for example from a blob in the air:** the door still opens, so `door-opens` plays during `jingle-lose`.
 - **The painter dies again while the music is still coming back:** it goes down again from where it is.
 - **A hit on a blinking boss or on something already dead:** only `brush-swing`.
 - **Shaking on a moving platform:** no `land` sound, because it takes at least 0.1 seconds in the air.
 - **The painter is put back at the start after a fall:** no `land` sound.
 - **An enemy in Room 4 dies while the painter is at 0 HP:** no `light-grows`.
 - **A scene is opened on its own in the Editor:** it has the same music and sounds.
+- **Unity's sound system restarts, for example because headphones are plugged in:** the music goes on from the same place. A sound that was playing is cut off.
 - **Quit:** the game closes at once, so its button sound may be cut off.
 
 ## Examples

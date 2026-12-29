@@ -31,6 +31,7 @@ namespace PainterJourney.Core
         private float fadeTimeLeft;
         private float jingleTimeLeft;
         private float jingleShare = 1f;
+        private float musicPlace;
 
         // What changes with the mood.
         private struct MusicState
@@ -75,12 +76,14 @@ namespace PainterJourney.Core
             ShowMusic();
             music.clip = config.music;
             music.Play();
+            AudioSettings.OnAudioConfigurationChanged += RestartMusic;
         }
 
         private void OnDestroy()
         {
             if (config.Player == this)
             {
+                AudioSettings.OnAudioConfigurationChanged -= RestartMusic;
                 config.Player = null;
             }
         }
@@ -99,6 +102,18 @@ namespace PainterJourney.Core
             jingleShare = Mathf.MoveTowards(jingleShare, share, change);
 
             ShowMusic();
+
+            if (music.isPlaying)
+            {
+                musicPlace = music.time;
+            }
+        }
+
+        // Unity stops everything when its sound system restarts, for example for new headphones.
+        private void RestartMusic(bool deviceWasChanged)
+        {
+            music.Play();
+            music.time = musicPlace;
         }
 
         public void Play(Sound sound)
