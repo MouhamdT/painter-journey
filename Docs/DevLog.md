@@ -1862,7 +1862,7 @@ I listened to the place where the track starts again, and I keep it as it is. I 
 * For the next features: dark stones for the walls, and the font "Not Jam Novel 13" (CC0).
 
 **Changed (and why):**
-* Four checks for a silent menu and Ending. They could never fail, because they threw away the sounds from the moment of opening.
+* Four checks for a silent menu and Ending. They could not notice a button sound from the moment of opening, because they threw it away.
 
 **Rejected (and why):**
 * Grey stones for the walls: they nearly disappear into the bricks of Room 4.
@@ -1871,3 +1871,126 @@ I listened to the place where the track starts again, and I keep it as it is. I 
 I changed the sound output while the game was playing, and the music goes on. The AI first saw the checks fail: the music check because of the real problem, and the repaired ones with the protection in `MenuButton` switched off for a moment. After the fix, all 119 checks for the sound, the menu buttons and the whole game pass with a clean Console. It could only simulate a restart of the sound system.
 
 **Time spent:** About 45 minutes
+
+
+## 2026-12-29 · Session 57 · Plan for the last pictures and the font (HA04)
+
+**Goal:** Decide how the last placeholders get their real look, and write the spec and the plan.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Plan the last pictures and the font after the sound is merged.
+* Only the splash, no drip.
+
+**What the AI produced:**
+* `Docs/Specs/tiles-and-ui.md` with 18 criteria, and `Docs/Plans/tiles-and-ui.md` with 4 tasks.
+
+**Accepted:**
+* Dark stones, and the font "Not Jam Novel 13".
+* A splash for 0.2 seconds where a blob hits the room.
+
+**Changed (and why):**
+* One sentence about the repaired checks in Session 56. The second review found it too strong.
+
+**Rejected (and why):**
+* The paint drip: orange-red means danger, and falling drops would look like shots.
+
+**How I verified it:**
+I chose the walls from mock-ups of the rooms. The AI read the real sizes of all texts, buttons and hit boxes from the scenes, and checked that the font has every character except "…".
+
+**Time spent:** About 20 minutes
+
+
+## 2026-12-29 · Session 58 · Stones for the rooms (HA04)
+
+**Goal:** Build task 1 of the tiles-and-ui plan: real pictures for all walls, floors, ceilings and platforms.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* I approve the spec and the plan. Build the stones, then stop.
+
+**What the AI produced:**
+* `ArtSource/tiles.py`, which draws four pictures in code: `wall`, `floor`, `platform` and `platform-moving`.
+* The stones on all 34 walls, floors, ceilings and platforms in the five rooms.
+* 17 new checks. They compare every pixel of the stones on the screen with the picture files.
+
+**Accepted:**
+* Only what the player can stand on has a bright edge. It is part of the picture now, so the extra lines are gone.
+
+**Changed (and why):**
+* Unity had changed the scale of the 12 platforms, so they were only half as high. The list of hit boxes from before and after showed it, and the AI set them back.
+* The ceilings are behind the walls now. In the corners it was a matter of chance which one was in front.
+* The older checks for the light line and for Room 1 look for the new pictures. With my OK, the Room 4 check compares the floor with its new colour.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I looked at the stones in the game, and they are fine. The AI compared all 62 hit boxes with the list from before: they are the same. All 17 new checks pass, and so do `backgrounds`, `room-02`, `room-03` and `room-04`. In `characters`, one check failed once by one frame and then passed twice in a row.
+
+**Time spent:** About 45 minutes
+
+
+## 2026-12-29 · Session 59 · Doors and paint splash (HA04)
+
+**Goal:** Build task 2 of the tiles-and-ui plan: real pictures for the doors, and a splash where a paint blob hits the room.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build the doors and the paint splash, then stop.
+
+**What the AI produced:**
+* Three pictures in `ArtSource/tiles.py`: `door-closed`, `door-open` and `splash`.
+* The door pictures in all five rooms.
+* The prefab `PaintSplash` with a small script. `PaintBlob` creates it where it hits the floor, a wall, the ceiling or the door.
+* The field `splashTime` in `RoomConfig`, 0.2 seconds.
+* 32 new checks for the doors and the splash.
+
+**Accepted:**
+* The splash has no hit box, so it can never hurt the player.
+
+**Changed (and why):**
+* The doors aren't stretched any more. Their hit boxes have the real size now, 1 × 2.
+
+**Rejected (and why):**
+* The paint drip. Orange-red means danger in this game, and falling drops would look like shots.
+
+**How I verified it:**
+I looked at the doors and the splash in the game, and they are fine. The AI looked at photos of the doors and splashes from the running game. All 49 checks of this feature pass, and so do `core-loop`, `sound`, `boss` and `room-04`. All 62 hit boxes are the same as before.
+
+**Time spent:** About 20 minutes
+
+
+## 2026-12-29 · Session 60 · Font, HP drops and buttons (HA04)
+
+**Goal:** Build tasks 3 and 4 of the tiles-and-ui plan: the pixel font for all texts, and real pictures for the HP display and the buttons.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Finish the remaining steps in one go, and tell me when I can try the result.
+
+**What the AI produced:**
+* The font "Not Jam Novel 13" as a TextMesh Pro font without smoothing. All 10 texts use it, in cream, in size 39 or 78.
+* Four more pictures in `ArtSource/tiles.py`: `hp-full`, `hp-empty`, `button` and `button-selected`.
+* `HealthHud` and `MenuButton` swap pictures now instead of colours.
+* 19 new checks for the texts, the HP drops and the buttons.
+
+**Accepted:**
+* The old standard font left the project, because Unity would put it into every build.
+
+**Changed (and why):**
+* The letters were uneven at first. One pixel in the font file is 0.99 instead of 1, so the AI rounded the measurements in the font asset.
+* Every text stands a quarter of a pixel off the whole pixels. Otherwise some edges lie exactly between two screen pixels.
+* "The journey continues..." has three dots, because the font has no "…".
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I looked at it in the game, and everything is fine. The AI looked at photos of the menu, the painting screen, the Ending and the HP drops. All ten checks files pass, 493 checks in total. The 62 hit boxes are the same as before the feature, and in the configs only `splashTime` is new. A fresh agent reviewed the whole branch and found no must-fix problem. The AI corrected its small findings: two outdated lines in older specs, and one picture that the colour check had left out.
+
+**Time spent:** About 40 minutes

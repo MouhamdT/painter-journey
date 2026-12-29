@@ -10,10 +10,10 @@ The game opens on a main menu with the title, an empty grey painting as a teaser
 |---|---|
 | Scene | `Assets/_Game/Scenes/MainMenu.unity`, first in the build list: MainMenu, Room01, Room02, Room03, Room04, BossRoom, PaintingReveal, Ending |
 | Background | The studio, `bg-studio`, over the whole screen (backgrounds spec). The camera has size 5.625 |
-| Title | "The Painter's Journey", white, large (about 72 px at 1920 × 1080), centred near the top (about 110 px from the top edge) |
+| Title | "The Painter's Journey", cream, in the pixel font (tiles-and-ui spec), size 78 at 1920 × 1080, centred near the top (about 110 px from the top edge) |
 | Painting teaser | The painting from the painting spec, smaller and completely grey (`painting-grey`), in its carved grey frame. Size and place: backgrounds spec. Nothing animates |
-| Buttons | Two buttons under the painting, centred: "Start" (about 320 × 80 px, centre 200 px below the screen centre) and "Quit" (same size, 310 px below the centre). Grey (#6A6A6A) with white text. The selected or hovered button is warm yellow (#F2D27A) with dark text |
-| Controls line | "A/D move · W jump · Space brush" in light grey (#BBBBBB), small (about 28 px), centred about 40 px above the bottom edge |
+| Buttons | Two buttons under the painting, centred: "Start" (324 × 84 px, centre 201 px below the screen centre) and "Quit" (same size, 309 px below the centre). Dark grey with a grey edge and cream text (`button`). The selected or hovered button is warm yellow with near-black text (`button-selected`) |
+| Controls line | "A/D move · W jump · Space brush" in cream, size 39, centred about 40 px above the bottom edge |
 | Keyboard | Start is selected when the menu opens. W/S and ↑/↓ move the selection between Start and Quit. Enter presses the selected button |
 | Mouse | Hovering a button selects it. Clicking presses it |
 | Start | Loads Room01, which starts fresh: player at x = −6, 3 HP, both enemies and a closed door |
@@ -66,7 +66,7 @@ Read first: `CLAUDE.md`, all specs in `Docs/Specs/`, especially `Docs/Specs/pain
 
 What to create or change:
 - `Assets/_Game/Scenes/MainMenu.unity` with the camera (dark background), the small painting as SpriteRenderers with the real pictures (backgrounds spec), and a uGUI Canvas (Screen Space Overlay, Canvas Scaler with screen size, reference 1920 × 1080) with TextMeshPro text and two uGUI Buttons.
-- An EventSystem with the Input System UI Input Module (not the old Standalone Input Module, because the old Input Manager is off). Set Start as the first selected object. Use the Button's colour tint (or a small script) so the selected and hovered states are yellow #F2D27A.
+- An EventSystem with the Input System UI Input Module (not the old Standalone Input Module, because the old Input Manager is off). Set Start as the first selected object. The Button swaps its picture (Sprite Swap), so the selected and hovered states are yellow, and `MenuButton` changes the colour of the text.
 - `Assets/_Game/Scripts/UI/MainMenu.cs` (namespace `PainterJourney.UI`) with methods for Start (`SceneManager.LoadScene("Room01")`) and Quit (`Application.Quit()`, plus `EditorApplication.isPlaying = false` inside `#if UNITY_EDITOR`), hooked to the buttons' OnClick in the Inspector.
 - The build list: MainMenu at the top, then Room01, Room02, Room03, Room04, BossRoom, PaintingReveal, Ending.
 

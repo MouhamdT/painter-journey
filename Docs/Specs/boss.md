@@ -49,7 +49,7 @@ The Grey is the last fight. It is a tall figure under an old dust sheet, with on
 | The player dies | BossRoom restarts after 1 s, with 3 HP, 12 HP for the boss and a grey painting |
 | Order of screens | ... → Room04 → painting (part 4) → BossRoom → painting (part 5) → Ending |
 | Painting, part 5 | Sky and grass as in the other parts, and the painter with a red beret at an easel |
-| Ending | All 5 parts in color, "5 of 5 parts painted", and the title "The painting is finished" instead of "The journey continues…" |
+| Ending | All 5 parts in color, "5 of 5 parts painted", and the title "The painting is finished" instead of "The journey continues..." |
 
 How the player can avoid each attack, worked out from the config values and measured again in Play Mode:
 

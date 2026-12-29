@@ -20,6 +20,10 @@ namespace PainterJourney.Rooms
         [Min(0f)]
         public float platformWait = 0.5f;
 
+        [Tooltip("Seconds a paint splash is visible where a blob hit the room.")]
+        [Min(0f)]
+        public float splashTime = 0.2f;
+
         [Tooltip("The scene names of the rooms, in the order they are played. Room 1 paints part 1, and so on.")]
         public string[] rooms = { "Room01", "Room02", "Room03", "Room04", "BossRoom" };
 

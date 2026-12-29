@@ -8,17 +8,17 @@ namespace PainterJourney.UI
 {
     /// <summary>
     /// Makes a menu button follow the selection. Hovering the button with the mouse selects
-    /// it, so only one button is yellow at a time (the Button's colour tint shows the yellow
-    /// for the selected state). The label is dark while the button is selected and white
-    /// otherwise, because the colour tint only changes the background image.
+    /// it, so only one button is yellow at a time (the Button swaps its picture for the
+    /// selected state). The label is near black while the button is selected and cream
+    /// otherwise, because the Button only changes its own picture.
     /// Each new selection makes a sound, but not the one that the menu makes by itself when it opens.
     /// </summary>
     [RequireComponent(typeof(Selectable))]
     public class MenuButton : MonoBehaviour, IPointerEnterHandler, ISelectHandler, IDeselectHandler
     {
-        // Placeholder colours from the main menu spec. Not tuning values.
-        private static readonly Color NormalTextColor = new Color32(0xFF, 0xFF, 0xFF, 0xFF);
-        private static readonly Color SelectedTextColor = new Color32(0x1E, 0x1E, 0x1E, 0xFF);
+        // Cream and near black from the palette in Docs/ArtStyle.md. Not tuning values.
+        private static readonly Color NormalTextColor = new Color32(0xF0, 0xDF, 0xB8, 0xFF);
+        private static readonly Color SelectedTextColor = new Color32(0x1B, 0x1A, 0x1F, 0xFF);
 
         // In its first frames a menu selects its first button, or the one under the resting mouse.
         // Not a tuning value.

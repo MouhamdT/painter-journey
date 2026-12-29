@@ -20,7 +20,7 @@ After clearing Room01, the player sees their painting with one more part painted
 | Unrevealed panel | The same picture in grey (`painting-grey`) |
 | Panels in colour | The five parts of the real painting, `painting-part1` to `painting-part5`: the meadow with the sun, the house, the tree, the pond with the duck, and the painter at the easel |
 | Brush wipe | After 0.5 s, the coloured panel 1 is uncovered from its top edge downward over 1.5 s, at an even speed. A mask grows over the coloured panel, so the art itself is never stretched. At the end, panel 1 is fully coloured |
-| Text | When the wipe ends, "Part 1 of 5" appears centred under the painting (white, y ≈ −3.3), and "Press Space to continue" appears below it (light grey #BBBBBB, smaller, y ≈ −4.2) |
+| Text | When the wipe ends, "Part 1 of 5" appears centred under the painting (cream, size 78, y ≈ −3.3), and "Press Space to continue" appears below it (cream, size 39, y ≈ −4.2). Both use the pixel font (tiles-and-ui spec) |
 | Continuing | After the prompt appears, a new press of Space (the `Continue` action, which only has this key) loads the next room, or the Ending scene after the last room (room-02 spec). Space during the wipe does nothing, and Space held since before the prompt doesn't count until it's pressed again |
 | Ending scene | This spec creates `Assets/_Game/Scenes/Ending.unity` as a placeholder (camera and plain dark background only). The ending spec fills it in |
 | Build list | Room01 to Room04 and BossRoom (all but Room01 are added by their own specs), PaintingReveal, Ending, in that order. MainMenu is added at the top by its own spec |
