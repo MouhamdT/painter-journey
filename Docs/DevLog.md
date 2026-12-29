@@ -2057,3 +2057,31 @@ The AI compared the text with the asset log: every tool, the music and the font 
 I looked at the credits in the game, and everything is fine. The AI looked at photos of the menu and the credits. All eleven checks files passed with a clean Console, 508 checks. After the review, the credits checks ran again from the menu and from the credits scene, and all passed. After the emoji files were deleted, the four affected checks files passed too (137 checks), and nothing in the project points to the deleted files any more.
 
 **Time spent:** About 40 minutes
+
+
+## 2026-12-29 · Session 63 · Final check before the hand-in (HA04)
+
+**Goal:** Check the finished game on `main` against the homework sheet, also in a real build.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* The credits are merged. Start the final check: one real build, the whole game, and the asset log against the files.
+
+**What the AI produced:**
+* A macOS build with all 9 scenes, without errors or warnings. It is in `Builds/`, which Git ignores.
+* A comparison of the project with the list "Before you submit" of the homework sheet.
+
+**Accepted:**
+* Nothing had to be changed in the game.
+
+**Changed (and why):**
+* The build left an entry of the Input System in the project settings. The AI saved the settings again through Unity, so nothing changed in Git.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I played the game from the menu to the Ending, and everything is fine. The AI ran all eleven checks files on `main`: 509 of 509 checks pass with a clean Console. In the build it opened the menu, the credits and Room 1, walked with the keys and lost one HP drop. Every file in `Art` and `Audio` is covered by the asset log, all originals are in `ArtSource/`, and the import settings match the style guide.
+
+**Time spent:** About 25 minutes
