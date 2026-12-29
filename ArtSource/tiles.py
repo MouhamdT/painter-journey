@@ -1,4 +1,4 @@
-"""Draws the walls, floors, platforms, doors and the paint splash of The Painter's Journey.
+"""Draws the walls, floors, platforms, doors, paint splash, HP drops and buttons of The Painter's Journey.
 
     python3 ArtSource/tiles.py
 
@@ -19,6 +19,7 @@ PALETTE = {
     'c': (0xF0, 0xDF, 0xB8),  # cream
     'Y': (0xF2, 0xD2, 0x7A),  # yellow
     'O': (0xE0, 0x60, 0x3A),  # orange-red
+    'b': (0x7E, 0xC8, 0xE3),  # sky blue
 }
 CLEAR = '.'
 
@@ -38,6 +39,22 @@ def rect(art, x0, y0, x1, y1, colour):
 
 def from_text(text):
     return [list(row) for row in text.split()]
+
+
+def grow(shape):
+    """The same shape with one more pixel all around. A shape is a set of (x, y)."""
+    return shape | {(x + dx, y + dy) for x, y in shape for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))}
+
+
+def shrink(shape):
+    """The same shape without its outermost pixels."""
+    return {(x, y) for x, y in shape
+            if {(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)} <= shape}
+
+
+def paint(art, shape, colour):
+    for x, y in shape:
+        art[y][x] = colour
 
 
 # Walls, floor and platforms
@@ -156,6 +173,60 @@ def splash():
         ................''')
 
 
+# Buttons. The game stretches only their middle (9-slice, border 4), so the corners keep their shape.
+
+def framed(size, frame, thickness, fill):
+    """A box with a near-black outline, a frame and cut corners."""
+    art = blank(size, size, '#')
+    last = size - 1
+    rect(art, 1, 1, last - 1, last - 1, frame)
+    inner = 1 + thickness
+    rect(art, inner, inner, last - inner, last - inner, fill)
+    for x in (0, last):
+        for y in (0, last):
+            art[y][x] = CLEAR
+    for x in (1, last - 1):
+        for y in (1, last - 1):
+            art[y][x] = '#'
+    return art
+
+
+def button():
+    return framed(16, 'm', 1, 'd')
+
+
+def button_selected():
+    """Full of yellow light, for near-black text."""
+    return framed(16, 'c', 1, 'Y')
+
+
+# HP drops
+
+def drop_shape():
+    """The inside of the drop, as a set of (x, y). It leaves room for an outline."""
+    half_widths = (1, 1, 2, 2, 3, 4, 5, 5, 6, 6, 6, 5, 5, 3)
+    return {(x, y) for y, half in enumerate(half_widths, 1) for x in range(8 - half, 8 + half)}
+
+
+def hp_full():
+    art = blank(16, 16)
+    shape = drop_shape()
+    paint(art, grow(shape), '#')
+    paint(art, shape, 'b')
+    rect(art, 4, 8, 5, 11, 'c')
+    rect(art, 6, 7, 6, 8, 'c')
+    return art
+
+
+def hp_empty():
+    art = blank(16, 16)
+    shape = drop_shape()
+    paint(art, grow(shape), '#')
+    paint(art, shape, 'm')
+    paint(art, shrink(shape), '#')
+    return art
+
+
 # name: (function, folder, width, height, tiles sideways, tiles up and down)
 PICTURES = {
     'wall': (wall, 'Tiles', 32, 32, True, True),
@@ -165,6 +236,10 @@ PICTURES = {
     'door-closed': (door_closed, 'Tiles', 32, 64, False, False),
     'door-open': (door_open, 'Tiles', 32, 64, False, False),
     'splash': (splash, 'Sprites', 16, 16, False, False),
+    'button': (button, 'UI', 16, 16, False, False),
+    'button-selected': (button_selected, 'UI', 16, 16, False, False),
+    'hp-full': (hp_full, 'UI', 16, 16, False, False),
+    'hp-empty': (hp_empty, 'UI', 16, 16, False, False),
 }
 
 

@@ -157,7 +157,7 @@ The other numbers are from Lesson 10 (December 2026). Check them in the tool fir
 | Asset | Licence needed |
 |---|---|
 | `music-rooms`: "Lonelyhood" by yd, OpenGameArt, 1:45, `.ogg` | CC0 |
-| One pixel font for all text | CC0 or OFL |
+| `NotJamNovel13`: "Not Jam Novel 13" by Not Jam, for all text | CC0 |
 
 ## Prompts
 
@@ -332,6 +332,9 @@ What the first art step has to change in the game, found by comparing this guide
 - **Scale:** done on 2026-12-29 for floors, walls, platforms and doors. The first three use Draw Mode Tiled at scale 1, with Mesh Type Full Rect, and the hit boxes kept their size. Unity changes the scale of an object when its picture type changes, so set the scale last.
 - **Light line:** done on 2026-12-29. The bright edge is part of `floor`, `platform` and `platform-moving`. The old objects `LightLine` and `OutsideWalls` are gone.
 - **Doors and splash:** done on 2026-12-29. `door-closed` is on `ClosedBlock` and `door-open` on `Door`, both exactly as big as their hit box. The splash uses the material `Glow` like the blobs, so it is also bright in Room 4. `drip` is off the list: falling orange-red drops would look like shots.
+- **HP drops and buttons:** done on 2026-12-29. The canvases use 96 Reference Pixels Per Unit, so one art pixel is 3 screen pixels at 1920 × 1080. The buttons are 9-slice with a border of 4 pixels and swap their picture when they are selected.
+- **Font:** done on 2026-12-29. Text sizes are only 39 or 78, so one font pixel is 3 or 6 screen pixels. The font asset is 13 px, without smoothing, and its measurements are rounded to whole pixels, because the font file has 0.99 instead of 1. Every text stands 0.25 off a whole pixel on purpose: an edge exactly between two screen pixels would make letters uneven. "…" isn't in the font: write three dots.
+- **`Square.png`:** only the invisible mask of the wipe on the painting screen, in `Art/Sprites/`.
 - **Room 4:** done on 2026-12-29. `bg-room04` is on `BackWall` and uses the lit material, so the darkness works on it.
 - **Old colours:** Unity multiplies a sprite by its colour, so that colour becomes white. The HUD and the buttons swap sprites instead of colours. The camera background becomes `#1B1A1F`, also so the gap in Room 2 is dark.
 

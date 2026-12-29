@@ -10,10 +10,10 @@ The Ending closes the HA02 prototype. It shows the painting as far as the player
 |---|---|
 | Scene | `Assets/_Game/Scenes/Ending.unity`, the placeholder from the painting spec, filled in. Last in the build list |
 | Background | The studio, `bg-studio`, over the whole screen (backgrounds spec). The camera has size 5.625 |
-| Title | "The journey continues…", or "The painting is finished" when all 5 parts are painted (boss spec), white, about 64 px at 1920 × 1080, centred about 90 px from the top edge |
+| Title | "The journey continues...", or "The painting is finished" when all 5 parts are painted (boss spec), cream, in the pixel font (tiles-and-ui spec), size 78 at 1920 × 1080, centred about 90 px from the top edge |
 | Painting | The painting in its frame, a little smaller than on the reveal screen so everything fits. Size and place: backgrounds spec. The painted panels are in colour, the others show the grey picture. The carved frame is grey. When all 5 parts are painted, it is golden. It doesn't animate |
-| Progress text | "1 of 5 parts painted", light grey (#BBBBBB), about 36 px, centred just under the painting (about 230 px below the screen centre). The first number is the last cleared room (room-02 spec), so the full game now says "5 of 5". Opened on its own, the screen uses `revealedPart`. The second number is `totalParts` |
-| Buttons | "Main Menu" (centre about 300 px below the screen centre) and "Quit" (about 390 px below), each about 300 × 64 px, centred, styled exactly like the main menu's: grey with white text, yellow (#F2D27A) with dark text when selected or hovered |
+| Progress text | "1 of 5 parts painted", cream, size 39, centred just under the painting (about 230 px below the screen centre). The first number is the last cleared room (room-02 spec), so the full game now says "5 of 5". Opened on its own, the screen uses `revealedPart`. The second number is `totalParts` |
+| Buttons | "Main Menu" (centre about 300 px below the screen centre) and "Quit" (about 390 px below), each 300 × 66 px, centred, styled exactly like the main menu's: dark grey with cream text, yellow with near-black text when selected or hovered |
 | Keyboard and mouse | Main Menu is selected when the screen opens. W/S and ↑/↓ move the selection, and Enter presses it. Hovering selects and clicking presses |
 | Main Menu | Loads the MainMenu scene |
 | Quit | Same as the main menu: closes the game in the build, stops Play Mode in the Editor |
@@ -23,7 +23,7 @@ The Ending closes the HA02 prototype. It shows the painting as far as the player
 
 To start here quickly, open `Assets/_Game/Scenes/Ending.unity` and press Play, or play the whole game from the menu.
 
-1. When I open Ending and press Play, I see in front of the studio: "The journey continues…" at the top, the painting in its grey frame with only the leftmost panel in colour (the meadow with the sun) and the other 4 grey, "1 of 5 parts painted" under it, and the Main Menu and Quit buttons.
+1. When I open Ending and press Play, I see in front of the studio: "The journey continues..." at the top, the painting in its grey frame with only the leftmost panel in colour (the meadow with the sun) and the other 4 grey, "1 of 5 parts painted" under it, and the Main Menu and Quit buttons.
 2. When the Ending has just opened, Main Menu is yellow (selected) and Quit is grey.
 3. With Main Menu selected, when I press S (or ↓), Quit turns yellow. When I press W (or ↑), Main Menu is selected again.
 4. With Main Menu selected, when I press Enter, the MainMenu scene loads.

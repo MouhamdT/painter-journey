@@ -99,4 +99,5 @@ What this spec changes in older documents:
 - `health-and-restart.md`: blue drops instead of orange squares, 15 px apart instead of 16.
 - `room-clear-door.md`: the look of the closed and the open door.
 - `main-menu.md` and `ending.md`: colours, sizes and font of the buttons and texts, and the three dots.
+- `painting-reveal.md`: colour, sizes and font of its two texts. `boss.md`: the three dots.
 - `ArtStyle.md`: walls are near black with dark grey edges, `drip` is off the list, and the font has a name.

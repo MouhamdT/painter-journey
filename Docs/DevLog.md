@@ -1962,3 +1962,35 @@ I looked at the stones in the game, and they are fine. The AI compared all 62 hi
 I looked at the doors and the splash in the game, and they are fine. The AI looked at photos of the doors and splashes from the running game. All 49 checks of this feature pass, and so do `core-loop`, `sound`, `boss` and `room-04`. All 62 hit boxes are the same as before.
 
 **Time spent:** About 20 minutes
+
+
+## 2026-12-29 · Session 60 · Font, HP drops and buttons (HA04)
+
+**Goal:** Build tasks 3 and 4 of the tiles-and-ui plan: the pixel font for all texts, and real pictures for the HP display and the buttons.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Finish the remaining steps in one go, and tell me when I can try the result.
+
+**What the AI produced:**
+* The font "Not Jam Novel 13" as a TextMesh Pro font without smoothing. All 10 texts use it, in cream, in size 39 or 78.
+* Four more pictures in `ArtSource/tiles.py`: `hp-full`, `hp-empty`, `button` and `button-selected`.
+* `HealthHud` and `MenuButton` swap pictures now instead of colours.
+* 19 new checks for the texts, the HP drops and the buttons.
+
+**Accepted:**
+* The old standard font left the project, because Unity would put it into every build.
+
+**Changed (and why):**
+* The letters were uneven at first. One pixel in the font file is 0.99 instead of 1, so the AI rounded the measurements in the font asset.
+* Every text stands a quarter of a pixel off the whole pixels. Otherwise some edges lie exactly between two screen pixels.
+* "The journey continues..." has three dots, because the font has no "…".
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I looked at it in the game, and everything is fine. The AI looked at photos of the menu, the painting screen, the Ending and the HP drops. All ten checks files pass, 493 checks in total. The 62 hit boxes are the same as before the feature, and in the configs only `splashTime` is new. A fresh agent reviewed the whole branch and found no must-fix problem. The AI corrected its small findings: two outdated lines in older specs, and one picture that the colour check had left out.
+
+**Time spent:** About 40 minutes

@@ -387,6 +387,294 @@ IEnumerator SplashChecks()
     Check("C10: no splash when the boss dies and its blobs disappear", blobs > 0 && All<PaintBlob>().Count == 0 && mostSplashes == 0, $"{blobs} blobs before, {mostSplashes} splashes");
 }
 
+// --- Texts, HP drops and buttons -------------------------------------------------------------
+var cream = new Color32(0xF0, 0xDF, 0xB8, 0xFF);
+var nearBlack = new Color32(0x1B, 0x1A, 0x1F, 0xFF);
+var empty = new Color32(0x00, 0xFF, 0x00, 0xFF);
+
+// The canvas lies on the screen, where a camera can't see it. For a photo it hangs in front of the camera,
+// on a green background and without the room. Leave() puts everything back by loading the next scene.
+RenderTexture screen;
+IEnumerator CanvasOnly(int width, int height)
+{
+    var cam = Comp<Camera>();
+    foreach (var drawn in All<SpriteRenderer>()) drawn.enabled = false;
+    if (screen) { cam.targetTexture = null; screen.Release(); Object.Destroy(screen); }
+    screen = new RenderTexture(width, height, 24);
+    cam.targetTexture = screen;
+    cam.clearFlags = CameraClearFlags.SolidColor;
+    cam.backgroundColor = Color.green;
+    var canvas = Comp<Canvas>();
+    canvas.renderMode = RenderMode.ScreenSpaceCamera;
+    canvas.worldCamera = cam;
+    canvas.planeDistance = 5f;
+    yield return Frames(4);
+}
+void Leave() { Comp<Camera>().targetTexture = null; if (screen) { screen.Release(); Object.Destroy(screen); } screen = null; }
+Color32[] CanvasPhoto()
+{
+    Comp<Camera>().Render();
+    var before = RenderTexture.active;
+    RenderTexture.active = screen;
+    var picture = new Texture2D(screen.width, screen.height, TextureFormat.RGB24, false);
+    picture.ReadPixels(new Rect(0, 0, screen.width, screen.height), 0, 0);
+    picture.Apply();
+    RenderTexture.active = before;
+    var pixels = picture.GetPixels32();
+    Object.Destroy(picture);
+    return pixels;
+}
+bool Same(Color32 a, Color32 b) => Mathf.Abs(a.r - b.r) < 8 && Mathf.Abs(a.g - b.g) < 8 && Mathf.Abs(a.b - b.b) < 8;
+
+// The place of a rectangle on the photo, in pixels from the bottom left.
+Rect OnPhoto(RectTransform area)
+{
+    var corners = new Vector3[4];
+    area.GetWorldCorners(corners);
+    Vector2 low = Comp<Camera>().WorldToScreenPoint(corners[0]), high = Comp<Camera>().WorldToScreenPoint(corners[2]);
+    return new Rect(low, high - low);
+}
+
+// Is a text sharp? Every pixel has the text's color or none, and each font pixel is a full square on the screen.
+string Blurred(TMP_Text text, int block)
+{
+    var pixels = CanvasPhoto();
+    int w = screen.width, h = screen.height, soft = 0, lit = 0, x0 = w, y0 = h;
+    var on = new bool[w * h];
+    for (int i = 0; i < pixels.Length; i++)
+    {
+        if (Same(pixels[i], empty)) continue;
+        if (!Same(pixels[i], text.color)) { soft++; continue; }
+        on[i] = true;
+        lit++;
+        x0 = Mathf.Min(x0, i % w);
+        y0 = Mathf.Min(y0, i / w);
+    }
+    int uneven = 0;
+    for (int y = y0; y < h; y++) for (int x = x0; x < w; x++)
+        if (on[y * w + x] != on[(y - (y - y0) % block) * w + x - (x - x0) % block]) uneven++;
+    return lit > 200 && soft == 0 && uneven == 0 ? "" : $" {text.name}: {lit} lit, {soft} soft, {uneven} uneven;";
+}
+
+IEnumerator Texts(string scene, int count, params string[] later)
+{
+    yield return Open(scene);
+    yield return Wait(scene == "PaintingReveal" ? 2.2f : 0.1f);
+    string bad = "", outside = "", soft = "";
+    var texts = All<TMP_Text>();
+    foreach (var text in texts)
+    {
+        bool title = text.name == "TitleText" || text.name == "PartText";
+        bool chosen = Same(text.color, nearBlack) && text.name == "Label";
+        if (text.font.name != "NotJamNovel13" || text.fontSize != (title ? 78f : 39f) || !(Same(text.color, cream) || chosen)) bad += $" {text.name} {text.font.name} {text.fontSize} #{ColorUtility.ToHtmlStringRGB(text.color)}";
+        var words = new List<string>(later) { text.text };
+        foreach (var word in words) if (!text.font.HasCharacters(word, out List<char> missing)) bad += $" {text.name} has no '{string.Join("", missing)}'";
+    }
+    Check($"C15: in {scene} all texts have the new font, its two sizes and all characters", bad == "" && texts.Count == count, $"{texts.Count} texts{bad}");
+    foreach (var (width, height) in new[] { (1920, 1080), (1280, 720) })
+    {
+        yield return CanvasOnly(width, height);
+        // C16: everything is in the middle, inside the screen, and nothing lies on something else
+        var places = new List<(string name, Rect place)>();
+        foreach (var button in All<UnityEngine.UI.Button>()) places.Add((button.name, OnPhoto((RectTransform)button.transform)));
+        foreach (var text in texts)
+        {
+            text.ForceMeshUpdate();
+            var box = OnPhoto(text.rectTransform);
+            float unit = height / 1080f;
+            var size = (Vector2)text.textBounds.size * unit;
+            var ink = new Rect(box.center + (Vector2)text.textBounds.center * unit - size / 2f, size);
+            if (text.textInfo.lineCount != 1 || size.x > box.width || Mathf.Abs(ink.center.x - width / 2f) > 4f) outside += $" {text.name} {size.x:F0} of {box.width:F0}, middle {ink.center.x:F1}";
+            if (text.name == "Label") { if (ink.yMin < box.yMin || ink.yMax > box.yMax) outside += " label out of its button"; }
+            else places.Add((text.name, ink));
+        }
+        foreach (var drawn in All<SpriteRenderer>())
+            if (drawn.sprite && drawn.sprite.name.StartsWith("painting-frame"))
+            {
+                Vector2 low = Comp<Camera>().WorldToScreenPoint(drawn.bounds.min), high = Comp<Camera>().WorldToScreenPoint(drawn.bounds.max);
+                places.Add(("painting", new Rect(low, high - low)));
+            }
+        for (int i = 0; i < places.Count; i++)
+        {
+            var a = places[i].place;
+            if (Mathf.Abs(a.center.x - width / 2f) > 4f || a.yMin < 0f || a.yMax > height) outside += $" {places[i].name} at {a}";
+            for (int k = 0; k < i; k++) if (a.Overlaps(places[k].place)) outside += $" {places[i].name} on {places[k].name}";
+        }
+        foreach (var image in All<UnityEngine.UI.Image>()) image.enabled = false;
+        foreach (var text in texts)
+        {
+            foreach (var other in texts) other.enabled = other == text;
+            yield return Frames(2);
+            soft += Blurred(text, Mathf.RoundToInt(text.fontSize * height / 1080f / 13f));
+        }
+        foreach (var text in texts) text.enabled = true;
+        foreach (var image in All<UnityEngine.UI.Image>()) image.enabled = true;
+        yield return Frames(2);
+    }
+    Leave();
+    Check($"C16: in {scene} everything is centred and nothing overlaps, at 1080p and 720p", outside == "", outside == "" ? "fine" : outside);
+    Check($"C15: in {scene} every font pixel is one sharp square, at 1080p and 720p", soft == "", soft == "" ? "fine" : soft);
+}
+
+// How many art pixels of a picture on the canvas differ from its file. The middle of a 9-slice is stretched.
+int WrongImage(Color32[] seen, UnityEngine.UI.Image image, int border)
+{
+    var real = File("UI/" + image.overrideSprite.name, out int width, out int height);
+    var place = OnPhoto(image.rectTransform);
+    int columns = Mathf.RoundToInt(place.width / 3f), rows = Mathf.RoundToInt(place.height / 3f), wrong = 0;
+    int left = Mathf.RoundToInt(place.xMin), low = Mathf.RoundToInt(place.yMin);
+    int Source(int at, int all, int size) => border == 0 ? at : at < border ? at : at >= all - border ? size - (all - at) : border;
+    if (border == 0 && (columns != width || rows != height)) return 9999;
+    for (int y = 0; y < rows * 3; y++) for (int x = 0; x < columns * 3; x++)
+    {
+        var wanted = real[Source(y / 3, rows, height) * width + Source(x / 3, columns, width)];
+        if (!Same(seen[(low + y) * screen.width + left + x], wanted.a == 0 ? empty : wanted)) wrong++;
+    }
+    return wrong;
+}
+
+IEnumerator Buttons(string scene, string firstName, Vector2 size, float firstY, float secondY)
+{
+    yield return Open(scene);
+    yield return Wait(0.2f);
+    var first = Named<UnityEngine.UI.Button>(firstName);
+    var second = Named<UnityEngine.UI.Button>("QuitButton");
+    // "10": the first button is yellow with near-black text, and the second one grey with cream text
+    string Look()
+    {
+        string look = "";
+        foreach (var button in new[] { first, second })
+        {
+            var text = button.GetComponentInChildren<TMP_Text>();
+            var picture = button.image.overrideSprite;
+            string name = picture ? picture.name : "none";
+            look += name == "button-selected" && Same(text.color, nearBlack) ? "1" : name == "button" && Same(text.color, cream) ? "0" : "?";
+        }
+        return look;
+    }
+    void Mouse(bool enters, UnityEngine.UI.Button button)
+    {
+        var e = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current);
+        if (enters) UnityEngine.EventSystems.ExecuteEvents.Execute(button.gameObject, e, UnityEngine.EventSystems.ExecuteEvents.pointerEnterHandler);
+        else UnityEngine.EventSystems.ExecuteEvents.Execute(button.gameObject, e, UnityEngine.EventSystems.ExecuteEvents.pointerExitHandler);
+    }
+    string opened = Look();
+    yield return Tap(Key.S);
+    string down = Look();
+    yield return Tap(Key.W);
+    string up = Look();
+    Mouse(true, second);
+    yield return Frames(2);
+    string mouse = Look();
+    yield return Tap(Key.W);
+    string resting = Look();
+    Mouse(false, second);
+    yield return Frames(2);
+    string number = scene == "Ending" ? "C14" : "C13";
+    Check($"{number}: in {scene} the selected button is yellow, with keys and mouse", opened == "10" && down == "01" && up == "10" && mouse == "01" && resting == "10", $"open {opened}, S {down}, W {up}, mouse on Quit {mouse}, W with the mouse still there {resting}");
+    bool right = true;
+    foreach (var (button, y) in new[] { (first, firstY), (second, secondY) })
+    {
+        var area = (RectTransform)button.transform;
+        right &= area.rect.size == size && area.anchoredPosition == new Vector2(0f, y);
+    }
+    int wrong = 0;
+    if (opened == "10")
+    {
+        yield return CanvasOnly(1920, 1080);
+        foreach (var text in All<TMP_Text>()) text.enabled = false;
+        yield return Frames(2);
+        var seen = CanvasPhoto();
+        wrong = WrongImage(seen, first.image, 4) + WrongImage(seen, second.image, 4);
+        Leave();
+    }
+    else wrong = -1;
+    Check($"{number}: in {scene} the buttons have their size and place, and all their pixels are right", right && wrong == 0, $"size and place {right}, {wrong} pixels are wrong");
+}
+
+string Drops()
+{
+    string row = "";
+    var drops = new List<UnityEngine.UI.Image>();
+    foreach (var image in Comp<HealthHud>().GetComponentsInChildren<UnityEngine.UI.Image>()) drops.Add(image);
+    drops.Sort((a, b) => a.transform.position.x.CompareTo(b.transform.position.x));
+    foreach (var drop in drops) row += !drop.sprite || drop.color != Color.white ? "?" : drop.sprite.name == "hp-full" ? "1" : drop.sprite.name == "hp-empty" ? "0" : "?";
+    return row;
+}
+IEnumerator HpDrops()
+{
+    yield return Open("Room01");
+    foreach (var target in All<Health>()) if (!target.GetComponent<PlayerController>()) target.gameObject.SetActive(false);
+    var hp = Painter().GetComponent<Health>();
+    string start = Drops();
+    hp.TakeDamage(1);
+    yield return Frames(2);
+    string hit = Drops();
+    hp.Heal(1);
+    yield return Frames(2);
+    string healed = Drops();
+    hp.TakeDamage(3);
+    yield return Frames(2);
+    string dead = Drops();
+    var old = hp;
+    yield return Until(() => !old, 3f);
+    yield return Frames(3);
+    string again = Drops();
+    Check("C12: a lost HP empties the right-most blue drop, and a restart fills all three", start == "111" && hit == "110" && healed == "111" && dead == "000" && again == "111", $"start {start}, hit {hit}, healed {healed}, 0 HP {dead}, restart {again}");
+    string others = "";
+    foreach (var scene in new[] { "Room02", "Room03", "Room04", "BossRoom" }) { yield return Open(scene); others += Drops() + " "; }
+    Check("C12: the other rooms start with three blue drops too", others == "111 111 111 111 ", others);
+
+    yield return Open("Room01");
+    foreach (var target in All<Health>()) if (!target.GetComponent<PlayerController>()) target.gameObject.SetActive(false);
+    Painter().GetComponent<Health>().TakeDamage(1);
+    int wrong = 0, seenDrops = 0;
+    string places = "";
+    if (Drops() == "110")
+    {
+        yield return CanvasOnly(1920, 1080);
+        var seen = CanvasPhoto();
+        foreach (var image in Comp<HealthHud>().GetComponentsInChildren<UnityEngine.UI.Image>())
+        {
+            var place = OnPhoto(image.rectTransform);
+            wrong += WrongImage(seen, image, 0);
+            places += $"{place.xMin:F0} ";
+            if (Near(place.yMax, 1080f - 54f, 0.1f) && Near(place.width, 48f, 0.1f)) seenDrops++;
+        }
+        Leave();
+    }
+    Check("C12: the drops are 48 x 48, 15 apart, in the same corner, and all their pixels are right", wrong == 0 && seenDrops == 3 && places == "54 117 180 ", $"from the left {places}, {wrong} pixels are wrong");
+}
+
+IEnumerator NothingPlain()
+{
+    string plain = "";
+    foreach (var scene in new[] { "MainMenu", "Room01", "Room02", "Room03", "Room04", "BossRoom", "PaintingReveal", "Ending" })
+    {
+        yield return Open(scene);
+        foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
+        {
+            foreach (var drawn in root.GetComponentsInChildren<SpriteRenderer>(true)) if (drawn.sprite && drawn.sprite.name == "Square") plain += $" {scene}/{drawn.name}";
+            foreach (var image in root.GetComponentsInChildren<UnityEngine.UI.Image>(true)) if (!image.sprite || image.sprite.name == "Square") plain += $" {scene}/{image.name}";
+        }
+    }
+    Check("C18: no scene shows a plain square", plain == "", plain == "" ? "none" : plain);
+    var palette = new List<Color32> { nearBlack, new Color32(0x3A, 0x3A, 0x3A, 0xFF), midGrey, cream, new Color32(0xF2, 0xD2, 0x7A, 0xFF), new Color32(0xE0, 0x60, 0x3A, 0xFF), new Color32(0x7E, 0xC8, 0xE3, 0xFF) };
+    int files = 0;
+    string bad = "";
+    foreach (var (folder, names) in new[] { ("Tiles", "*.png"), ("UI", "*.png"), ("Sprites", "splash.png") })
+        if (System.IO.Directory.Exists("Assets/_Game/Art/" + folder))
+            foreach (var path in System.IO.Directory.GetFiles("Assets/_Game/Art/" + folder, names))
+            {
+                files++;
+                foreach (var pixel in File(folder + "/" + System.IO.Path.GetFileNameWithoutExtension(path), out _, out _))
+                    if (pixel.a != 0 && (pixel.a != 255 || !palette.Exists(c => c.r == pixel.r && c.g == pixel.g && c.b == pixel.b))) { bad += " " + path; break; }
+            }
+    Check("C18: the pictures have only palette colours and no half-transparent pixels", files == 11 && bad == "", $"{files} pictures{bad}");
+    int old = UnityEditor.AssetDatabase.FindAssets("LiberationSans").Length;
+    Check("C15: the new font is the standard font, and the old one is gone", TMP_Settings.defaultFontAsset && TMP_Settings.defaultFontAsset.name == "NotJamNovel13" && old == 0, $"standard {(TMP_Settings.defaultFontAsset ? TMP_Settings.defaultFontAsset.name : "none")}, {old} old files");
+}
+
 IEnumerator Run()
 {
     yield return Stones("Room01", 3, 5);
@@ -401,4 +689,11 @@ IEnumerator Run()
     yield return Doors("Room04", 1);
     yield return Doors("BossRoom", 1);
     yield return SplashChecks();
+    yield return Texts("MainMenu", 4);
+    yield return Texts("PaintingReveal", 2, "Part 1234567890 of 5");
+    yield return Texts("Ending", 4, "The painting is finished", "The journey continues...", "0 of 5 parts painted");
+    yield return Buttons("MainMenu", "StartButton", new Vector2(324f, 84f), -201f, -309f);
+    yield return Buttons("Ending", "MainMenuButton", new Vector2(300f, 66f), -300f, -390f);
+    yield return HpDrops();
+    yield return NothingPlain();
 }
