@@ -1441,3 +1441,33 @@ I chose the image, looked at the test pictures and asked for a rework. The AI pu
 I compared the pictures for each question and chose. The AI looked up which older checks measure places that change and listed them in the plan. Nothing in the game has changed yet.
 
 **Time spent:** About 20 minutes
+
+
+## 2026-12-29 · Session 43 · Backgrounds in Rooms 1 to 3 (HA04)
+
+**Goal:** Build task 1 of the backgrounds plan: the real walls of Rooms 1 to 3.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Approve the spec and the plan, build task 1 after my commit, then stop.
+
+**What the AI produced:**
+* The pictures `bg-room01` to `bg-room03` in their rooms, behind everything else.
+* A light line on top of every floor and platform, and a near-black gap in Room 2.
+* The camera in Room 1 a little further away, with walls up to the edges of the screen.
+* A new checks file, `backgrounds.cs`, with 13 checks.
+
+**Accepted:**
+* The task as planned.
+
+**Changed (and why):**
+* Nothing. The task was built as the plan says.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I tested everything myself before the commit. The AI ran the 13 new checks and the older ones for the whole game, Room 2, Room 3 and the characters. All passed, with no errors in the Console. Every hit box and every config is the same as before. One check of Room 4 fails for now, because it compares its brightness with the old plain wall of Room 3. Task 2 changes that check together with Room 4.
+
+**Time spent:** About 20 minutes
