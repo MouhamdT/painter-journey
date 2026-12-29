@@ -40,6 +40,18 @@ void Hold(Key key) { held.Add(key); PushKeys(); }
 void Release(Key key) { held.Remove(key); PushKeys(); }
 void ReleaseAll() { held.Clear(); PushKeys(); }
 
+// Unity normally sends the game no keys while another app is in front. During a play test it does.
+// Finish() puts both settings back.
+var input = InputSystem.settings;
+var oldBackground = input.backgroundBehavior;
+var oldEditorInput = input.editorInputBehaviorInPlayMode;
+void KeysWithoutFocus()
+{
+    input.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+    input.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+}
+void NormalKeys() { input.backgroundBehavior = oldBackground; input.editorInputBehaviorInPlayMode = oldEditorInput; }
+
 // --- Waiting: use these with "yield return" --------------------------------------------
 IEnumerator Frames(int count) { for (int i = 0; i < count; i++) yield return null; }
 IEnumerator Wait(float seconds) { float end = Time.time + seconds; while (Time.time < end) yield return null; }
@@ -53,7 +65,7 @@ var stack = new Stack<IEnumerator>();
 stack.Push(Run());
 int lastFrame = -1;
 UnityEditor.EditorApplication.CallbackFunction tick = null;
-void Finish(string how) { UnityEditor.EditorApplication.update -= tick; if (Application.isPlaying) ReleaseAll(); log.Add(how); }
+void Finish(string how) { UnityEditor.EditorApplication.update -= tick; if (Application.isPlaying) ReleaseAll(); NormalKeys(); log.Add(how); }
 tick = () =>
 {
     if (!Application.isPlaying) { Finish("ENDED Play Mode stopped before the checks finished"); return; }
@@ -72,5 +84,6 @@ tick = () =>
     }
     catch (System.Exception e) { Finish("ENDED " + e); }
 };
+KeysWithoutFocus();
 UnityEditor.EditorApplication.update += tick;
 return "started";

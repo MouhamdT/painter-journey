@@ -107,7 +107,7 @@ Backgrounds stay darker and simpler than the platforms. Only the floor and the p
 | `duck` | 32 × 32 | Rooms 1 to 4 | Retro Diffusion, RD Lite at 32 × 32 |
 | `paint-pot` | 32 × 32 | Rooms 1 to 4 | ChatGPT, cut to size in code |
 | `grey` | 51 × 77 | Boss room | ChatGPT, cut to size in code |
-| `painting` | 160 × 96 menu, 240 × 144 Ending, 320 × 192 painting screen, 440 × 264 boss room | Menu, painting screen, Ending, boss room | Gemini |
+| `painting` | 190 × 114, scaled in Unity: 1 in the menu, 4/3 in the Ending, 5/3 on the painting screen, 2 in the boss room | Menu, painting screen, Ending, boss room | Gemini |
 | `bg-room01` | 512 × 256 | Room 1 | Gemini |
 | `bg-room02` | 704 × 368 | Room 2 | Gemini |
 | `bg-room03` | 704 × 368 | Room 3 | Gemini |
@@ -116,7 +116,7 @@ Backgrounds stay darker and simpler than the platforms. Only the floor and the p
 | `bg-studio` | 640 × 360 | Menu, painting screen, Ending, credits | Gemini |
 | `music-rooms` | 60 to 90 s loop, `.ogg` | Rooms and boss | Stable Audio |
 
-**Cutting to size:** the four sizes of the painting come from one original, and each one divides into 5 equal parts. Backgrounds are scaled to their full width, and the extra rows are cut from the top only (32 for Room 1, 28 for the other rooms and the hall). The floor begins at the bottom edge, so never cut there.
+**Cutting to size:** the painting is one picture of 190 × 114, scaled in Unity, and divides into 5 equal parts of 38 pixels. Backgrounds are scaled to their full width, and the extra rows are cut from the top only (32 for Room 1, 28 for the other rooms and the hall). The floor begins at the bottom edge, so never cut there.
 
 **Budget and order:**
 
@@ -140,7 +140,7 @@ The other numbers are from Lesson 10 (December 2026). Check them in the tool fir
 | `splash`, `drip` | 16 × 16 px | Blobs, enemies |
 | `eyes-duck`, `eye-pot` | 32 × 32 px, only the eye pixels of `duck` and `paint-pot` | Room 4, glowing in the dark |
 | `grey-brush`, `grey-eye` | 16 × 77 and 6 × 6 px. The eye is white in the file, and code gives it its colour | The Grey |
-| `painting-frame` | one for each size of the painting | Menu, painting screen, Ending, boss room |
+| `painting-frame`, `painting-frame-gold` | 206 × 130 px, scaled with the painting | Menu, painting screen, Ending, boss room. The golden one only on the finished Ending |
 | `painting-grey` | same as `painting` | Unpainted parts, boss room |
 | `button`, `button-selected`, `panel` | 9-slice | Menu, Ending, credits |
 | `hp-full`, `hp-empty` | 16 × 16 px | HUD |
@@ -214,7 +214,7 @@ One object, full body, centred, facing right. Transparent background. No text, n
 
 ### `painting` (style v1)
 
-Attach the anchor, so the painter in part 5 looks the same.
+In Gemini, attach the anchor, enlarged as `ArtSource/reference/painter-large.png`, so the painter in part 5 looks the same.
 
 ```text
 A happy, colourful landscape painting. This picture is the one bright place in a dark game: full daylight, clear strong colours, a light sky, no heavy shadows. For this picture only, the mood is happy and hopeful, not dark or tense. One wide sky blue sky with a few cream clouds and one green meadow run through the whole picture. From left to right, in five equal parts: an open meadow with a yellow sun; a small cream house with an orange-red roof; a big green tree with orange-red apples; a sky blue pond with a cream duck with an orange-red beak; the painter from the attached image, painting at an easel. Each thing stays inside its own fifth of the picture. Leave some extra sky at the top and grass at the bottom. In the same style as the attached image. Drawn as low-resolution pixel art, 320 pixels wide, with visible square pixels, all the same size.
@@ -226,7 +226,7 @@ One full scene that fills the whole image to the edges. No other people, no text
 
 ### `bg-room01` (style v1)
 
-Attach the anchor.
+In Gemini, attach the anchor, enlarged as `ArtSource/reference/painter-large.png`.
 
 ```text
 The entrance hall of an old, abandoned house, seen straight from the side. On the left third, a closed double front door with an arched window above it. Next to it, a coat stand with one old coat. A few old portraits on the wall with faces too dark to see. An unlit chandelier hangs on a long chain, well below the top. On the right, a small, faint staircase drawn flat against the back wall, almost as dark as the wall. The area around the door is calm and empty. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 512 pixels wide, with visible square pixels, all the same size.
@@ -238,7 +238,7 @@ One full scene that fills the whole image to the edges. No living people or anim
 
 ### `bg-room02` (style v1)
 
-Attach the anchor.
+In Gemini, attach the anchor, enlarged as `ArtSource/reference/painter-large.png`.
 
 ```text
 A long picture gallery in an old, abandoned house, seen straight from the side. Crooked, empty picture frames of different sizes hang on the wall. About a third of the way from the left, a big crack runs down the wall to the bottom edge. The rest of the wall is plain. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 704 pixels wide, with visible square pixels, all the same size.
@@ -250,10 +250,10 @@ One full scene that fills the whole image to the edges. No living people or anim
 
 ### `bg-room03` (style v1)
 
-Attach the anchor.
+In Gemini, attach the anchor, enlarged as `ArtSource/reference/painter-large.png`.
 
 ```text
-The inside of a tall, old stairwell in an abandoned house, seen straight from the side. Four high, narrow windows with round tops and weak grey moonlight. Faint old stairs with a thin handrail go up along the back wall, flat against it, almost as dark as the wall. Everything pulls the eye upwards. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 704 pixels wide, with visible square pixels, all the same size.
+The inside of a tall, old stairwell in an abandoned house, seen straight from the side. Four high, narrow windows with round tops and weak grey moonlight. Faint old stairs with a thin handrail go up along the back wall, flat against it, almost as dark as the wall. Everything pulls the eye upwards. Nothing else is in the room: the wall is plain and smooth, the window glass is mid grey, and there are no bricks, no columns, no plants, no furniture, no rubble and no beams of light. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 704 pixels wide, with visible square pixels, all the same size.
 
 Pixel art for a 2D side-view game. Chunky, simple shapes with a clean pixel grid, flat colour areas, no blur and no smooth gradients. Only these eight colours: near black #1B1A1F, dark grey #3A3A3A, mid grey #77767D, cream #F0DFB8, yellow #F2D27A, orange-red #E0603A, sky blue #7EC8E3, green #6DBE5A. Side view at eye level, light from the top left. The mood is dark, tense and hopeful.
 
@@ -262,7 +262,7 @@ One full scene that fills the whole image to the edges. No living people or anim
 
 ### `bg-room04` (style v1)
 
-Attach the anchor.
+In Gemini, attach the anchor, enlarged as `ArtSource/reference/painter-large.png`.
 
 ```text
 The cellar of an old, abandoned house, seen straight from the side. Low brick arches along the back wall. Shelves with old dusty jars between the arches. Three statues covered with sheets stand on the bottom edge, with only the shape of a head and shoulders under the cloth. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 704 pixels wide, with visible square pixels, all the same size.
@@ -274,7 +274,7 @@ One full scene that fills the whole image to the edges. No living people or anim
 
 ### `bg-hall` (style v1)
 
-Attach the anchor.
+In Gemini, attach the anchor, enlarged as `ArtSource/reference/painter-large.png`.
 
 ```text
 The great hall of an old, abandoned house, seen straight from the side. The middle of the wall is empty and flat near black, about 70 percent of the image's width and 80 percent of its height, because a painting goes there. Heavy, torn curtains hang open at the far left and the far right. The top eighth of the image is only plain dark wall or ceiling, because it will be cut off. Use only near black, dark grey and a little mid grey here, with low contrast, so characters in front of it stay easy to see. Flat view of one back wall, with no perspective and no floor. The wall goes down to the bottom edge of the image, and everything that stands in the room touches that bottom edge. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 704 pixels wide, with visible square pixels, all the same size.
@@ -286,7 +286,7 @@ One full scene that fills the whole image to the edges. No living people or anim
 
 ### `bg-studio` (style v1)
 
-Attach the anchor.
+In Gemini, attach the anchor, enlarged as `ArtSource/reference/painter-large.png`.
 
 ```text
 A quiet corner of a painter's old studio at night, seen straight from the side. The middle 60 percent of the width is empty, dark wall, because a painting and text go there. In the left fifth, a narrow window with weak moonlight and a canvas covered with a sheet. In the right fifth, a small wooden table with one lit lamp, a few jars and brushes. Use near black, dark grey and mid grey, with yellow and cream only on the lamp and the light around it. In the same style as the attached image, but don't draw the character from it. Drawn as low-resolution pixel art, 640 pixels wide, with visible square pixels, all the same size.
@@ -314,6 +314,14 @@ Each note says what drifted and what fixed it.
 - **`duck`, second try (2026-12-25):** RD Lite with the sketch and `palette-duck.hex` gave a clean duck shape and no orange-red, but the greys were swapped (mid grey body, near black outline), the eyes had no pupils, and there was yellow on the beak and a foot. Fixed in code instead of a new try. In the Unity test the dark body blends into a dark grey wall, but the outline and the eyes keep it easy to see.
 - **`paint-pot`, first try (2026-12-25):** ChatGPT got the design right at once: one eye, three brushes and paint over the rim. The large image was taller than wide, so ChatGPT made its own 32 × 32 version with shorter brushes, in our exact colours and with a transparent background. It was better than the version Claude Code shrank from the large image, so that one wasn't used.
 - **`grey`, first try (2026-12-25):** ChatGPT followed the prompt and made its own 51 × 77 version, used without any change. In the Unity test it fits the boss's hit box. The empty hood is hard to see on a near-black wall, so check it again with the eye and the painting in place.
+- **`painting`, chosen image (2026-12-27):** more than three tries in ChatGPT and four in Gemini, all with the same prompt. The chosen one is from Gemini. Its pixels are even, but it is 192 pixels wide, not 320. The tool added dark green shadows and brown wood, which aren't in the palette, so they become green and orange-red in code. The tree and the pond were wider than their fifth of the picture, so they were redrawn smaller in code. Shrinking alone would have broken the 1 px outline.
+- **`bg-room01`, chosen image (2026-12-27):** Gemini followed the prompt: flat wall, only greys, no floor, no person. The image is really 256 × 144 pixels, so exactly 2× gives the planned size. Its wallpaper stripes were too strong behind the characters and are removed in code. The right portrait hung exactly behind the paint pot, so it moved up.
+- **`bg-room02`, chosen image (2026-12-27):** Gemini followed the prompt: crooked empty frames, one crack, flat wall, only greys. The image is really 320 × 180 pixels. Scaling that to 704 would give uneven pixels, so it is shown at 2× and the missing wall is added in code instead of cutting rows at the top. All new columns are on the left, so the crack ends above the gap in the floor. Three frames moved, because they touched the paint pots.
+- **`bg-room03`, first image (2026-12-27):** Gemini added blue windows, green plants, brown wood, bricks, rubble and beams of light. Tested in Room 3 in colour and in greys only: the duck and the platforms were hard to see, and the bright stairs looked like something to climb. Not used. The prompt now says that nothing else is in the room.
+- **`bg-room03`, chosen image (2026-12-29):** with the new sentence Gemini drew only the windows and the stairs on a plain wall. The file was smaller (1408 × 792) and its pixels weren't on an even grid, so the few shapes were redrawn in code. The black area under the stairs looked like real ground, so only thin lines are left. The duck was easier to see on the black, so check it again in motion.
+- **`bg-room04`, chosen image (2026-12-29):** Gemini followed the prompt: three covered statues without eyes, flat arches, shelves, only greys. The image is really 256 × 144 pixels and is shown at 2×. Its arches repeat every 87 pixels, so the missing wall could be added without a seam. The new wall has a fourth arch, and the third one is empty, so there are still three statues and the duck stands in front of plain bricks.
+- **`bg-hall`, chosen image (2026-12-29):** the curtains and the empty wall are right, but Gemini added a golden candlestick, rubble, a red chair, a plant and coloured sparks. They stood in front of a plain wall, so they were removed in code instead of a new try. The curtains were brighter than the characters and looked like tree trunks, also after a first correction, so they were drawn new in code: tied back, with pleats and a torn hem. In the game they were still as dark grey as the Grey's cloak, so later that day they became near black, with only a few thin pleats, the edge, the cord and the hem in dark grey.
+- **`bg-studio`, chosen image (2026-12-29):** Gemini followed the prompt: empty middle, covered canvas and moonlight on the left, lamp on the right. But its pixels were bigger than in the rooms (192 × 108), the window was crooked and the light around the lamp was a hard yellow circle. So the scene was drawn new in code with the same layout, at 320 × 180 pixels shown at 2×, like Rooms 2 to 4 and the hall.
 
 ## For the build steps
 
@@ -323,17 +331,21 @@ What the first art step has to change in the game, found by comparing this guide
 
 - **Characters, stroke and blobs:** done on 2026-12-27, see `Docs/Specs/characters.md`. The scale, the facing, the hit flash, the eyes in Room 4 and the Grey's eye and brush are finished.
 - **Scale:** floors, walls and platforms are still 1 × 1 squares stretched by their scale. With real sprites the scale becomes 1, the collider gets the old size, and they use Draw Mode Tiled. Two children undo their parent's scale today and change too: `ShooterRider` (Room 3) and `ClosedBlock` (the doors).
+- **Light line:** since 2026-12-29 every floor and platform has a child `LightLine`, a mid grey line 4 pixels high. It makes them visible on the dark walls. When the real floor and platform pictures come, they bring their own bright edge, and `LightLine` goes away. So do the four plain pieces under `OutsideWalls` in Room 1.
+- **Room 4:** done on 2026-12-29. `bg-room04` is on `BackWall` and uses the lit material, so the darkness works on it.
 - **Old colours:** Unity multiplies a sprite by its colour, so that colour becomes white. The HUD and the buttons swap sprites instead of colours. The camera background becomes `#1B1A1F`, also so the gap in Room 2 is dark.
 
 **Boss room**
 
-- **Painting:** the colour returns today by tinting plain squares. A real picture can't lose its colour that way, so it needs a shader or a grey copy that fades out. Only the painting gets its colour back. The hall stays grey.
+- **Painting:** done on 2026-12-29. The small shader `SpriteColorReturn` mixes `painting-grey` and `painting`, and `ColorReturn` tells it how much. Only the painting gets its colour back. The hall and the frame stay grey.
+- **Size of the painting:** `painting-190x114.png` at 2× is 380 × 228 pixels. In the test it fits between the curtains with a frame around it, and all of its pixels are even. The planned 440 × 264 would make them uneven.
+- **Size of the painting on the screens:** tested at 1920 × 1080 with camera size 5.625. All pixels are even at 1× on the menu (190 × 114), 4/3× in the Ending (about 253 × 152) and 5/3× on the painting screen (about 317 × 190). These sizes are close to the planned ones. The floor line of `bg-studio` lies between "Part 1 of 5" and "Press Space to continue", so the texts can stay where they are.
 
 **Screens**
 
-- **Cameras:** the menu, painting screen and Ending go from size 5 to 5.625. Then `bg-studio` fills the screen and one art pixel is exactly 3 × 3 screen pixels. In the rooms it isn't a whole number: 3.375 in Room 1 and 2.5 in the other rooms and the boss room.
-- **Pixel Perfect Camera:** tested in Room 2 on 2026-12-27 at 1920 × 1080 on a frozen picture, nothing saved. Without it, some pixels are 2 and some 3 screen pixels wide. With Stretch Fill and a reference of 768 × 432 the room keeps its size and all pixels look equally big, but their edges are a little soft. With Windowbox everything is sharp, but the game shrinks to 80 % with a black border. Without a crop the camera shows the space outside the room. Decide this in the step with the backgrounds.
-- **Painting:** the panels and the frame on the menu and the Ending get the new sizes, 5 × 3 and 7.5 × 4.5 units.
+- **Cameras:** done on 2026-12-29. The menu, painting screen and Ending have size 5.625, so `bg-studio` fills the screen and one art pixel is exactly 3 × 3 screen pixels. Room 1 has the same size. In the other rooms and the boss room it is 2.5, so they use the Pixel Perfect Camera.
+- **Pixel Perfect Camera:** done on 2026-12-29 in Rooms 2 to 4 and the boss room, with 32 pixels per unit, a reference of 768 × 432 and Stretch Fill. The room keeps its size, and all pixels are equally big, with slightly soft edges. Without it, some were 2 and some 3 screen pixels wide. The other screens don't need it: their pixels are exactly 3 × 3.
+- **Painting:** done on 2026-12-29 on the menu, the painting screen and the Ending. The sizes are in `Docs/Specs/backgrounds.md`.
 
 **Sound**
 

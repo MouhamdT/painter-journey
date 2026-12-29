@@ -44,19 +44,19 @@ float Radius() => lamp.enabled ? lamp.pointLightOuterRadius : 0f;
 Color[] Seen(params Vector2[] places)
 {
     var cam = Comp<Camera>();
-    var target = new RenderTexture(960, 540, 24);
+    var target = new RenderTexture(1920, 1080, 24);
     cam.targetTexture = target;
     cam.Render();
     var before = RenderTexture.active;
     RenderTexture.active = target;
-    var picture = new Texture2D(960, 540, TextureFormat.RGB24, false);
-    picture.ReadPixels(new Rect(0, 0, 960, 540), 0, 0);
+    var picture = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+    picture.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
     picture.Apply();
     var colors = new Color[places.Length];
     for (int i = 0; i < places.Length; i++)
     {
         Vector3 view = cam.WorldToViewportPoint(places[i]);
-        colors[i] = picture.GetPixel((int)(view.x * 960f), (int)(view.y * 540f));
+        colors[i] = picture.GetPixel((int)(view.x * 1920f), (int)(view.y * 1080f));
     }
     cam.targetTexture = null;
     RenderTexture.active = before;
@@ -65,6 +65,8 @@ Color[] Seen(params Vector2[] places)
     Object.Destroy(target);
     return colors;
 }
+// The brightness of the plain wall in the picture (#3A3A3A) and of the floor (#4C4C4C).
+const float WallGrey = 58f / 255f, FloorGrey = 76f / 255f;
 bool Is(Color c, float r, float g, float b) => Near(c.r, r / 255f, 0.05f) && Near(c.g, g / 255f, 0.05f) && Near(c.b, b / 255f, 0.05f);
 
 IEnumerator JumpTo(Key side, System.Func<float> stopX)
@@ -92,9 +94,10 @@ IEnumerator Run()
     Vector2 me = body.position;
     // One pixel of each eye of the pictures, counted from the top left of the 32 x 32 pixels.
     Vector2 EyePixel(Health enemy, int x, int y) => enemy.transform.Find("Art").TransformPoint(new Vector3((x - 15.5f) / 32f, (15.5f - y) / 32f, 0f));
-    var c = Seen(me + new Vector2(2f, 0.5f), me + new Vector2(8f, 0.5f), new Vector2(5f, 6f), EyePixel(chaser, 17, 6), EyePixel(chaser, 26, 7), EyePixel(middle, 13, 22), EyePixel(high, 13, 22));
+    // Three plain places of the wall picture: 2 and 8 units away from the player, and far away.
+    var c = Seen(new Vector2(-7.61f, -1.81f), new Vector2(-1f, -3.53f), new Vector2(8f, -2f), EyePixel(chaser, 17, 6), EyePixel(chaser, 26, 7), EyePixel(middle, 13, 22), EyePixel(high, 13, 22));
     Check("C3: the light's radius is 6", Near(Radius(), 6f, 0.01f), $"radius {Radius():F2}");
-    Check("C3: 2 units away is bright, 8 units away and the far corner are almost black", c[0].grayscale > 0.45f && c[1].grayscale < 0.08f && c[2].grayscale < 0.08f, $"brightness {c[0].grayscale:F2}, {c[1].grayscale:F2}, {c[2].grayscale:F2}");
+    Check("C3: the wall has its full brightness 2 units away, and is almost black 8 units away and far away", c[0].grayscale > 0.9f * WallGrey && c[1].grayscale < 0.15f * WallGrey && c[2].grayscale < 0.15f * WallGrey, $"{c[0].grayscale / WallGrey:P0}, {c[1].grayscale / WallGrey:P0} and {c[2].grayscale / WallGrey:P0} of its brightness");
     Check("C1: all four eyes glow in the dark", Is(c[3], 242, 210, 122) && Is(c[4], 242, 210, 122) && Is(c[5], 224, 96, 58) && Is(c[6], 224, 96, 58), $"Chaser #{ColorUtility.ToHtmlStringRGB(c[3])}, Shooters #{ColorUtility.ToHtmlStringRGB(c[5])} #{ColorUtility.ToHtmlStringRGB(c[6])}");
 
     // C2: the light moves with the player
@@ -136,17 +139,13 @@ IEnumerator Run()
     yield return Until(() => glow.enabled, 3f);
     float opened = Time.time - killed;
     yield return Frames(3);
-    var spots = new[] { new Vector2(-8f, 6f), new Vector2(4f, -2f), new Vector2(-4f, -4.5f), new Vector2(-9f, -1.5f) };
+    var spots = new[] { new Vector2(-7.61f, -1.81f), new Vector2(8f, -2f), new Vector2(-4f, -4.5f), new Vector2(-3.75f, 2.79f) };
     var lit = Seen(spots);
     Check("C5: the door opens 0.5 s after the last enemy, and the room has full brightness", Near(opened, 0.5f, 0.06f) && Near(room.intensity, 1f, 0.001f) && !lamp.enabled, $"{opened:F2} s, brightness {room.intensity:F2}, painter's light {lamp.enabled}");
-    SceneManager.LoadScene("Room03");
-    yield return null;
-    yield return Until(() => Scene() == "Room03", 5f);
-    yield return Frames(3);
-    var normal = Seen(spots);
+    var real = new[] { WallGrey, WallGrey, FloorGrey, WallGrey };
     float off = 0f;
-    for (int i = 0; i < spots.Length; i++) off = Mathf.Max(off, Mathf.Abs(lit[i].grayscale - normal[i].grayscale));
-    Check("C5: the lit room is as bright as Room03", off < 0.02f, $"biggest difference {off:F3}");
+    for (int i = 0; i < spots.Length; i++) off = Mathf.Max(off, Mathf.Abs(lit[i].grayscale - real[i]));
+    Check("C5: in the lit room the wall and the floor have their real brightness", off < 0.02f, $"biggest difference {off:F3}");
 
     // C7 and C8: the way up, and the next ledge is visible each time
     yield return Fresh();
@@ -157,16 +156,16 @@ IEnumerator Run()
     Check("C7: a full jump from the floor lands on the first ledge", Stands(-0.75f), "lands at " + At(body.position));
     Place(-3f, -0.75f);
     yield return Wait(0.1f);
-    var next = Seen(new Vector2(-0.8f, 0.75f), new Vector2(-0.8f, 0.3f));
+    var next = Seen(new Vector2(-0.75f, 0.94f), new Vector2(-0.75f, 0.33f));
     float contrast = Mathf.Abs(next[0].grayscale - next[1].grayscale);
-    Check("C8: from there the middle ledge is visible", Vector2.Distance(body.position, new Vector2(-1f, 1f)) < 6f && contrast > 0.08f, $"brightness {next[0].grayscale:F2} on {next[1].grayscale:F2}");
+    Check("C8: from there the line of the middle ledge is visible", Vector2.Distance(body.position, new Vector2(-1f, 1f)) < 6f && contrast > 0.08f, $"brightness {next[0].grayscale:F2} on {next[1].grayscale:F2}");
     yield return JumpTo(Key.D, () => -0.2f);
     Check("C7: a full jump lands on the middle ledge", Stands(1.75f), "lands at " + At(body.position));
     Place(2f, 1.75f);
     yield return Wait(0.1f);
-    next = Seen(new Vector2(5.7f, 3.25f), new Vector2(5.7f, 2.8f));
+    next = Seen(new Vector2(5.7f, 3.44f), new Vector2(5.7f, 2.8f));
     contrast = Mathf.Abs(next[0].grayscale - next[1].grayscale);
-    Check("C8: from there the high ledge is visible", Vector2.Distance(body.position, new Vector2(5.5f, 3.5f)) < 6f && contrast > 0.08f, $"brightness {next[0].grayscale:F2} on {next[1].grayscale:F2}");
+    Check("C8: from there the line of the high ledge is visible", Vector2.Distance(body.position, new Vector2(5.5f, 3.5f)) < 6f && contrast > 0.08f, $"brightness {next[0].grayscale:F2} on {next[1].grayscale:F2}");
     yield return JumpTo(Key.D, () => 6.2f);
     Check("C7: a full jump lands on the high ledge", Stands(4.25f), "lands at " + At(body.position));
 

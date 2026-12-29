@@ -17,6 +17,7 @@ Room 4 is the scariest room. It's almost black, and the player only sees a circl
 | Element | Decision |
 |---|---|
 | Scene | `Assets/_Game/Scenes/Room04.unity`, a copy of Room03 with the same size and the same fixed camera. No moving platforms |
+| Wall | The cellar, `bg-room04`, since the backgrounds spec. It reacts to the light. The floor and the ledges have a light line on top |
 | Floor | One piece, top at y = −4, no gap. The player starts at x = −9 |
 | First ledge | x −6 to −3, top at y = −1.5. Nobody stands on it |
 | Middle ledge | x −1 to 2, top at y = 1.0 |
@@ -31,7 +32,7 @@ Room 4 is the scariest room. It's almost black, and the player only sees a circl
 | Finding the way | From the edge of each ledge, the next one is close enough to be inside the first circle of light |
 | Order of screens | ... → Room03 → painting (part 3) → Room04 → painting (part 4) → Ending. Since the boss spec, BossRoom comes before the Ending |
 | HP, falls and death | As in Room 3: 3 HP at the start, a fall costs no HP, death restarts Room04 |
-| Painting, part 4 | Sky and grass as in the other parts, a blue pond (#3F8FC4) in the grass, and a white duck (#F5F5F0) with an orange beak (#E8A33D) on it |
+| Painting, part 4 | The pond with the duck, `painting-part4` of the real painting (backgrounds spec) |
 | Ending | Every painted part in colour and the number of parts, "5 of 5" since the boss spec |
 
 ## Acceptance criteria
@@ -40,12 +41,12 @@ To start here quickly, open `Assets/_Game/Scenes/Room04.unity` and press Play.
 
 1. When I open Room04 and press Play, the room is almost black. I see a circle of light around the player at x = −9, two yellow eyes on the floor, two orange eyes higher up and the 3 HP pips.
 2. When I run, the light moves with the player.
-3. With the player at the start, the light's radius is 6. A spot 8 units away is almost black, and a spot 2 units away is bright.
+3. With the player at the start, the light's radius is 6. A place on the wall 8 units away is almost black, and one 2 units away has its full brightness (since the backgrounds spec the wall is a picture).
 4. When the first enemy dies, the radius grows to 8 in 0.5 s. When the second one dies, it grows to 10.
-5. When the last enemy dies, the whole room is as bright as Room 3 after 0.5 s, and the door opens at the same time.
+5. When the last enemy dies, the whole room is as bright as Room 3 after 0.5 s: the cellar and the floor have their real colours. The door opens at the same time.
 6. When a Shooter fires, its blob is clearly visible the whole way, also outside the circle.
 7. With the player on the floor, a full jump lands on the first ledge. From there a full jump lands on the middle ledge, and from its right edge a full jump lands on the high ledge.
-8. With the player at the right edge of the first ledge, the left end of the middle ledge is inside the circle of light. The same is true from the middle ledge to the high ledge.
+8. With the player at the right edge of the first ledge, the left end of the middle ledge is inside the circle of light, and I see its light line. The same is true from the middle ledge to the high ledge.
 9. When the Chaser notices the player, its eyes move with it. When an enemy dies, its eyes disappear with it.
 10. When the player dies, the light goes out in 0.5 s, and Room04 restarts about 1 s after the death with a radius of 6 and all three enemies.
 11. With only two of the three enemies dead, when I wait 2 s, the door stays closed and the room stays dark.

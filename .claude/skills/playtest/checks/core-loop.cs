@@ -133,9 +133,9 @@ IEnumerator Run()
     float wipeStart = Time.time;
     yield return Until(() => wipe.localScale.y > 1f, 3f);
     var mask = wipe.GetComponentInChildren<SpriteMask>().bounds;
-    yield return Until(() => wipe.localScale.y > 5.999f, 3f);
+    yield return Until(() => wipe.localScale.y > 5.937f, 3f);
     float wiped = Time.time - wipeStart;
-    Check("Reveal: the wipe is over panel 2 and starts at the top", Near(mask.center.x, -2f, 0.01f) && Near(mask.max.y, 3.5f, 0.01f) && mask.size.y < 2f, $"centre x {mask.center.x:F2}, top y {mask.max.y:F2}");
+    Check("Reveal: the wipe is over panel 2 and starts at the top", Near(mask.center.x, -1.98f, 0.01f) && Near(mask.max.y, 3.41f, 0.01f) && mask.size.y < 2f, $"centre x {mask.center.x:F2}, top y {mask.max.y:F2}");
     Check("Reveal: the wipe takes 1.5 s", Near(wiped, 1.5f, 0.06f), $"{wiped:F2} s");
     yield return Wait(0.3f);
     Check("Reveal: the second one says \"Part 2 of 5\"", Shows("Part 2 of 5"), "found " + Shows("Part 2 of 5"));

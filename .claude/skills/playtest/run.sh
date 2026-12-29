@@ -32,7 +32,7 @@ U console clear >/dev/null
 U editor.playmode start >/dev/null
 WaitPlaying True || Fail "Play Mode did not start. Check for compile errors."
 
-# Simulated keys only reach the game while the Game view has the focus.
+# Start with the Game view in front. driver.cs keeps the keys on if another app comes to the front.
 Eval 'var w = UnityEditor.EditorWindow.GetWindow(System.Type.GetType("UnityEditor.GameView,UnityEditor"), false, null, true); w.Focus(); return "focused";' >/dev/null
 
 driver="$(mktemp -d)/driver.cs"

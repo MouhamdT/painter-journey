@@ -18,7 +18,7 @@ These are the values from the interview. All the numbers in the first table live
 
 | Scene layout (Room01) | Position and size, in world units |
 |---|---|
-| Camera | The template camera, unchanged: orthographic size 5, at (0, 0, −10), showing about x −8.9 to 8.9 and y −5 to 5 |
+| Camera | At (0, 0, −10), orthographic size 5.625, showing x −10 to 10 and y −5.625 to 5.625 (backgrounds spec, before it was 5) |
 | Inside of the room | x from −8 to 8, y from −4 to 4 (16 wide, 8 tall) |
 | Floor | Top at y = −4, 1 thick, x from −9 to 9 |
 | Left and right walls | Inner faces at x = −8 and x = 8, 1 thick, y from −5 to 5 |
@@ -26,7 +26,7 @@ These are the values from the interview. All the numbers in the first table live
 | Platform | x from 1 to 5 (4 wide), top at y = −1.5 (2.5 above the floor), 0.5 thick, so its underside is at y = −2 |
 | Player | 1 wide × 1.5 tall. Starts standing on the floor at x = −6 (centre y = −3.25), facing right |
 | Facing | The picture of the painter turns to the side it faces. It bobs while it runs on the ground (characters spec) |
-| Colors | The painter has its real picture since the characters spec. The room still has placeholder flat greys: dull grey background, darker grey floor, walls, ceiling and platform |
+| Colors | The painter has its real picture since the characters spec. The wall behind the room has its picture and the floor and the platform have a light line on top since the backgrounds spec. The floor, walls, ceiling and platform are still flat placeholder greys |
 
 On a moving platform (room-03 spec), the platform's speed is added to the player's. The player keeps it in the air until it lands. On normal ground it is 0, so nothing below changes.
 
@@ -98,7 +98,7 @@ How to measure in Play Mode:
 - The brush attack and the Attack action on Space and J (brush-attack spec). The facing exists so the attack has a direction later.
 - Enemies (enemy-type-a and enemy-type-b specs).
 - Room clear and the door (room-clear-door spec).
-- Camera follow or any camera change. The template camera stays as it is.
+- Camera follow. The camera doesn't move. Its size was changed later (backgrounds spec, see the Camera line above).
 - Pause: Esc does nothing in this spec. There's no pause menu in HA02.
 - Main menu, the painting reveal and the Ending scenes.
 - Coyote time and a jump buffer: possible feel upgrades after playtesting.

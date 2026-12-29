@@ -30,7 +30,7 @@ Room 3 turns the fight upwards. The door is high above the floor, and the only w
 | Room clear | All three enemies dead, in any order. Then the door opens after 0.5 s |
 | Order of screens | ... → Room02 → painting (part 2) → Room03 → painting (part 3) → Ending. Since the room-04 spec, Room04 comes before the Ending |
 | HP and death | As in Room 2: 3 HP at the start, and death restarts Room03 |
-| Painting, part 3 | Sky and grass as in the other parts, and a tree from simple shapes: a brown trunk (#6B4A2F), a dark green crown (#3E8E41) and three red apples (#D8483A) |
+| Painting, part 3 | The tree with the red apples, `painting-part3` of the real painting (backgrounds spec) |
 | Ending | Every painted part in colour and the number of parts, "5 of 5" since the boss spec |
 
 ## Acceptance criteria

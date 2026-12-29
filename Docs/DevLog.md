@@ -1194,3 +1194,435 @@ I checked the characters in the game myself. The AI compared all hit boxes and c
 I checked the corrected lines myself. The review agent ran all seven play-test files itself, and all 283 checks passed. The AI that built the feature checked the finding in the spec before correcting it.
 
 **Time spent:** About 15 minutes
+
+
+## 2026-12-27 · Session 35 · The painting (HA04)
+
+**Goal:** Generate the painting, the most important picture of the game.
+
+**Model:** Gemini and ChatGPT for the images, Claude Opus 5.6 (Claude Code desktop app) for the prompt and the checks.
+
+**Key prompts (summarised):**
+* The saved prompt `painting` (style v1) with the enlarged painter as the reference image, in both tools.
+* Check the image I chose against the style guide.
+* Make the tree and the pond smaller, so they fit their parts.
+
+**What the AI produced:**
+* More than three images from ChatGPT and four from Gemini.
+* A version of the chosen image for the game, in the 8 palette colours and cut to 190 × 114 pixels.
+
+**Accepted:**
+* One image from Gemini. I liked it best.
+
+**Changed (and why):**
+* The dark green shadows became green and the brown wood became orange-red, because these colours aren't in the palette.
+* The tree and the pond are redrawn smaller. They were wider than their parts, so a piece of the tree would have appeared one room too early.
+
+**Rejected (and why):**
+* All the other images, because I liked the chosen one more.
+
+**How I verified it:**
+I compared the images from both tools and chose one. The AI measured its pixel grid, its colours and the position of each thing in the five parts. It isn't in the game yet.
+
+**Time spent:** About 15 minutes
+
+
+## 2026-12-27 · Session 36 · Background for Room 1 (HA04)
+
+**Goal:** Generate the entrance hall, the background of Room 1.
+
+**Model:** Gemini for the image, Claude Opus 5.6 (Claude Code desktop app) for the prompt, the changes and the test in Unity.
+
+**Key prompts (summarised):**
+* The saved prompt `bg-room01` (style v1) with the enlarged painter as the reference image.
+* Check the image I chose for the first room.
+
+**What the AI produced:**
+* The entrance hall from Gemini.
+* A version for the game, 512 × 256 pixels in three greys, and pictures of it in Room 1 behind the real characters.
+
+**Accepted:**
+* The image I chose. It is flat and dark and has only greys, as the prompt asks.
+
+**Changed (and why):**
+* The wallpaper stripes are gone, because they were too strong behind the characters.
+* The right portrait hangs higher, because the paint pot stood exactly in front of it.
+
+**Rejected (and why):**
+* The version with near-black stripes, for the same reason.
+
+**How I verified it:**
+I chose the image. The AI put it into Room 1 as a test, without saving the scene, and checked that every character is easy to see where it starts. It isn't in the game yet.
+
+**Time spent:** About 10 minutes
+
+
+## 2026-12-27 · Session 37 · Background for Room 2 (HA04)
+
+**Goal:** Generate the picture gallery, the background of Room 2.
+
+**Model:** Gemini for the image, Claude Opus 5.6 (Claude Code desktop app) for the prompt, the changes and the test in Unity.
+
+**Key prompts (summarised):**
+* The saved prompt `bg-room02` (style v1) with the enlarged painter as the reference image.
+* Check the image I downloaded for Room 2.
+
+**What the AI produced:**
+* The picture gallery from Gemini.
+* A version for the game, 704 × 368 pixels in three greys, and pictures of it in Room 2 behind the real characters.
+
+**Accepted:**
+* The image I chose. It has the crack, the crooked empty frames and a calm wall.
+
+**Changed (and why):**
+* More plain wall on the left and at the top, because the image was smaller than the room. The crack now ends above the gap in the floor.
+* Two frames at the edges are gone, because the image cut them off.
+* Three frames moved, because two frames touched the paint pots.
+* The light line low on the wall is dark now, because it ran through the duck's head.
+
+**Rejected (and why):**
+* Scaling the image up to the full width, because the pixels would become uneven.
+
+**How I verified it:**
+I chose the image. The AI put it into Room 2 as a test, without saving the scene, and checked that every character is easy to see where it starts. It isn't in the game yet.
+
+**Time spent:** About 10 minutes
+
+
+## 2026-12-29 · Session 38 · Background for Room 3 (HA04)
+
+**Goal:** Generate the stairwell, the background of Room 3.
+
+**Model:** Gemini for the images, Claude Opus 5.6 (Claude Code desktop app) for the prompt, the redrawing and the tests in Unity.
+
+**Key prompts (summarised):**
+* The saved prompt `bg-room03` (style v1) with the enlarged painter as the reference image.
+* The same prompt with one more sentence: nothing else is in the room.
+* Check both images in the real room, then keep the version where the stairs are only thin lines.
+
+**What the AI produced:**
+* Two stairwells from Gemini.
+* Two versions of the second one for the game, 704 × 368 pixels in three greys, and pictures of them in Room 3 behind the real characters.
+
+**Accepted:**
+* The second image, with stairs made of thin lines.
+
+**Changed (and why):**
+* The windows and the stairs are redrawn in code, because the pixels in the file weren't even.
+* The black area under the stairs is gone, because it looked like ground the player can walk on.
+
+**Rejected (and why):**
+* The first image. It had blue windows, green plants, bricks and rubble. The duck and the platforms were hard to see, and colour should only come back with the painting.
+
+**How I verified it:**
+I compared both versions in pictures of the real room and chose one. The AI made these pictures in Unity without saving the scene. It isn't in the game yet, and it wasn't tested in motion.
+
+**Time spent:** About 20 minutes
+
+
+## 2026-12-29 · Session 39 · Background for Room 4 (HA04)
+
+**Goal:** Generate the cellar, the background of the dark Room 4.
+
+**Model:** Gemini for the image, Claude Opus 5.6 (Claude Code desktop app) for the prompt, the changes and the test in Unity.
+
+**Key prompts (summarised):**
+* The saved prompt `bg-room04` (style v1) with the enlarged painter as the reference image.
+* Check the image I downloaded for Room 4.
+
+**What the AI produced:**
+* The cellar from Gemini.
+* A version for the game, 704 × 368 pixels in three greys, and pictures of it in Room 4, with the light on and in the dark.
+
+**Accepted:**
+* The image I chose. The covered statues fit the scariest room, and they have no eyes, so they don't look like enemies.
+
+**Changed (and why):**
+* The wall is wider and higher, because the image was smaller than the room. It has a fourth arch now.
+* The third arch is empty, because the duck was hard to see in front of a statue.
+* Most light edges on the bricks are gone, so the wall is calmer.
+
+**Rejected (and why):**
+* The version with four statues, because of the duck.
+
+**How I verified it:**
+I chose the image. The AI put it into Room 4 as a test, without saving the scene, and started the game for a moment to see it with only the painter's light. The eyes and the blobs are easy to see in the dark. It isn't in the game yet.
+
+**Time spent:** About 15 minutes
+
+
+## 2026-12-29 · Session 40 · Background for the boss hall (HA04)
+
+**Goal:** Generate the great hall, the background of the boss room.
+
+**Model:** Gemini for the image, Claude Opus 5.6 (Claude Code desktop app) for the prompt, the changes and the test in Unity.
+
+**Key prompts (summarised):**
+* The saved prompt `bg-hall` (style v1) with the enlarged painter as the reference image.
+* Check the image I downloaded for the boss hall.
+* Change only the curtains and show the room again.
+
+**What the AI produced:**
+* The great hall from Gemini.
+* A version for the game, 704 × 368 pixels in three greys, and pictures of it in the boss room with the painter, the Grey and the painting, once in grey and once in colour.
+
+**Accepted:**
+* The image I chose. It has the big curtains and an empty wall for the painting.
+
+**Changed (and why):**
+* The candlestick, the rubble, the chair, the plant and the coloured sparks are gone. They weren't in the prompt, and colour should only come back with the painting.
+* Both curtains are drawn new in code, tied back with a rope and torn at the bottom. The ones from Gemini were brighter than the characters and looked like tree trunks.
+
+**Rejected (and why):**
+* The first corrected version of the curtains. It was only darker and smoother, and I didn't like it.
+
+**How I verified it:**
+I chose the image, looked at the test pictures and asked for new curtains. The AI put it into the boss room as a test, without saving the scene, and hung the painting on the wall to check that it fits between the curtains. It isn't in the game yet.
+
+**Time spent:** About 20 minutes
+
+
+## 2026-12-29 · Session 41 · Background for the menu and the painting screens (HA04)
+
+**Goal:** Generate the studio, the last of the seven images.
+
+**Model:** Gemini for the image, Claude Opus 5.6 (Claude Code desktop app) for the prompt, the changes and the test in Unity.
+
+**Key prompts (summarised):**
+* The saved prompt `bg-studio` (style v1) with the enlarged painter as the reference image.
+* Check the image I downloaded for the studio.
+* Rework the studio in code and show it again.
+
+**What the AI produced:**
+* The studio corner from Gemini.
+* Two versions for the game, 640 × 360 pixels: first the corrected image, then a new drawing in code. Pictures of both behind the menu, the painting screen and the Ending, with the painting in its frame.
+
+**Accepted:**
+* The layout of the image I chose: window and covered canvas on the left, lamp on the right, and an empty middle for the painting and the texts.
+
+**Changed (and why):**
+* The whole corner is drawn new in code with the same layout. The pixels have the same size as in the bigger rooms now, the window is straight and the light around the lamp is soft.
+* The floor line is higher, because "Press Space to continue" was hard to read on it.
+
+**Rejected (and why):**
+* The first corrected version of the image. I asked for a rework.
+
+**How I verified it:**
+I chose the image, looked at the test pictures and asked for a rework. The AI put the new version behind the three screens as a test, without saving the scenes, and checked that the texts, the buttons and the painting fit. It isn't in the game yet.
+
+**Time spent:** About 20 minutes
+
+
+## 2026-12-29 · Session 42 · Planning how the images go into the game (HA04)
+
+**Goal:** Plan how the seven finished images are built into the game.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Plan the feature `backgrounds` with the plan-feature skill: ask me the open design questions, then write the spec and the plan.
+
+**What the AI produced:**
+* `Docs/Specs/backgrounds.md` with 16 criteria and `Docs/Plans/backgrounds.md` with 5 tasks.
+* Comparison pictures for each question, taken in the real scenes without saving them.
+
+**Accepted:**
+* Pixels of equal size in Rooms 2 to 4 and the boss room, even if their edges are a little soft.
+* The camera in Room 1 a little further away, so the pixels are really sharp there.
+* A light line on top of the floors and platforms, because the new walls are almost as dark as the platforms.
+
+**Changed (and why):**
+* The frame of the painting is carved and grey, but golden on the Ending when all 5 parts are painted. The AI recommended grey everywhere.
+
+**Rejected (and why):**
+* The final platform pictures in this step. The step would be about twice as big, so they come next.
+
+**How I verified it:**
+I compared the pictures for each question and chose. The AI looked up which older checks measure places that change and listed them in the plan. Nothing in the game has changed yet.
+
+**Time spent:** About 20 minutes
+
+
+## 2026-12-29 · Session 43 · Backgrounds in Rooms 1 to 3 (HA04)
+
+**Goal:** Build task 1 of the backgrounds plan: the real walls of Rooms 1 to 3.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Approve the spec and the plan, build task 1 after my commit, then stop.
+
+**What the AI produced:**
+* The pictures `bg-room01` to `bg-room03` in their rooms, behind everything else.
+* A light line on top of every floor and platform, and a near-black gap in Room 2.
+* The camera in Room 1 a little further away, with walls up to the edges of the screen.
+* A new checks file, `backgrounds.cs`, with 13 checks.
+
+**Accepted:**
+* The task as planned.
+
+**Changed (and why):**
+* Nothing. The task was built as the plan says.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I tested everything myself before the commit. The AI ran the 13 new checks and the older ones for the whole game, Room 2, Room 3 and the characters. All passed, with no errors in the Console. Every hit box and every config is the same as before. One check of Room 4 fails for now, because it compares its brightness with the old plain wall of Room 3. Task 2 changes that check together with Room 4.
+
+**Time spent:** About 20 minutes
+
+
+## 2026-12-29 · Session 44 · Background in Room 4 (HA04)
+
+**Goal:** Build task 2 of the backgrounds plan: the cellar in the dark Room 4.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build task 2 after my commit, then stop: the cellar picture and the light lines in the dark.
+
+**What the AI produced:**
+* The picture `bg-room04` on the back wall. It is dark like the rest of the room and appears in the painter's light.
+* A light line on top of the floor and the three ledges.
+
+**Accepted:**
+* The task as planned.
+
+**Changed (and why):**
+* Three checks of Room 4 and their criteria in the spec. The wall is a picture now, so they compare it with the picture's own colours and look for the light lines, not for the old plain grey.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I checked Room 4 myself before the commit. The AI ran all checks of Room 4, the new background checks, the characters and the whole game from the menu to the Ending. All 181 passed, with no errors in the Console. Every hit box and every config is the same as before. It also looked at pictures from the running game, in the dark and lit.
+
+**Time spent:** About 15 minutes
+
+
+## 2026-12-29 · Session 45 · The real painting on three screens (HA04)
+
+**Goal:** Build task 3 of the backgrounds plan: the studio, the painting and its frames on the menu, the painting screen and the Ending.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build task 3 after my commit, then stop: studio, real painting and frames on the three screens.
+* Move the cloud over the house so it fits inside part 2.
+
+**What the AI produced:**
+* The studio behind all three screens.
+* The real painting instead of the coloured squares: a grey copy, five parts that get their colour one after another, and the carved grey frame.
+* The golden frame on the Ending. It only appears when all 5 parts are painted. This needed a few lines in `EndingScreen.cs`.
+
+**Accepted:**
+* The task as planned.
+
+**Changed (and why):**
+* The older specs of these screens and the numbers for the brush wipe in the core loop check, because the painting has a new size.
+* The first version of the new check was wrong. It didn't know that the corners of the frame cover a little of the painting.
+* The cloud over the house. Its right end lay in part 3 and stayed grey after Room 2. It is now further left and 4 pixels narrower, so it lies completely in part 2.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I checked the change of the cloud myself before the commit, and it looks better. The AI ran the background checks, the whole game from the menu to the Ending and the check for a double Enter. All 111 passed, with no errors in the Console. After the change of the cloud it ran the background checks and the whole game again. Every hit box and every config is the same as before. It also looked at pictures of the three screens from the running game.
+
+**Time spent:** About 35 minutes
+
+
+## 2026-12-29 · Session 46 · The great hall and the painting in the boss room (HA04)
+
+**Goal:** Build task 4 of the backgrounds plan: the boss room.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build task 4 after my commit, then stop: the great hall, the grey painting, and the colour that returns with every hit.
+* Make the curtains darker and simpler, so the Grey is easier to see.
+
+**What the AI produced:**
+* The great hall in the boss room, with the painting in its grey frame between the curtains. The old landscape made of squares is gone.
+* A small shader that mixes the grey and the coloured painting. `ColorReturn.cs` tells it how much colour is back. Before, it changed the colours of the squares.
+* A light line on the floor.
+
+**Accepted:**
+* The task as planned.
+
+**Changed (and why):**
+* The two places where the boss check measures the colour, because the painting is smaller than the old landscape. The spec of the boss now describes the hall and the painting.
+* The first version of the shader had an error. One file with Unity's colour functions was missing.
+* The curtains. They were as dark grey as the Grey's cloak. Now they are near black like the wall, with only a few thin lines, and the Grey stands out.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I checked the darker curtains myself before the commit, and they look better. The AI ran the background checks, the boss, the characters and the whole game from the menu to the Ending. All 240 passed, with no errors in the Console. After the change of the curtains it ran them again. The first time the game got no keys for a while, so some boss and character checks failed. In the next runs all of them passed. At 6 of 12 HP the painting has exactly half of its colour. Every hit box and every config is the same as before. It also looked at pictures of the fight at 12, 6 and 0 HP.
+
+**Time spent:** About 30 minutes
+
+
+## 2026-12-29 · Session 47 · Even pixels and the last check of the backgrounds (HA04)
+
+**Goal:** Build task 5, the last one of the backgrounds plan: all pixels equally big in Rooms 2 to 4 and the boss room, then every check once more.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build task 5 after my commit, then stop: even pixels in four rooms, then run every check again.
+* Make both suggested changes to the play tests, then rerun all checks.
+
+**What the AI produced:**
+* Unity's Pixel Perfect Camera in Rooms 2 to 4 and the boss room. The rooms show the same part as before.
+* New checks: the size of the view, no black border, and equally big pixels, also while the painter runs.
+* An enlarged picture of the same moment with and without it.
+
+**Accepted:**
+* The task as planned.
+
+**Changed (and why):**
+* One place in the new check. In Room 3 it looked for the wall where the door is.
+* The Room 4 check now takes its picture at 1920 × 1080. At 960 × 540 the new camera mixes neighbouring pixels, so the yellow of the duck's eyes was slightly wrong. The expected colours are the same.
+* The play tests now keep the keys on when another app is in front. Before, Unity gave the game no keys then, and the boss check failed.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I ran the game myself before the commit and checked that it works. The AI ran all eight checks files again after the last change. All 358 checks passed with 0 errors and 0 warnings, while another app was in front the whole time. Every hit box and every config is the same as before the backgrounds.
+
+**Time spent:** About 55 minutes
+
+
+## 2026-12-29 · Session 48 · Review of the backgrounds and two small fixes (HA04)
+
+**Goal:** Review the whole backgrounds branch against its spec, then fix what I choose.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app). The review ran in a fresh subagent that had not seen the building chat.
+
+**Key prompts (summarised):**
+* Review the backgrounds branch after my commit.
+* Fix both findings: move the two clouds and correct the old notes. Then run the checks of the painting again.
+
+**What the AI produced:**
+* A review with no "must fix" and two small findings. All 16 criteria are met.
+* A new check: no cloud is cut by the border between two parts. It failed before the fix.
+* The painting, its parts and its grey copy with the two clouds moved.
+
+**Accepted:**
+* Both findings.
+
+**Changed (and why):**
+* The cloud over the pond is 4 pixels further right, and the cloud over the easel 6 pixels. Before, a small piece of each one got its colour one room too early.
+* The sizes of the painting in the art guide and one line about the camera in the player movement spec. Both were old.
+
+**Rejected (and why):**
+* Nothing. On a screen that isn't 16:9, Rooms 2 to 4 and the boss room show black bars at the top and bottom. The whole room stays visible, so this was left as it is.
+
+**How I verified it:**
+I checked the two clouds myself, and they look better. The review ran all eight checks files, and all 358 checks passed. After the fix the AI ran the background checks, the whole game from the menu to the Ending, the check for a double Enter and the boss again. All 169 passed, with no errors in the Console. It also looked at pictures of the painting screen after Rooms 3 and 4 from the running game. Nobody has tested a real build yet.
+
+**Time spent:** About 40 minutes

@@ -8,7 +8,7 @@ namespace PainterJourney.UI
     /// <summary>
     /// The Ending's text and its two actions. On opening it writes "N of M parts painted" from
     /// RunProgress and PaintingConfig, and shows the art of those parts. When every part is painted,
-    /// the title says that the painting is finished. MainMenu and QuitGame are
+    /// the title says that the painting is finished and the frame is golden. MainMenu and QuitGame are
     /// hooked to the buttons' OnClick in the Inspector,
     /// and the EventSystem in the scene handles the selection, the keyboard and the mouse, as on
     /// the main menu.
@@ -26,6 +26,9 @@ namespace PainterJourney.UI
         [SerializeField] private TMP_Text progressText;
         [Tooltip("The coloured art of each part, left to right. Only the painted parts show.")]
         [SerializeField] private GameObject[] partArt;
+        [SerializeField] private SpriteRenderer frame;
+        [Tooltip("The golden frame. It replaces the grey one when every part is painted.")]
+        [SerializeField] private Sprite finishedFrame;
 
         private bool isLeaving;
 
@@ -36,6 +39,7 @@ namespace PainterJourney.UI
             if (painted >= config.totalParts)
             {
                 titleText.text = FinishedTitle;
+                frame.sprite = finishedFrame;
             }
 
             for (int i = 0; i < partArt.Length; i++)

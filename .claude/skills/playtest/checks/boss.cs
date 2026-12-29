@@ -278,8 +278,9 @@ IEnumerator Run()
 
     // C10, C11: hits, protection, and the color of the wall
     yield return Fight(0, -9f);
-    var sky = new Vector2(-4f, 6f);
-    var grass = new Vector2(3f, -2f);
+    // Two plain places inside the painting
+    var sky = new Vector2(-1f, 4.8f);
+    var grass = new Vector2(-3.5f, -1.2f);
     var c = Seen(sky, grass);
     float grey = Mathf.Max(Strength(c[0]), Strength(c[1]));
     bossHp.TakeDamage(1);
@@ -300,7 +301,7 @@ IEnumerator Run()
     bossHp.TakeDamage(6);
     yield return Frames(2);
     var full = Seen(sky, grass);
-    Check("C11: the wall is grey at 12 HP, half in color at 6 and in full color at 0", grey < 0.02f && Near(Strength(halfway[0]) / Strength(full[0]), 0.5f, 0.05f) && Near(Strength(halfway[1]) / Strength(full[1]), 0.5f, 0.05f) && Strength(full[0]) > 0.2f, $"sky {Strength(c[0]):F2}, {Strength(halfway[0]):F2}, {Strength(full[0]):F2}, grass {Strength(c[1]):F2}, {Strength(halfway[1]):F2}, {Strength(full[1]):F2}");
+    Check("C11: the painting is grey at 12 HP, half in color at 6 and in full color at 0", grey < 0.02f && Near(Strength(halfway[0]) / Strength(full[0]), 0.5f, 0.05f) && Near(Strength(halfway[1]) / Strength(full[1]), 0.5f, 0.05f) && Strength(full[0]) > 0.2f, $"sky {Strength(c[0]):F2}, {Strength(halfway[0]):F2}, {Strength(full[0]):F2}, grass {Strength(c[1]):F2}, {Strength(halfway[1]):F2}, {Strength(full[1]):F2}");
 
     // C12: shorter rests from 6 HP on, the same warnings
     yield return Fight(0, 0f);
