@@ -1595,3 +1595,34 @@ I checked the darker curtains myself before the commit, and they look better. Th
 I ran the game myself before the commit and checked that it works. The AI ran all eight checks files again after the last change. All 358 checks passed with 0 errors and 0 warnings, while another app was in front the whole time. Every hit box and every config is the same as before the backgrounds.
 
 **Time spent:** About 55 minutes
+
+
+## 2026-12-29 · Session 48 · Review of the backgrounds and two small fixes (HA04)
+
+**Goal:** Review the whole backgrounds branch against its spec, then fix what I choose.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app). The review ran in a fresh subagent that had not seen the building chat.
+
+**Key prompts (summarised):**
+* Review the backgrounds branch after my commit.
+* Fix both findings: move the two clouds and correct the old notes. Then run the checks of the painting again.
+
+**What the AI produced:**
+* A review with no "must fix" and two small findings. All 16 criteria are met.
+* A new check: no cloud is cut by the border between two parts. It failed before the fix.
+* The painting, its parts and its grey copy with the two clouds moved.
+
+**Accepted:**
+* Both findings.
+
+**Changed (and why):**
+* The cloud over the pond is 4 pixels further right, and the cloud over the easel 6 pixels. Before, a small piece of each one got its colour one room too early.
+* The sizes of the painting in the art guide and one line about the camera in the player movement spec. Both were old.
+
+**Rejected (and why):**
+* Nothing. On a screen that isn't 16:9, Rooms 2 to 4 and the boss room show black bars at the top and bottom. The whole room stays visible, so this was left as it is.
+
+**How I verified it:**
+I checked the two clouds myself, and they look better. The review ran all eight checks files, and all 358 checks passed. After the fix the AI ran the background checks, the whole game from the menu to the Ending, the check for a double Enter and the boss again. All 169 passed, with no errors in the Console. It also looked at pictures of the painting screen after Rooms 3 and 4 from the running game. Nobody has tested a real build yet.
+
+**Time spent:** About 40 minutes

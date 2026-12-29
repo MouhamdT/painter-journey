@@ -107,7 +107,7 @@ Backgrounds stay darker and simpler than the platforms. Only the floor and the p
 | `duck` | 32 × 32 | Rooms 1 to 4 | Retro Diffusion, RD Lite at 32 × 32 |
 | `paint-pot` | 32 × 32 | Rooms 1 to 4 | ChatGPT, cut to size in code |
 | `grey` | 51 × 77 | Boss room | ChatGPT, cut to size in code |
-| `painting` | 160 × 96 menu, 240 × 144 Ending, 320 × 192 painting screen, 440 × 264 boss room | Menu, painting screen, Ending, boss room | Gemini |
+| `painting` | 190 × 114, scaled in Unity: 1 in the menu, 4/3 in the Ending, 5/3 on the painting screen, 2 in the boss room | Menu, painting screen, Ending, boss room | Gemini |
 | `bg-room01` | 512 × 256 | Room 1 | Gemini |
 | `bg-room02` | 704 × 368 | Room 2 | Gemini |
 | `bg-room03` | 704 × 368 | Room 3 | Gemini |
@@ -116,7 +116,7 @@ Backgrounds stay darker and simpler than the platforms. Only the floor and the p
 | `bg-studio` | 640 × 360 | Menu, painting screen, Ending, credits | Gemini |
 | `music-rooms` | 60 to 90 s loop, `.ogg` | Rooms and boss | Stable Audio |
 
-**Cutting to size:** the four sizes of the painting come from one original, and each one divides into 5 equal parts. Backgrounds are scaled to their full width, and the extra rows are cut from the top only (32 for Room 1, 28 for the other rooms and the hall). The floor begins at the bottom edge, so never cut there.
+**Cutting to size:** the painting is one picture of 190 × 114, scaled in Unity, and divides into 5 equal parts of 38 pixels. Backgrounds are scaled to their full width, and the extra rows are cut from the top only (32 for Room 1, 28 for the other rooms and the hall). The floor begins at the bottom edge, so never cut there.
 
 **Budget and order:**
 

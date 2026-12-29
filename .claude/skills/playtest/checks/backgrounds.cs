@@ -188,8 +188,25 @@ IEnumerator Open(string scene)
     yield return Frames(3);
 }
 
+// Every thing in the painting belongs to one room, so no cloud may cross the border between two parts.
+string CutClouds()
+{
+    var picture = new Texture2D(2, 2);
+    ImageConversion.LoadImage(picture, System.IO.File.ReadAllBytes("Assets/_Game/Art/Backgrounds/painting.png"));
+    string cut = "";
+    var cream = new Color32(0xF0, 0xDF, 0xB8, 255);
+    // The clouds are the only cream things in the upper 36 rows.
+    for (int border = 38; border < 190; border += 38)
+        for (int y = picture.height - 1; y >= picture.height - 36; y--)
+            if (Is(picture.GetPixel(border - 1, y), cream) && Is(picture.GetPixel(border, y), cream)) { cut += $" between parts {border / 38} and {border / 38 + 1}"; break; }
+    Object.Destroy(picture);
+    return cut;
+}
+
 IEnumerator Screens()
 {
+    string cut = CutClouds();
+    Check("C11: no cloud is cut by the border between two parts", cut == "", cut == "" ? "all clouds are inside one part" : "cut" + cut);
     yield return Open("MainMenu");
     Studio("C9 menu", 1f, 1.1875f, 0, "painting-frame", "TitleText", "StartButton");
     Check("C9 menu: the controls line is below the buttons", OnScreen("ControlsText").y < OnScreen("QuitButton").x, $"{OnScreen("QuitButton").x - OnScreen("ControlsText").y:F0} between them");

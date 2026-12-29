@@ -98,7 +98,7 @@ How to measure in Play Mode:
 - The brush attack and the Attack action on Space and J (brush-attack spec). The facing exists so the attack has a direction later.
 - Enemies (enemy-type-a and enemy-type-b specs).
 - Room clear and the door (room-clear-door spec).
-- Camera follow or any camera change. The template camera stays as it is.
+- Camera follow. The camera doesn't move. Its size was changed later (backgrounds spec, see the Camera line above).
 - Pause: Esc does nothing in this spec. There's no pause menu in HA02.
 - Main menu, the painting reveal and the Ending scenes.
 - Coyote time and a jump buffer: possible feel upgrades after playtesting.
