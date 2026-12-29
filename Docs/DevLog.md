@@ -1287,3 +1287,34 @@ I chose the image. The AI put it into Room 1 as a test, without saving the scene
 I chose the image. The AI put it into Room 2 as a test, without saving the scene, and checked that every character is easy to see where it starts. It isn't in the game yet.
 
 **Time spent:** About 10 minutes
+
+
+## 2026-12-29 · Session 38 · Background for Room 3 (HA04)
+
+**Goal:** Generate the stairwell, the background of Room 3.
+
+**Model:** Gemini for the images, Claude Opus 5.6 (Claude Code desktop app) for the prompt, the redrawing and the tests in Unity.
+
+**Key prompts (summarised):**
+* The saved prompt `bg-room03` (style v1) with the enlarged painter as the reference image.
+* The same prompt with one more sentence: nothing else is in the room.
+* Check both images in the real room, then keep the version where the stairs are only thin lines.
+
+**What the AI produced:**
+* Two stairwells from Gemini.
+* Two versions of the second one for the game, 704 × 368 pixels in three greys, and pictures of them in Room 3 behind the real characters.
+
+**Accepted:**
+* The second image, with stairs made of thin lines.
+
+**Changed (and why):**
+* The windows and the stairs are redrawn in code, because the pixels in the file weren't even.
+* The black area under the stairs is gone, because it looked like ground the player can walk on.
+
+**Rejected (and why):**
+* The first image. It had blue windows, green plants, bricks and rubble. The duck and the platforms were hard to see, and colour should only come back with the painting.
+
+**How I verified it:**
+I compared both versions in pictures of the real room and chose one. The AI made these pictures in Unity without saving the scene. It isn't in the game yet, and it wasn't tested in motion.
+
+**Time spent:** About 20 minutes
