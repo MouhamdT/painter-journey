@@ -44,19 +44,19 @@ float Radius() => lamp.enabled ? lamp.pointLightOuterRadius : 0f;
 Color[] Seen(params Vector2[] places)
 {
     var cam = Comp<Camera>();
-    var target = new RenderTexture(960, 540, 24);
+    var target = new RenderTexture(1920, 1080, 24);
     cam.targetTexture = target;
     cam.Render();
     var before = RenderTexture.active;
     RenderTexture.active = target;
-    var picture = new Texture2D(960, 540, TextureFormat.RGB24, false);
-    picture.ReadPixels(new Rect(0, 0, 960, 540), 0, 0);
+    var picture = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+    picture.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
     picture.Apply();
     var colors = new Color[places.Length];
     for (int i = 0; i < places.Length; i++)
     {
         Vector3 view = cam.WorldToViewportPoint(places[i]);
-        colors[i] = picture.GetPixel((int)(view.x * 960f), (int)(view.y * 540f));
+        colors[i] = picture.GetPixel((int)(view.x * 1920f), (int)(view.y * 1080f));
     }
     cam.targetTexture = null;
     RenderTexture.active = before;

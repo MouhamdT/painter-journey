@@ -15,17 +15,17 @@ T Named<T>(string name) where T : Component
     return null;
 }
 
-// What the camera really shows, as a picture of 1920 x 1080.
-Texture2D Photo()
+// What the camera really shows, as a picture of 1920 x 1080 or another size.
+Texture2D Photo(int width = 1920, int height = 1080)
 {
     var cam = Comp<Camera>();
-    var target = new RenderTexture(1920, 1080, 24);
+    var target = new RenderTexture(width, height, 24);
     cam.targetTexture = target;
     cam.Render();
     var before = RenderTexture.active;
     RenderTexture.active = target;
-    var picture = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
-    picture.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
+    var picture = new Texture2D(width, height, TextureFormat.RGB24, false);
+    picture.ReadPixels(new Rect(0, 0, width, height), 0, 0);
     picture.Apply();
     cam.targetTexture = null;
     RenderTexture.active = before;
@@ -274,6 +274,119 @@ IEnumerator Hall()
     Check("C14: when the player dies, BossRoom restarts after 1 s with a grey painting", Near(took, 1f, 0.1f) && left == 0 && all > 10000 && !Is(half, new Color32(0x3A, 0x3A, 0x3A, 255)), $"{took:F2} s, sky {Hex(half)} before, {left} of {all} not grey after");
 }
 
+// C5 and C6: the Pixel Perfect Camera draws every art pixel 2 x 2 at 1536 x 864 and then makes the
+// whole picture 1.25 times bigger, evenly. So the big photo must be the small one, enlarged.
+int NotEven(out int looked)
+{
+    Texture2D big = Photo(), small = Photo(1536, 864);
+    Color32[] shown = big.GetPixels32(), exact = small.GetPixels32();
+    Object.Destroy(big);
+    Object.Destroy(small);
+    var linear = new float[256];
+    for (int i = 0; i < 256; i++) linear[i] = Mathf.GammaToLinearSpace(i / 255f);
+    float Mix(int x, int y, float right, float up, int part)
+    {
+        float L(int dx, int dy) { var c = exact[Mathf.Min(y + dy, 863) * 1536 + Mathf.Min(x + dx, 1535)]; return linear[part == 0 ? c.r : part == 1 ? c.g : c.b]; }
+        return Mathf.LinearToGammaSpace(Mathf.Lerp(Mathf.Lerp(L(0, 0), L(1, 0), right), Mathf.Lerp(L(0, 1), L(1, 1), right), up)) * 255f;
+    }
+    int wrong = 0;
+    looked = 0;
+    for (int y = 1; y < 1079; y += 3)
+        for (int x = 1; x < 1919; x++)
+        {
+            float fx = (x + 0.5f) * 0.8f - 0.5f, fy = (y + 0.5f) * 0.8f - 0.5f;
+            int x0 = (int)fx, y0 = (int)fy;
+            var c = shown[y * 1920 + x];
+            looked++;
+            if (Mathf.Abs(Mix(x0, y0, fx - x0, fy - y0, 0) - c.r) > 6f || Mathf.Abs(Mix(x0, y0, fx - x0, fy - y0, 1) - c.g) > 6f || Mathf.Abs(Mix(x0, y0, fx - x0, fy - y0, 2) - c.b) > 6f) wrong++;
+        }
+    return wrong;
+}
+
+// How many art pixels of the painter are not exactly 2 x 2 at 1536 x 864.
+int WrongPainter(SpriteRenderer art, Color32[] file)
+{
+    var photo = Photo(1536, 864);
+    var seen = photo.GetPixels32();
+    Object.Destroy(photo);
+    var b = art.bounds;
+    bool left = art.transform.lossyScale.x < 0f;
+    int best = int.MaxValue;
+    for (int dx = -1; dx <= 1; dx++)
+        for (int dy = -1; dy <= 1; dy++)
+        {
+            int x0 = Mathf.RoundToInt((b.min.x + 12f) * 64f) + dx, y0 = Mathf.RoundToInt((b.min.y + 5f) * 64f) + dy, wrong = 0;
+            for (int y = 0; y < 48; y++)
+                for (int x = 0; x < 32; x++)
+                {
+                    var w = file[y * 32 + (left ? 31 - x : x)];
+                    if (w.a < 128) continue;
+                    bool good = true;
+                    for (int k = 0; k < 4; k++)
+                    {
+                        var c = seen[(y0 + y * 2 + k / 2) * 1536 + x0 + x * 2 + k % 2];
+                        good &= Mathf.Abs(c.r - w.r) < 8 && Mathf.Abs(c.g - w.g) < 8 && Mathf.Abs(c.b - w.b) < 8;
+                    }
+                    if (!good) wrong++;
+                }
+            best = Mathf.Min(best, wrong);
+        }
+    return best;
+}
+
+IEnumerator EvenPixels()
+{
+    foreach (string scene in new[] { "Room02", "Room03", "Room04", "BossRoom" })
+    {
+        yield return Open(scene);
+        var cam = Comp<Camera>();
+        Vector2 low = cam.ViewportToWorldPoint(Vector3.zero), high = cam.ViewportToWorldPoint(Vector3.one);
+        if (scene == "Room04")
+        {
+            foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
+                foreach (var target in root.GetComponentsInChildren<Health>())
+                    if (!target.GetComponent<PlayerController>()) target.TakeDamage(99);
+            yield return Wait(1f);
+        }
+        var photo = Photo();
+        bool walls = true;
+        foreach (var place in new[] { new Vector2(-11.98f, 8.48f), new Vector2(11.98f, 8.48f), new Vector2(-11.98f, -4.98f), new Vector2(11.98f, -4.98f), new Vector2(0f, 8.48f), new Vector2(0f, -4.98f), new Vector2(-11.98f, 2f), new Vector2(11.98f, 2f) })
+            walls &= Is(At(photo, place.x, place.y), wallGrey);
+        Object.Destroy(photo);
+        Check($"C5: {scene} shows x -12 to 12 and y -5 to 8.5, without a black border", Vector2.Distance(low, new Vector2(-12f, -5f)) < 0.001f && Vector2.Distance(high, new Vector2(12f, 8.5f)) < 0.001f && walls, $"{low.x:F3} to {high.x:F3} and {low.y:F3} to {high.y:F3}, walls {walls}");
+        int wrong = NotEven(out int looked);
+        Check($"C6: {scene}: all pixels are equally big", wrong == 0 && looked > 600000, $"{wrong} of {looked} screen pixels are wrong");
+    }
+
+    // The painter while running through Room 2: every art pixel stays 2 x 2, in every picture.
+    yield return Open("Room02");
+    foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
+        foreach (var other in root.GetComponentsInChildren<Health>())
+            if (!other.GetComponent<PlayerController>()) other.gameObject.SetActive(false);
+    var player = Comp<PlayerController>().GetComponent<Rigidbody2D>();
+    var art = player.transform.Find("Art").GetComponent<SpriteRenderer>();
+    var picture = new Texture2D(2, 2);
+    ImageConversion.LoadImage(picture, System.IO.File.ReadAllBytes("Assets/_Game/Art/Sprites/painter.png"));
+    var file = picture.GetPixels32();
+    bool size = picture.width == 32 && picture.height == 48;
+    Object.Destroy(picture);
+    player.position = new Vector2(-1f, -3.25f);
+    yield return Wait(0.1f);
+    int most = 0, pictures = 0;
+    float from = player.position.x;
+    foreach (var key in new[] { Key.D, Key.A })
+    {
+        Hold(key);
+        yield return Wait(0.2f);
+        for (int i = 0; i < 12; i++) { most = Mathf.Max(most, WrongPainter(art, file)); pictures++; yield return Frames(3); }
+        from = player.linearVelocity.x;
+        Release(key);
+        yield return Wait(0.1f);
+    }
+    ReleaseAll();
+    Check("C6: while the painter runs, all of its pixels stay equally big and the outline doesn't flicker", size && most == 0 && pictures == 24 && Near(from, -7f, 0.1f), $"at most {most} wrong art pixels in {pictures} pictures, speed {from:F1}");
+}
+
 IEnumerator Run()
 {
     yield return Room("Room01", "bg-room01", 8f, -4f, 4f, 0f, 3, 2);
@@ -323,4 +436,5 @@ IEnumerator Run()
 
     yield return Hall();
     yield return Screens();
+    yield return EvenPixels();
 }

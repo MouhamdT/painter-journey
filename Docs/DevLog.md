@@ -1563,3 +1563,35 @@ I checked the change of the cloud myself before the commit, and it looks better.
 I checked the darker curtains myself before the commit, and they look better. The AI ran the background checks, the boss, the characters and the whole game from the menu to the Ending. All 240 passed, with no errors in the Console. After the change of the curtains it ran them again. The first time the game got no keys for a while, so some boss and character checks failed. In the next runs all of them passed. At 6 of 12 HP the painting has exactly half of its colour. Every hit box and every config is the same as before. It also looked at pictures of the fight at 12, 6 and 0 HP.
 
 **Time spent:** About 30 minutes
+
+
+## 2026-12-29 · Session 47 · Even pixels and the last check of the backgrounds (HA04)
+
+**Goal:** Build task 5, the last one of the backgrounds plan: all pixels equally big in Rooms 2 to 4 and the boss room, then every check once more.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build task 5 after my commit, then stop: even pixels in four rooms, then run every check again.
+* Make both suggested changes to the play tests, then rerun all checks.
+
+**What the AI produced:**
+* Unity's Pixel Perfect Camera in Rooms 2 to 4 and the boss room. The rooms show the same part as before.
+* New checks: the size of the view, no black border, and equally big pixels, also while the painter runs.
+* An enlarged picture of the same moment with and without it.
+
+**Accepted:**
+* The task as planned.
+
+**Changed (and why):**
+* One place in the new check. In Room 3 it looked for the wall where the door is.
+* The Room 4 check now takes its picture at 1920 × 1080. At 960 × 540 the new camera mixes neighbouring pixels, so the yellow of the duck's eyes was slightly wrong. The expected colours are the same.
+* The play tests now keep the keys on when another app is in front. Before, Unity gave the game no keys then, and the boss check failed.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I ran the game myself before the commit and checked that it works. The AI ran all eight checks files again after the last change. All 358 checks passed with 0 errors and 0 warnings, while another app was in front the whole time. Every hit box and every config is the same as before the backgrounds.
+
+**Time spent:** About 55 minutes

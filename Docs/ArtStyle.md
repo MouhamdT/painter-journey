@@ -343,8 +343,8 @@ What the first art step has to change in the game, found by comparing this guide
 
 **Screens**
 
-- **Cameras:** done on 2026-12-29. The menu, painting screen and Ending have size 5.625, so `bg-studio` fills the screen and one art pixel is exactly 3 × 3 screen pixels. In the rooms it isn't a whole number: 3.375 in Room 1 and 2.5 in the other rooms and the boss room.
-- **Pixel Perfect Camera:** tested in Room 2 on 2026-12-27 at 1920 × 1080 on a frozen picture, nothing saved. Without it, some pixels are 2 and some 3 screen pixels wide. With Stretch Fill and a reference of 768 × 432 the room keeps its size and all pixels look equally big, but their edges are a little soft. With Windowbox everything is sharp, but the game shrinks to 80 % with a black border. Without a crop the camera shows the space outside the room. Decide this in the step with the backgrounds.
+- **Cameras:** done on 2026-12-29. The menu, painting screen and Ending have size 5.625, so `bg-studio` fills the screen and one art pixel is exactly 3 × 3 screen pixels. Room 1 has the same size. In the other rooms and the boss room it is 2.5, so they use the Pixel Perfect Camera.
+- **Pixel Perfect Camera:** done on 2026-12-29 in Rooms 2 to 4 and the boss room, with 32 pixels per unit, a reference of 768 × 432 and Stretch Fill. The room keeps its size, and all pixels are equally big, with slightly soft edges. Without it, some were 2 and some 3 screen pixels wide. The other screens don't need it: their pixels are exactly 3 × 3.
 - **Painting:** done on 2026-12-29 on the menu, the painting screen and the Ending. The sizes are in `Docs/Specs/backgrounds.md`.
 
 **Sound**
