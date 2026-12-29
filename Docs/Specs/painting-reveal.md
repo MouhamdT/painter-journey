@@ -15,10 +15,10 @@ After clearing Room01, the player sees their painting with one more part painted
 
 | Element | Decision |
 |---|---|
-| Background | Plain dark (#1E1E1E), from the placeholder PaintingReveal scene the door spec made |
-| Painting | Centred at (0, 0.5): a painting area 10 wide × 6 tall split into 5 vertical panels, each 2 wide × 6 tall (panel 1 at x −5 to −3, panel 5 at x 3 to 5), with a dark brown frame (#5A3E2B) 0.3 thick around the whole painting |
-| Unrevealed panel | Flat grey (#6A6A6A) |
-| Panel 1 in colour | A simple placeholder landscape: the top 4 units sky blue (#7EC8E3), the bottom 2 units grass green (#6DBE5A). HA04 replaces it with a slice of the real AI painting |
+| Background | The studio, `bg-studio`, over the whole screen (backgrounds spec). The camera has size 5.625 |
+| Painting | One picture in a carved grey frame, split into 5 vertical parts ("panels") of the same width that touch each other. Size and place: backgrounds spec |
+| Unrevealed panel | The same picture in grey (`painting-grey`) |
+| Panels in colour | The five parts of the real painting, `painting-part1` to `painting-part5`: the meadow with the sun, the house, the tree, the pond with the duck, and the painter at the easel |
 | Brush wipe | After 0.5 s, the coloured panel 1 is uncovered from its top edge downward over 1.5 s, at an even speed. A mask grows over the coloured panel, so the art itself is never stretched. At the end, panel 1 is fully coloured |
 | Text | When the wipe ends, "Part 1 of 5" appears centred under the painting (white, y ≈ −3.3), and "Press Space to continue" appears below it (light grey #BBBBBB, smaller, y ≈ −4.2) |
 | Continuing | After the prompt appears, a new press of Space (the `Continue` action, which only has this key) loads the next room, or the Ending scene after the last room (room-02 spec). Space during the wipe does nothing, and Space held since before the prompt doesn't count until it's pressed again |
@@ -29,9 +29,9 @@ After clearing Room01, the player sees their painting with one more part painted
 
 To start here quickly, open `Assets/_Game/Scenes/PaintingReveal.unity` directly and press Play, or play Room01 and go through the door.
 
-1. When I open PaintingReveal and press Play, a framed painting of 5 grey panels sits in the middle of the screen, with no text.
+1. When I open PaintingReveal and press Play, the grey painting in its frame sits in the middle of the studio, with no text.
 2. With PaintingReveal just started, when I wait about 0.5 s, the colour starts appearing at the top of panel 1 (the leftmost) and moves down.
-3. While the wipe runs, when I watch, it reaches the bottom of panel 1 about 1.5 s after it started (about 2.0 s after Play), and panel 1 then shows sky blue on top and green at the bottom. Panels 2 to 5 stay grey.
+3. While the wipe runs, when I watch, it reaches the bottom of panel 1 about 1.5 s after it started (about 2.0 s after Play), and panel 1 then shows the meadow with the sun. Panels 2 to 5 stay grey.
 4. When the wipe ends, "Part 1 of 5" and "Press Space to continue" appear under the painting at the same moment.
 5. While the wipe is still running, when I press Space, nothing happens: the wipe continues and the scene stays.
 6. After the prompt appears, when I press Space, Room02 loads, because part 1 belongs to Room01. After the last room's part, the Ending loads instead.
@@ -71,7 +71,7 @@ Read first: `CLAUDE.md`, all specs in `Docs/Specs/`, and the current code and sc
 
 What to create or change:
 - `Assets/_Game/Scripts/UI/` (namespace `PainterJourney.UI`), for example `PaintingReveal.cs`, and `PaintingConfig.cs` with `Assets/_Game/Config/PaintingConfig.asset` holding the values above. The painting is UI-only, so it belongs in UI. It doesn't touch gameplay code.
-- The painting in PaintingReveal: world-space SpriteRenderers with the placeholder square for the frame, the grey panels and the coloured panel 1. Panel 1's colour is uncovered by a SpriteMask whose height grows from the top down (pivot at the top), with the coloured sprites set to "Visible Inside Mask", so a real image can replace them later without stretching. Alternatively use a uGUI Image with Fill Method Vertical, Origin Top: either way, the art isn't scaled.
+- The painting in PaintingReveal: world-space SpriteRenderers for the frame, the grey painting and the coloured parts. Panel 1's colour is uncovered by a SpriteMask whose height grows from the top down (pivot at the top), with the coloured sprites set to "Visible Inside Mask", so the picture is never stretched. Alternatively use a uGUI Image with Fill Method Vertical, Origin Top: either way, the art isn't scaled.
 - Text: a uGUI Canvas with TextMeshPro (import the TMP Essential Resources if they aren't in the project yet).
 - Input: read the `Jump` action through an `InputActionReference`, and only react to a press that starts after the prompt is visible (`WasPressedThisFrame` after that moment). Then load `Ending` with `SceneManager.LoadScene`.
 - `Assets/_Game/Scenes/Ending.unity`: a placeholder with the camera and a plain dark background. Add it to the build list after PaintingReveal.

@@ -32,7 +32,7 @@ Room 4 is the scariest room. It's almost black, and the player only sees a circl
 | Finding the way | From the edge of each ledge, the next one is close enough to be inside the first circle of light |
 | Order of screens | ... → Room03 → painting (part 3) → Room04 → painting (part 4) → Ending. Since the boss spec, BossRoom comes before the Ending |
 | HP, falls and death | As in Room 3: 3 HP at the start, a fall costs no HP, death restarts Room04 |
-| Painting, part 4 | Sky and grass as in the other parts, a blue pond (#3F8FC4) in the grass, and a white duck (#F5F5F0) with an orange beak (#E8A33D) on it |
+| Painting, part 4 | The pond with the duck, `painting-part4` of the real painting (backgrounds spec) |
 | Ending | Every painted part in colour and the number of parts, "5 of 5" since the boss spec |
 
 ## Acceptance criteria

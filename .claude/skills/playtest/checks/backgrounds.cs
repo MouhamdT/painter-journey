@@ -42,24 +42,36 @@ Color At(Texture2D photo, float x, float y)
     return photo.GetPixel(Mathf.FloorToInt(960f + (x - middle.x) * perUnit), Mathf.FloorToInt(540f + (y - middle.y) * perUnit));
 }
 
-// How many art pixels of a picture file differ from the photo, above a height where nothing
-// stands in front of it. With size 3, all 3 x 3 screen pixels of an art pixel must match.
-int WrongPixels(Texture2D photo, SpriteRenderer drawn, string file, float fromY, int size, out int looked)
+// How many art pixels of a picture file differ from the photo. "size" is how many screen pixels
+// an art pixel is wide: with size 3, all 3 x 3 of them must match. Empty pixels of the file and
+// places that something else covers don't count.
+int WrongPixels(Texture2D photo, SpriteRenderer drawn, string file, int size, System.Func<float, float, bool> covered, out int looked)
 {
     var picture = new Texture2D(2, 2);
     ImageConversion.LoadImage(picture, System.IO.File.ReadAllBytes("Assets/_Game/Art/Backgrounds/" + file + ".png"));
+    var cam = Comp<Camera>();
+    float perUnit = 540f / cam.orthographicSize;
+    Vector2 middle = cam.transform.position;
     var low = drawn.bounds.min;
+    float wide = drawn.bounds.size.x / picture.width, tall = drawn.bounds.size.y / picture.height;
+    int columns = picture.width, rows = picture.height;
+    Color32[] real = picture.GetPixels32(), seen = photo.GetPixels32();
     int wrong = 0;
     looked = 0;
-    for (int y = 0; y < picture.height; y++)
-        for (int x = 0; x < picture.width; x++)
+    for (int y = 0; y < rows; y++)
+        for (int x = 0; x < columns; x++)
         {
-            if (low.y + y / 32f < fromY) continue;
+            if (covered(low.x + (x + 0.5f) * wide, low.y + (y + 0.5f) * tall)) continue;
+            Color32 wanted = real[y * columns + x];
+            if (wanted.a < 128) continue;
             looked++;
-            Color wanted = picture.GetPixel(x, y);
             bool good = true;
-            for (int k = 0; k < size * size; k++)
-                good &= Is(At(photo, low.x + (x + (k % size + 0.5f) / size) / 32f, low.y + (y + (k / size + 0.5f) / size) / 32f), wanted);
+            for (int k = 0; k < size * size && good; k++)
+            {
+                float px = low.x + (x + (k % size + 0.5f) / size) * wide, py = low.y + (y + (k / size + 0.5f) / size) * tall;
+                Color32 shown = seen[Mathf.FloorToInt(540f + (py - middle.y) * perUnit) * 1920 + Mathf.FloorToInt(960f + (px - middle.x) * perUnit)];
+                good = Mathf.Abs(shown.r - wanted.r) < 8 && Mathf.Abs(shown.g - wanted.g) < 8 && Mathf.Abs(shown.b - wanted.b) < 8;
+            }
             if (!good) wrong++;
         }
     Object.Destroy(picture);
@@ -94,7 +106,7 @@ IEnumerator Room(string scene, string file, float side, float low, float high, f
     Check($"C1: {scene} has its picture, as big as the inside of the room and behind everything", background.sprite.name == file && fits && behind && background.transform.localScale == Vector3.one, $"{background.sprite.name}, x {b.min.x:F2} to {b.max.x:F2}, y {b.min.y:F2} to {b.max.y:F2}");
 
     var photo = Photo();
-    int wrong = WrongPixels(photo, background, file, freeFrom, pixelSize, out int looked);
+    int wrong = WrongPixels(photo, background, file, pixelSize, (x, y) => y < freeFrom, out int looked);
     Check($"C1: {scene} shows the real colors of the picture", wrong == 0 && looked > 10000, $"{wrong} of {looked} art pixels are wrong");
 
     // C2: a line on top of everything the player can stand on
@@ -115,6 +127,101 @@ IEnumerator Room(string scene, string file, float side, float low, float high, f
         }
     Check($"C2: {scene} has a light line of 0.125 on every floor and platform", good == all && all == grounds, $"{good} of {all}{bad}");
     Object.Destroy(photo);
+}
+
+// The frame lies on top of the painting, and its corner blocks cover 5 x 5 art pixels of each corner.
+bool UnderCorner(Bounds painting, float px, float py)
+{
+    float block = 5f * painting.size.x / 190f;
+    return Mathf.Min(px - painting.min.x, painting.max.x - px) < block && Mathf.Min(py - painting.min.y, painting.max.y - py) < block;
+}
+
+// The top and the bottom of a text or a button on the screen, in pixels.
+Vector2 OnScreen(string name)
+{
+    var corners = new Vector3[4];
+    Named<RectTransform>(name).GetWorldCorners(corners);
+    return new Vector2(corners[0].y, corners[1].y);
+}
+
+// C9 to C12: the studio, the painting with its frame, and which parts are in colour.
+// "scale" is the size of the painting, "above" and "below" are the texts next to it.
+void Studio(string what, float scale, float y, int painted, string frameFile, string above, string below)
+{
+    var cam = Comp<Camera>();
+    var studio = Named<SpriteRenderer>("Background");
+    var frame = Named<SpriteRenderer>("Frame");
+    var grey = Named<SpriteRenderer>("Grey");
+    var f = frame.bounds;
+    var g = grey.bounds;
+    var s = studio.bounds;
+    bool sizes = Near(g.size.x, 190f / 32f * scale, 0.001f) && Near(g.size.y, 114f / 32f * scale, 0.001f) && Near(f.size.x, 206f / 32f * scale, 0.001f) && Near(f.size.y, 130f / 32f * scale, 0.001f)
+        && Near(g.center.x, 0f, 0.001f) && Near(g.center.y, y, 0.001f) && Near(f.center.x, 0f, 0.001f) && Near(f.center.y, y, 0.001f);
+    bool full = Near(cam.orthographicSize, 5.625f, 0.001f) && Near(s.size.x, 20f, 0.001f) && Near(s.size.y, 11.25f, 0.001f) && Vector2.Distance(s.center, cam.transform.position) < 0.001f && Is(cam.backgroundColor, nearBlack);
+    Check($"{what}: the studio fills the screen, and the painting has its size and place", sizes && full, $"painting {g.size.x:F2} x {g.size.y:F2}, with the frame {f.size.x:F2} x {f.size.y:F2}, centre y {g.center.y:F4}");
+
+    int size = Mathf.RoundToInt(3f * scale);
+    float paintedTo = g.min.x + painted * g.size.x / 5f;
+    var photo = Photo();
+    int room = WrongPixels(photo, studio, "bg-studio", 1, (px, py) => px > f.min.x && px < f.max.x && py > f.min.y && py < f.max.y, out int inRoom);
+    int around = WrongPixels(photo, frame, frameFile, size, (px, py) => false, out int inFrame);
+    int unpainted = WrongPixels(photo, grey, "painting-grey", size, (px, py) => px < paintedTo || UnderCorner(g, px, py), out int inGrey);
+    int wrong = 0, inColour = 0;
+    for (int i = 1; i <= painted; i++)
+    {
+        wrong += WrongPixels(photo, Named<SpriteRenderer>($"Part{i}Art"), $"painting-part{i}", size, (px, py) => UnderCorner(g, px, py), out int one);
+        inColour += one;
+    }
+    Object.Destroy(photo);
+    Check($"{what}: the studio and the {(frameFile == "painting-frame" ? "grey" : "golden")} frame show their real colors", room == 0 && inRoom > 100000 && around == 0 && inFrame > 4000 && frame.sprite.name == frameFile, $"{room} of {inRoom} and {around} of {inFrame} art pixels are wrong, {frame.sprite.name}");
+    Check($"{what}: {painted} parts in colour, the others grey, no line between them", wrong == 0 && unpainted == 0 && inColour + inGrey == 190 * 114 - 100 && inColour == painted * 38 * 114 - (painted == 0 ? 0 : painted == 5 ? 100 : 50), $"{wrong} of {inColour} and {unpainted} of {inGrey} art pixels are wrong");
+
+    float top = cam.WorldToScreenPoint(f.max).y, bottom = cam.WorldToScreenPoint(f.min).y;
+    Check($"{what}: the texts and buttons don't touch the frame", (above == null || OnScreen(above).x > top) && OnScreen(below).y < bottom, $"{(above == null ? 0f : OnScreen(above).x - top):F0} above and {bottom - OnScreen(below).y:F0} below, on a screen {cam.pixelHeight} high");
+}
+
+IEnumerator Open(string scene)
+{
+    SceneManager.LoadScene(scene);
+    yield return null;
+    yield return Until(() => Scene() == scene, 5f);
+    yield return Frames(3);
+}
+
+IEnumerator Screens()
+{
+    yield return Open("MainMenu");
+    Studio("C9 menu", 1f, 1.1875f, 0, "painting-frame", "TitleText", "StartButton");
+    Check("C9 menu: the controls line is below the buttons", OnScreen("ControlsText").y < OnScreen("QuitButton").x, $"{OnScreen("QuitButton").x - OnScreen("ControlsText").y:F0} between them");
+
+    // The painting screen after each room. The new part is uncovered from the top down.
+    for (int part = 1; part <= 5; part++)
+    {
+        PainterJourney.Core.RunProgress.RoomCleared(part);
+        yield return Open("PaintingReveal");
+        var mask = Named<SpriteMask>("WipeMask");
+        var fresh = Named<SpriteRenderer>($"Part{part}Art");
+        var text = Named<RectTransform>("PartText");
+        yield return Until(() => mask.bounds.size.y > 2.5f, 3f);
+        float edge = mask.bounds.min.y;
+        bool early = text.gameObject.activeInHierarchy;
+        var half = Photo();
+        var whole = Named<SpriteRenderer>("Grey").bounds;
+        int over = WrongPixels(half, fresh, $"painting-part{part}", 5, (px, py) => py < edge + 0.06f || UnderCorner(whole, px, py), out int above);
+        int under = WrongPixels(half, Named<SpriteRenderer>("Grey"), "painting-grey", 5, (px, py) => py > edge - 0.06f || px < fresh.bounds.min.x || UnderCorner(whole, px, py), out int below);
+        Object.Destroy(half);
+        Check($"C{(part == 1 ? 10 : 11)} part {part}: during the wipe it is in colour above the edge and grey below it", over == 0 && above > 1000 && under == 0 && below > 1000 && !early, $"{over} of {above} and {under} of {below} art pixels are wrong, text {early}");
+        yield return Until(() => text.gameObject.activeInHierarchy, 3f);
+        Studio($"C{(part == 1 ? 10 : 11)} part {part}", 5f / 3f, 0.4375f, part, "painting-frame", null, "PartText");
+    }
+
+    // The Ending: golden only when everything is painted
+    foreach (int painted in new[] { 5, 4, 0 })
+    {
+        PainterJourney.Core.RunProgress.RoomCleared(painted);
+        yield return Open("Ending");
+        Studio(painted == 0 ? "C12 Ending on its own" : $"C12 Ending with {painted} parts", 4f / 3f, 0.75f, painted == 0 ? 1 : painted, painted == 5 ? "painting-frame-gold" : "painting-frame", "TitleText", "ProgressText");
+    }
 }
 
 IEnumerator Run()
@@ -163,4 +270,6 @@ IEnumerator Run()
     Check("C2: the lines move with the two platforms", worst < 0.001f && moved > 2f, $"moved {moved:F2}, biggest distance {worst:F4}");
 
     yield return Room("Room04", "bg-room04", 11f, -4f, 7.5f, 4f, 1, 4);
+
+    yield return Screens();
 }

@@ -140,7 +140,7 @@ The other numbers are from Lesson 10 (December 2026). Check them in the tool fir
 | `splash`, `drip` | 16 × 16 px | Blobs, enemies |
 | `eyes-duck`, `eye-pot` | 32 × 32 px, only the eye pixels of `duck` and `paint-pot` | Room 4, glowing in the dark |
 | `grey-brush`, `grey-eye` | 16 × 77 and 6 × 6 px. The eye is white in the file, and code gives it its colour | The Grey |
-| `painting-frame` | one for each size of the painting | Menu, painting screen, Ending, boss room |
+| `painting-frame`, `painting-frame-gold` | 206 × 130 px, scaled with the painting | Menu, painting screen, Ending, boss room. The golden one only on the finished Ending |
 | `painting-grey` | same as `painting` | Unpainted parts, boss room |
 | `button`, `button-selected`, `panel` | 9-slice | Menu, Ending, credits |
 | `hp-full`, `hp-empty` | 16 × 16 px | HUD |
@@ -343,9 +343,9 @@ What the first art step has to change in the game, found by comparing this guide
 
 **Screens**
 
-- **Cameras:** the menu, painting screen and Ending go from size 5 to 5.625. Then `bg-studio` fills the screen and one art pixel is exactly 3 × 3 screen pixels. In the rooms it isn't a whole number: 3.375 in Room 1 and 2.5 in the other rooms and the boss room.
+- **Cameras:** done on 2026-12-29. The menu, painting screen and Ending have size 5.625, so `bg-studio` fills the screen and one art pixel is exactly 3 × 3 screen pixels. In the rooms it isn't a whole number: 3.375 in Room 1 and 2.5 in the other rooms and the boss room.
 - **Pixel Perfect Camera:** tested in Room 2 on 2026-12-27 at 1920 × 1080 on a frozen picture, nothing saved. Without it, some pixels are 2 and some 3 screen pixels wide. With Stretch Fill and a reference of 768 × 432 the room keeps its size and all pixels look equally big, but their edges are a little soft. With Windowbox everything is sharp, but the game shrinks to 80 % with a black border. Without a crop the camera shows the space outside the room. Decide this in the step with the backgrounds.
-- **Painting:** the panels and the frame on the menu and the Ending get the new sizes, 5 × 3 and 7.5 × 4.5 units.
+- **Painting:** done on 2026-12-29 on the menu, the painting screen and the Ending. The sizes are in `Docs/Specs/backgrounds.md`.
 
 **Sound**
 

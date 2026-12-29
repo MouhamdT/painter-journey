@@ -1499,3 +1499,35 @@ I tested everything myself before the commit. The AI ran the 13 new checks and t
 I checked Room 4 myself before the commit. The AI ran all checks of Room 4, the new background checks, the characters and the whole game from the menu to the Ending. All 181 passed, with no errors in the Console. Every hit box and every config is the same as before. It also looked at pictures from the running game, in the dark and lit.
 
 **Time spent:** About 15 minutes
+
+
+## 2026-12-29 · Session 45 · The real painting on three screens (HA04)
+
+**Goal:** Build task 3 of the backgrounds plan: the studio, the painting and its frames on the menu, the painting screen and the Ending.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build task 3 after my commit, then stop: studio, real painting and frames on the three screens.
+* Move the cloud over the house so it fits inside part 2.
+
+**What the AI produced:**
+* The studio behind all three screens.
+* The real painting instead of the coloured squares: a grey copy, five parts that get their colour one after another, and the carved grey frame.
+* The golden frame on the Ending. It only appears when all 5 parts are painted. This needed a few lines in `EndingScreen.cs`.
+
+**Accepted:**
+* The task as planned.
+
+**Changed (and why):**
+* The older specs of these screens and the numbers for the brush wipe in the core loop check, because the painting has a new size.
+* The first version of the new check was wrong. It didn't know that the corners of the frame cover a little of the painting.
+* The cloud over the house. Its right end lay in part 3 and stayed grey after Room 2. It is now further left and 4 pixels narrower, so it lies completely in part 2.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I checked the change of the cloud myself before the commit, and it looks better. The AI ran the background checks, the whole game from the menu to the Ending and the check for a double Enter. All 111 passed, with no errors in the Console. After the change of the cloud it ran the background checks and the whole game again. Every hit box and every config is the same as before. It also looked at pictures of the three screens from the running game.
+
+**Time spent:** About 35 minutes
