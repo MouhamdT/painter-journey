@@ -43,12 +43,18 @@ namespace PainterJourney.Enemies
 
         public void Swat()
         {
-            // A swat in the same frame as a touch on the player wins: the pending damage is dropped.
-            pendingTarget = null;
             if (!isGone)
             {
                 sounds.Play(Sound.BlobWashed);
             }
+            Vanish();
+        }
+
+        /// <summary>Disappears without a sound and without damage. The boss calls this when it dies.</summary>
+        public void Vanish()
+        {
+            // A swat in the same frame as a touch on the player wins: the pending damage is dropped.
+            pendingTarget = null;
             Disappear();
         }
 

@@ -2061,6 +2061,7 @@ MonoBehaviour:
   body: {fileID: 1561864173}
   eye: {fileID: 1418791602}
   brush: {fileID: 749562052}
+  sounds: {fileID: 11400000, guid: 505c10c3147c2453787df11938201e17, type: 2}
 --- !u!61 &1818810492
 BoxCollider2D:
   m_ObjectHideFlags: 0

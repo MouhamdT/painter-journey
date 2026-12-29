@@ -9,10 +9,10 @@ namespace PainterJourney.Enemies
     /// The boss, the Grey: a tall figure under an old dust sheet with a worn brush. It repeats three attacks in
     /// the same order: a dash along the floor, a jump onto the player that splashes to both sides,
     /// and a few shots. Each attack starts with its own warning (a pose, the color of
-    /// the eye and the place of the brush) and ends with a rest with an empty hood. Only the dash, the
+    /// the eye, the place of the brush and a sound) and ends with a rest with an empty hood. Only the dash, the
     /// falling half of the jump and the blobs hurt, never the brush.
     /// After a hit it blinks and is protected for a moment. At 0 HP it disappears with its blobs.
-    /// The room reload brings it back. All numbers come from BossConfig.
+    /// The room reload brings it back. All numbers come from BossConfig, and the sounds from SoundConfig.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(BoxCollider2D))]
@@ -59,6 +59,7 @@ namespace PainterJourney.Enemies
         [SerializeField] private SpriteRenderer eye;
         [Tooltip("Only a picture that shows which attack comes. It has no collider.")]
         [SerializeField] private Transform brush;
+        [SerializeField] private SoundConfig sounds;
 
         private readonly List<PaintBlob> blobs = new List<PaintBlob>();
 
@@ -164,16 +165,19 @@ namespace PainterJourney.Enemies
                 case Attack.Dash:
                     timeLeft = config.dashWarning;
                     ShowPose(DashEye, BrushDashWarning, lean: LeanAngle);
+                    sounds.Play(Sound.BossWarnsDash);
                     break;
 
                 case Attack.Shots:
                     timeLeft = config.shotWarning;
                     ShowPose(ShotsEye, BrushUp);
+                    sounds.Play(Sound.BossWarnsShots);
                     break;
 
                 case Attack.Slam:
                     timeLeft = config.slamWarning;
                     ShowPose(SlamEye, BrushOverhead, height: CrouchHeight);
+                    sounds.Play(Sound.BossWarnsSlam);
                     break;
             }
         }
@@ -188,6 +192,7 @@ namespace PainterJourney.Enemies
                 case Attack.Dash:
                     canHurt = true;
                     ShowPose(DashEye, BrushDash, lean: -LeanAngle);
+                    sounds.Play(Sound.BossDash);
                     ContinueDash();
                     break;
 
@@ -269,6 +274,7 @@ namespace PainterJourney.Enemies
             Vector2 toPlayer = (Vector2)player.position - origin;
             Vector2 direction = toPlayer.sqrMagnitude > MinAimDistance * MinAimDistance ? toPlayer.normalized : Vector2.down;
             Fire(origin, direction * config.blobSpeed);
+            sounds.Play(Sound.BossShot);
 
             shotsLeft--;
 
@@ -297,6 +303,8 @@ namespace PainterJourney.Enemies
 
         private void Land()
         {
+            sounds.Play(Sound.BossSlam);
+
             // The player already paid for this slam, so there is no splash on top.
             if (!hasHurt)
             {
@@ -370,18 +378,21 @@ namespace PainterJourney.Enemies
                 // Blinking means protected, so both last equally long.
                 health.Protect(config.hitProtection);
                 body.Flash(HitColor, config.hitProtection, config.blinkTime);
+                sounds.Play(Sound.BossHurt);
             }
             lastHealth = current;
         }
 
         private void OnDied()
         {
+            sounds.Play(Sound.BossDefeated);
+
             // Its blobs go with it, so the player can't die after winning.
             foreach (PaintBlob blob in blobs)
             {
                 if (blob != null)
                 {
-                    blob.Swat();
+                    blob.Vanish();
                 }
             }
             gameObject.SetActive(false);

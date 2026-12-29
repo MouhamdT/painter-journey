@@ -333,10 +333,70 @@ IEnumerator DoorAndLight()
     Check("Edge: an enemy that dies while the painter is dead makes no light-grows", Only("jingle-lose", "duck-dies"), Heard());
 }
 
+IEnumerator BossFight()
+{
+    var kind = typeof(Boss).GetField("attack", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+    var fights = new[]
+    {
+        (attack: 0, eye: "F2D27A", warning: "boss-warns-dash", strike: "boss-dash", strikes: 1),
+        (attack: 1, eye: "F0DFB8", warning: "boss-warns-slam", strike: "boss-slam", strikes: 1),
+        (attack: 2, eye: "E0603A", warning: "boss-warns-shots", strike: "boss-shot", strikes: 3),
+    };
+    foreach (var fight in fights)
+    {
+        // C11 and C12: a fresh fight that starts with this attack, and the painter far away
+        yield return Room("BossRoom", true);
+        var boss = Comp<Boss>();
+        kind.SetValue(boss, System.Enum.ToObject(kind.FieldType, fight.attack));
+        var eye = boss.transform.Find("Pose/Eye").GetComponent<SpriteRenderer>();
+        var bossBody = boss.GetComponent<Rigidbody2D>();
+        hp.Initialize(50);
+        yield return ListenUntil(() => eye.enabled, 3f);
+        float warned = Time.time;
+        string color = ColorUtility.ToHtmlStringRGB(eye.color);
+        yield return ListenUntil(() => fight.attack == 2 ? All<PaintBlob>().Count > 0 : bossBody.linearVelocity.sqrMagnitude > 0.01f, 2f);
+        float struck = Time.time;
+        float ends = When(fight.warning) + config.Find((Sound)System.Enum.Parse(typeof(Sound), fight.warning.Replace("-", ""), true)).clip.length;
+        int warnings = 0;
+        foreach (var h in heard) if (h.name.StartsWith("boss-warns")) warnings++;
+        Check($"C11: {fight.warning} comes with its eye colour and ends before the attack", color == fight.eye && warnings == 1 && Near(When(fight.warning), warned, 0.03f) && ends < struck, $"eye #{color}, {(When(fight.warning) - warned) * 1000f:F0} ms after the eye, over {(struck - ends) * 1000f:F0} ms before the attack");
+        yield return ListenUntil(() => !eye.enabled, 3f);
+        float ended = Time.time;
+        yield return Listen(0.1f);
+        int others = 0;
+        foreach (var h in heard) if (h.name.StartsWith("boss") && h.name != fight.warning && h.name != fight.strike) others++;
+        float expected = fight.attack == 1 ? ended : struck;
+        Check($"C12: the attack makes {fight.strike} {fight.strikes} times", Count(fight.strike) == fight.strikes && others == 0 && Near(When(fight.strike), expected, 0.03f), $"{Heard()}, {(When(fight.strike) - expected) * 1000f:F0} ms off");
+    }
+
+    // C12: two real swings, the second one while it blinks
+    yield return Room("BossRoom", true);
+    var grey = Comp<Boss>().GetComponent<Health>();
+    Place(grey.GetComponent<Collider2D>().bounds.min.x - 0.7f, -3.25f);
+    yield return Tap(Key.J);
+    yield return Listen(0.35f);
+    yield return Tap(Key.J);
+    yield return Listen(0.15f);
+    Check("C12: a hit makes boss-hurt, and a hit while it blinks makes only the swing", grey.Current == 11 && Only("brush-swing", "boss-hurt", "brush-swing"), $"HP {grey.Current}, {Heard()}");
+
+    // C13: it dies while its blobs are in the air
+    yield return Room("BossRoom", true);
+    kind.SetValue(Comp<Boss>(), System.Enum.ToObject(kind.FieldType, 2));
+    grey = Comp<Boss>().GetComponent<Health>();
+    yield return ListenUntil(() => All<PaintBlob>().Count > 1, 4f);
+    int flying = All<PaintBlob>().Count;
+    Forget();
+    grey.TakeDamage(99);
+    float died = Time.time;
+    yield return Listen(1.2f);
+    Check("C13: at 0 HP boss-defeated, its blobs vanish silently, and the door opens after 0.5 s", flying == 2 && All<PaintBlob>().Count == 0 && Only("boss-defeated", "door-opens") && Near(When("door-opens") - died, 0.5f, 0.06f), $"{flying} blobs in the air, {Heard()}, door after {When("door-opens") - died:F2} s");
+}
+
 IEnumerator Run()
 {
     yield return Painter();
     yield return Player();
     yield return Enemies();
     yield return DoorAndLight();
+    yield return BossFight();
 }

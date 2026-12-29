@@ -1747,3 +1747,31 @@ I played the game and listened, and the sounds are fine. The AI ran the 19 sound
 I tested the sounds of the enemies and the rooms, and they are fine. The AI ran all 33 sound checks and the older checks of Rooms 2, 3 and 4, and all of them pass with a clean Console. All hit boxes and configs are the same as before. The AI can't hear the game.
 
 **Time spent:** About 30 minutes
+
+
+## 2026-12-29 · Session 53 · The sounds of the boss (HA04)
+
+**Goal:** Build task 4 of the sound plan: a warning sound for each attack of the Grey, and the sounds of its attacks, its hits and its defeat.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build task 4 after my commit of task 3, then stop so I can test it.
+
+**What the AI produced:**
+* Three different warnings that start together with the eye colour, and the sounds of the dash, the shots, the landing, a hit and the defeat.
+* 8 new sound checks for the boss fight.
+
+**Accepted:**
+* A hit while the boss blinks makes only the sound of the swing, so I can hear that it is protected.
+
+**Changed (and why):**
+* When the boss dies, its blobs now vanish without a sound. Before, they sounded as if the brush had washed them away.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I tested the sounds of the boss fight, and they are fine. The AI first ran the new check with the old blobs, and it failed as it should. After the fix all 41 sound checks and all 40 older boss checks pass with a clean Console. The warnings start in the same frame as the eye colour and end about 0.06 seconds before the attack. All hit boxes and configs are the same as before. The AI can't hear the game.
+
+**Time spent:** About 25 minutes
