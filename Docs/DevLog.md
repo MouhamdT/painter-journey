@@ -1862,7 +1862,7 @@ I listened to the place where the track starts again, and I keep it as it is. I 
 * For the next features: dark stones for the walls, and the font "Not Jam Novel 13" (CC0).
 
 **Changed (and why):**
-* Four checks for a silent menu and Ending. They could never fail, because they threw away the sounds from the moment of opening.
+* Four checks for a silent menu and Ending. They could not notice a button sound from the moment of opening, because they threw it away.
 
 **Rejected (and why):**
 * Grey stones for the walls: they nearly disappear into the bricks of Room 4.
@@ -1871,3 +1871,32 @@ I listened to the place where the track starts again, and I keep it as it is. I 
 I changed the sound output while the game was playing, and the music goes on. The AI first saw the checks fail: the music check because of the real problem, and the repaired ones with the protection in `MenuButton` switched off for a moment. After the fix, all 119 checks for the sound, the menu buttons and the whole game pass with a clean Console. It could only simulate a restart of the sound system.
 
 **Time spent:** About 45 minutes
+
+
+## 2026-12-29 · Session 57 · Plan for the last pictures and the font (HA04)
+
+**Goal:** Decide how the last placeholders get their real look, and write the spec and the plan.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Plan the last pictures and the font after the sound is merged.
+* Only the splash, no drip.
+
+**What the AI produced:**
+* `Docs/Specs/tiles-and-ui.md` with 18 criteria, and `Docs/Plans/tiles-and-ui.md` with 4 tasks.
+
+**Accepted:**
+* Dark stones, and the font "Not Jam Novel 13".
+* A splash for 0.2 seconds where a blob hits the room.
+
+**Changed (and why):**
+* One sentence about the repaired checks in Session 56. The second review found it too strong.
+
+**Rejected (and why):**
+* The paint drip: orange-red means danger, and falling drops would look like shots.
+
+**How I verified it:**
+I chose the walls from mock-ups of the rooms. The AI read the real sizes of all texts, buttons and hit boxes from the scenes, and checked that the font has every character except "…".
+
+**Time spent:** About 20 minutes
