@@ -1411,3 +1411,33 @@ I chose the image, looked at the test pictures and asked for new curtains. The A
 I chose the image, looked at the test pictures and asked for a rework. The AI put the new version behind the three screens as a test, without saving the scenes, and checked that the texts, the buttons and the painting fit. It isn't in the game yet.
 
 **Time spent:** About 20 minutes
+
+
+## 2026-12-29 · Session 42 · Planning how the images go into the game (HA04)
+
+**Goal:** Plan how the seven finished images are built into the game.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Plan the feature `backgrounds` with the plan-feature skill: ask me the open design questions, then write the spec and the plan.
+
+**What the AI produced:**
+* `Docs/Specs/backgrounds.md` with 16 criteria and `Docs/Plans/backgrounds.md` with 5 tasks.
+* Comparison pictures for each question, taken in the real scenes without saving them.
+
+**Accepted:**
+* Pixels of equal size in Rooms 2 to 4 and the boss room, even if their edges are a little soft.
+* The camera in Room 1 a little further away, so the pixels are really sharp there.
+* A light line on top of the floors and platforms, because the new walls are almost as dark as the platforms.
+
+**Changed (and why):**
+* The frame of the painting is carved and grey, but golden on the Ending when all 5 parts are painted. The AI recommended grey everywhere.
+
+**Rejected (and why):**
+* The final platform pictures in this step. The step would be about twice as big, so they come next.
+
+**How I verified it:**
+I compared the pictures for each question and chose. The AI looked up which older checks measure places that change and listed them in the plan. Nothing in the game has changed yet.
+
+**Time spent:** About 20 minutes
