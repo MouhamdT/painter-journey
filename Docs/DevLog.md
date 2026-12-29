@@ -1349,3 +1349,34 @@ I compared both versions in pictures of the real room and chose one. The AI made
 I chose the image. The AI put it into Room 4 as a test, without saving the scene, and started the game for a moment to see it with only the painter's light. The eyes and the blobs are easy to see in the dark. It isn't in the game yet.
 
 **Time spent:** About 15 minutes
+
+
+## 2026-12-29 · Session 40 · Background for the boss hall (HA04)
+
+**Goal:** Generate the great hall, the background of the boss room.
+
+**Model:** Gemini for the image, Claude Opus 5.6 (Claude Code desktop app) for the prompt, the changes and the test in Unity.
+
+**Key prompts (summarised):**
+* The saved prompt `bg-hall` (style v1) with the enlarged painter as the reference image.
+* Check the image I downloaded for the boss hall.
+* Change only the curtains and show the room again.
+
+**What the AI produced:**
+* The great hall from Gemini.
+* A version for the game, 704 × 368 pixels in three greys, and pictures of it in the boss room with the painter, the Grey and the painting, once in grey and once in colour.
+
+**Accepted:**
+* The image I chose. It has the big curtains and an empty wall for the painting.
+
+**Changed (and why):**
+* The candlestick, the rubble, the chair, the plant and the coloured sparks are gone. They weren't in the prompt, and colour should only come back with the painting.
+* Both curtains are drawn new in code, tied back with a rope and torn at the bottom. The ones from Gemini were brighter than the characters and looked like tree trunks.
+
+**Rejected (and why):**
+* The first corrected version of the curtains. It was only darker and smoother, and I didn't like it.
+
+**How I verified it:**
+I chose the image, looked at the test pictures and asked for new curtains. The AI put it into the boss room as a test, without saving the scene, and hung the painting on the wall to check that it fits between the curtains. It isn't in the game yet.
+
+**Time spent:** About 20 minutes

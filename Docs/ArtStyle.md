@@ -320,6 +320,7 @@ Each note says what drifted and what fixed it.
 - **`bg-room03`, first image (2026-12-27):** Gemini added blue windows, green plants, brown wood, bricks, rubble and beams of light. Tested in Room 3 in colour and in greys only: the duck and the platforms were hard to see, and the bright stairs looked like something to climb. Not used. The prompt now says that nothing else is in the room.
 - **`bg-room03`, chosen image (2026-12-29):** with the new sentence Gemini drew only the windows and the stairs on a plain wall. The file was smaller (1408 × 792) and its pixels weren't on an even grid, so the few shapes were redrawn in code. The black area under the stairs looked like real ground, so only thin lines are left. The duck was easier to see on the black, so check it again in motion.
 - **`bg-room04`, chosen image (2026-12-29):** Gemini followed the prompt: three covered statues without eyes, flat arches, shelves, only greys. The image is really 256 × 144 pixels and is shown at 2×. Its arches repeat every 87 pixels, so the missing wall could be added without a seam. The new wall has a fourth arch, and the third one is empty, so there are still three statues and the duck stands in front of plain bricks.
+- **`bg-hall`, chosen image (2026-12-29):** the curtains and the empty wall are right, but Gemini added a golden candlestick, rubble, a red chair, a plant and coloured sparks. They stood in front of a plain wall, so they were removed in code instead of a new try. The curtains were brighter than the characters and looked like tree trunks, also after a first correction, so they were drawn new in code: tied back, with pleats and a torn hem.
 
 ## For the build steps
 
@@ -335,6 +336,7 @@ What the first art step has to change in the game, found by comparing this guide
 **Boss room**
 
 - **Painting:** the colour returns today by tinting plain squares. A real picture can't lose its colour that way, so it needs a shader or a grey copy that fades out. Only the painting gets its colour back. The hall stays grey.
+- **Size of the painting:** `painting-190x114.png` at 2× is 380 × 228 pixels. In the test it fits between the curtains with a frame around it, and all of its pixels are even. The planned 440 × 264 would make them uneven.
 
 **Screens**
 
