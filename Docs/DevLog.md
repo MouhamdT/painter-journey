@@ -1620,9 +1620,254 @@ I ran the game myself before the commit and checked that it works. The AI ran al
 * The sizes of the painting in the art guide and one line about the camera in the player movement spec. Both were old.
 
 **Rejected (and why):**
-* Nothing. On a screen that isn't 16:9, Rooms 2 to 4 and the boss room show black bars at the top and bottom. The whole room stays visible, so this was left as it is.
+* Nothing. On a screen that isn't 16:9, Rooms 2 to 4 and the boss room show black bars at the top and bottom, or at the sides on a wider screen. The whole room stays visible, so this was left as it is.
 
 **How I verified it:**
 I checked the two clouds myself, and they look better. The review ran all eight checks files, and all 358 checks passed. After the fix the AI ran the background checks, the whole game from the menu to the Ending, the check for a double Enter and the boss again. All 169 passed, with no errors in the Console. It also looked at pictures of the painting screen after Rooms 3 and 4 from the running game. Nobody has tested a real build yet.
 
 **Time spent:** About 40 minutes
+
+
+## 2026-12-29 · Session 49 · Second review, merge and the plan for the sound (HA04)
+
+**Goal:** Finish the backgrounds with a short review of the last fix and the pull request, then plan sound and music.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app). The review ran in a fresh subagent.
+
+**Key prompts (summarised):**
+* Review only the last commit and write the pull request text if it is clean.
+* Plan sound and music: ask me the design questions first, then write the spec and the plan. Build nothing yet.
+
+**What the AI produced:**
+* A review of the two moved clouds with no "must fix" and three small notes. One is corrected in Session 48. The other two are in task 1 of the new plan.
+* The title and the description of pull request 9. I merged it.
+* `Docs/Specs/sound.md` and `Docs/Plans/sound.md`: one music track, 28 sound effects and two jingles, in six tasks.
+
+**Accepted:**
+* My five decisions: one track with three moods, soft and dark retro sounds, a different warning for each attack of the boss, music that goes quiet for a jingle and then carries on, and no volume setting in HA04.
+
+**Changed (and why):**
+* The asset list had one warning sound for the boss. The spec has three, so I can hear which attack comes.
+* The promise in the HLD of faster music in fights. With one track, the music is only faster in the boss room.
+
+**Rejected (and why):**
+* A second music track, realistic sounds, a rattle before each shot of a paint pot and a mute key. They cost more work or free tries than they give, or they aren't needed for HA04.
+
+**How I verified it:**
+The AI compared the length of each planned sound with the real times in the configs. It found that the two paint pots of a room always shoot at the same moment, so that sound plays only once. It read the prices page of Stable Audio: the free plan has a commercial licence and about 12 tracks a month.
+
+**Time spent:** About 35 minutes
+
+
+## 2026-12-29 · Session 50 · The 30 sound files (HA04)
+
+**Goal:** Build task 1 of the sound plan: all sound effects and both jingles as files, and the two small leftovers of the backgrounds review.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Approve the spec and the plan. Make the 30 sounds after my commit, then stop so I can listen to them.
+
+**What the AI produced:**
+* `ArtSource/sounds.py`, a script that makes every sound from a few numbers, and the 30 `.wav` files with the import settings of the style guide.
+* A page outside the project with a play button for each sound.
+* A better check for cut clouds. It now also reads the five cut parts of the painting.
+
+**Accepted:**
+* All 30 sounds as they are.
+
+**Changed (and why):**
+* Several boss sounds, above all the warning before the slam. Most of their sound was so deep that laptop speakers hardly play it.
+* The import setting that makes mono files louder is off, so Unity keeps the loudness of the script.
+* The specs of the menu and the Ending no longer mention the placeholder square.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I listened to the sounds on the page, and all of them are fine. The AI measured all 30 files: the length against the spec, the loudness, clicks at the start and the end, and how deep they are. Unity has all of them as mono, Decompress On Load and ADPCM. The new cloud check finds the old cut parts, and all 76 background checks pass. The AI can't hear, so it couldn't judge how the sounds sound.
+
+**Time spent:** About 30 minutes
+
+
+## 2026-12-29 · Session 51 · The sound player and the painter's sounds (HA04)
+
+**Goal:** Build task 2 of the sound plan: the part of the game that plays all sounds, and the first sounds in the game.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* All 30 sounds are fine. Go on with the next task after my commit.
+
+**What the AI produced:**
+* `SoundConfig` with the file, volume and random pitch of all 30 sounds, and `SoundPlayer`, which plays them and stays while scenes load. The prefab `Sound` is in all 8 scenes.
+* The painter's sounds: footsteps, jump, landing, brush swing, hurt, fall and the lose jingle.
+* 19 new sound checks for Play Mode.
+
+**Accepted:**
+* One footstep at each bob of the picture, so the sound and the picture fit together.
+
+**Changed (and why):**
+* Saving the scenes also stored a wrong camera view in Rooms 2 to 4 and the boss room. The AI saw it in the diff and put it back.
+* Two mistakes in the new checks: one filled the Console with warnings, and one listened for only 6 milliseconds and reported silence.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I played the game and listened, and the sounds are fine. The AI ran the 19 sound checks and the older checks for the characters, Room 2 and the core loop: 188 of 188 pass, and the Console is clean. All hit boxes and the older configs are the same as before. The AI can't hear the game.
+
+**Time spent:** About 45 minutes
+
+
+## 2026-12-29 · Session 52 · Sounds for the enemies and the rooms (HA04)
+
+**Goal:** Build task 3 of the sound plan: the sounds of the ducks, the paint pots, the blobs, the doors and the light in Room 4.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Task 2 is committed, so build task 3. What is still left after that and after the sound feature?
+
+**What the AI produced:**
+* The sounds in the game: the duck notices me, jumps over the gap and dies, a pot shoots and dies, the brush hits something, a blob splashes or is washed away, a door opens, and the light in Room 4 grows.
+* 14 new sound checks.
+* A list of what is left for this assignment.
+
+**Accepted:**
+* Two pots that shoot at the same moment make one sound, as the spec says.
+
+**Changed (and why):**
+* Nothing. All sounds and volumes are as planned.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I tested the sounds of the enemies and the rooms, and they are fine. The AI ran all 33 sound checks and the older checks of Rooms 2, 3 and 4, and all of them pass with a clean Console. All hit boxes and configs are the same as before. The AI can't hear the game.
+
+**Time spent:** About 30 minutes
+
+
+## 2026-12-29 · Session 53 · The sounds of the boss (HA04)
+
+**Goal:** Build task 4 of the sound plan: a warning sound for each attack of the Grey, and the sounds of its attacks, its hits and its defeat.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build task 4 after my commit of task 3, then stop so I can test it.
+
+**What the AI produced:**
+* Three different warnings that start together with the eye colour, and the sounds of the dash, the shots, the landing, a hit and the defeat.
+* 8 new sound checks for the boss fight.
+
+**Accepted:**
+* A hit while the boss blinks makes only the sound of the swing, so I can hear that it is protected.
+
+**Changed (and why):**
+* When the boss dies, its blobs now vanish without a sound. Before, they sounded as if the brush had washed them away.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I tested the sounds of the boss fight, and they are fine. The AI first ran the new check with the old blobs, and it failed as it should. After the fix all 41 sound checks and all 40 older boss checks pass with a clean Console. The warnings start in the same frame as the eye colour and end about 0.06 seconds before the attack. All hit boxes and configs are the same as before. The AI can't hear the game.
+
+**Time spent:** About 25 minutes
+
+
+## 2026-12-29 · Session 54 · The sounds of the menu, the painting screen and the Ending (HA04)
+
+**Goal:** Build task 5 of the sound plan: the buttons, the new part of the painting, Space to continue and the win jingle.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build task 5 after my commit of task 4, then stop so I can test it.
+
+**What the AI produced:**
+* Sounds for selecting and pressing a button, for the wipe on the painting screen and for Space, and the win jingle on the finished Ending.
+* 10 new sound checks for these screens.
+
+**Accepted:**
+* A menu opens without a sound, also when the mouse already rests on a button.
+
+**Changed (and why):**
+* One new check showed a wrong time in its text. The result was right, and the AI corrected the text.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I tested the sounds of the menu, the painting screen and the Ending, and they are fine. The AI ran all 51 sound checks and the older checks for the double Enter, the core loop and the backgrounds: 180 of 180 pass with a clean Console. All hit boxes and configs are the same as before. The sound of the Quit button isn't checked, because Quit stops the game at once. The AI can't hear the game.
+
+**Time spent:** About 25 minutes
+
+
+## 2026-12-29 · Session 55 · The music (HA04)
+
+**Goal:** Build task 6 of the sound plan, the last one: find a track and make it the music of the whole game.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Use my Chrome to make the track in Stable Audio.
+* Find a free CC0 track instead, and send me two or three links before any download.
+* These are annoying. Find something creepy that isn't.
+* Download "Lonelyhood" and build the music with it.
+
+**What the AI produced:**
+* Six suggestions with their licence and length. For the second three it also measured how many clear notes per minute a track has.
+* The music in the game: quiet and muffled on the screens, normal in the rooms, 10 % faster in the boss room, and quiet during the two jingles. It goes on from the same place after a restart.
+* 13 new checks for the music.
+
+**Accepted:**
+* "Lonelyhood" by yd (CC0). It is calm and gloomy, and its loop stays uncut.
+* The AI didn't click in Stable Audio for me, because its terms don't allow automated use.
+
+**Changed (and why):**
+* The track is a free one and not made by an AI tool, so the prompt `music-rooms` isn't used.
+* The music volumes are 1 and 0.7 instead of 0.5 and 0.35, because the track is very quiet.
+* An older check mutes the music now. With music it would always have passed.
+
+**Rejected (and why):**
+* "Creepy Ambient Loop", "Ruined City Theme" and "Abandoned Castle Music": annoying after a while.
+
+**How I verified it:**
+I listened to the place where the track starts again, and I keep it as it is. I also tested the music in the game, and it is fine. The AI ran all nine checks files: 423 of 423 checks pass with a clean Console, 64 of them for sound and music. The music goes on from the same place after a restart, and it loses no time at the loop. All hit boxes are the same as before the first sound was built, and in the configs only the music numbers are new. The AI can't hear the game.
+
+**Time spent:** About 1 hour
+
+
+## 2026-12-29 · Session 56 · Review of the sound, and drafts for the rest (HA04)
+
+**Goal:** Review the whole sound branch, fix what matters, and prepare the last two features at the same time.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Review the branch with a fresh agent, and change nothing until I choose.
+* Prepare the rest of the homework in parallel.
+* Fix both findings, and allow the door's sound in the spec.
+
+**What the AI produced:**
+* A review by an agent that didn't write the code: nothing must be fixed, two smaller findings and one question.
+* Drafts outside the project, made by two more agents: 13 small pictures with mock-ups of the rooms, the text of the credits screen and a list of three free fonts.
+* The two fixes and two new checks.
+
+**Accepted:**
+* The music goes on by itself when Unity's sound system restarts. Before, it stayed off until the game was closed.
+* If the painter dies right after the last enemy, the door still opens with its sound.
+* For the next features: dark stones for the walls, and the font "Not Jam Novel 13" (CC0).
+
+**Changed (and why):**
+* Four checks for a silent menu and Ending. They could never fail, because they threw away the sounds from the moment of opening.
+
+**Rejected (and why):**
+* Grey stones for the walls: they nearly disappear into the bricks of Room 4.
+
+**How I verified it:**
+I changed the sound output while the game was playing, and the music goes on. The AI first saw the checks fail: the music check because of the real problem, and the repaired ones with the protection in `MenuButton` switched off for a moment. After the fix, all 119 checks for the sound, the menu buttons and the whole game pass with a clean Console. It could only simulate a restart of the sound system.
+
+**Time spent:** About 45 minutes

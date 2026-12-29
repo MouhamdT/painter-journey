@@ -23,6 +23,7 @@ namespace PainterJourney.Rooms
         [SerializeField] private GameObject closedBlock;
         [Tooltip("Knows this room's number.")]
         [SerializeField] private RoomConfig config;
+        [SerializeField] private SoundConfig sounds;
 
         private SpriteRenderer glow;
         private BoxCollider2D exitTrigger;
@@ -51,6 +52,7 @@ namespace PainterJourney.Rooms
             isOpen = true;
             closedBlock.SetActive(false);
             glow.enabled = true;
+            sounds.Play(Sound.DoorOpens);
 
             // Turning the trigger on also reports a player who is already standing in the doorway.
             exitTrigger.enabled = true;

@@ -31,6 +31,7 @@ namespace PainterJourney.UI
         [SerializeField] private Transform wipePivot;
         [SerializeField] private TMP_Text partText;
         [SerializeField] private TMP_Text promptText;
+        [SerializeField] private SoundConfig sounds;
 
         private int part;
         private float fullHeight;
@@ -62,6 +63,7 @@ namespace PainterJourney.UI
         {
             yield return new WaitForSeconds(config.wipeDelay);
 
+            sounds.Play(Sound.PaintingWipe);
             float elapsed = 0f;
             while (elapsed < config.wipeDuration)
             {
@@ -89,6 +91,7 @@ namespace PainterJourney.UI
             if (continueAction.action.WasPressedThisFrame())
             {
                 isLeaving = true;
+                sounds.Play(Sound.Continue);
                 SceneManager.LoadScene(roomConfig.SceneAfter(part) ?? LastScene);
             }
         }

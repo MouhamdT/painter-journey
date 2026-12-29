@@ -11,7 +11,8 @@ namespace PainterJourney.Player
     /// Listens to its Health: a short flash on a hit, and at 0 HP it loses its color,
     /// freezes in place and ignores input. Falling out of the room costs HP and puts it back
     /// at the start. Its picture, the child Art, turns with it
-    /// and bobs while it runs on the ground. All numbers come from PlayerConfig.
+    /// and bobs while it runs on the ground, with a footstep at each bob. All numbers come from
+    /// PlayerConfig, and the sounds from SoundConfig.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(Health))]
@@ -37,6 +38,7 @@ namespace PainterJourney.Player
         [SerializeField] private CharacterArt art;
         [Tooltip("The picture without color, shown at 0 HP.")]
         [SerializeField] private Sprite deadPicture;
+        [SerializeField] private SoundConfig sounds;
 
         private readonly ContactPoint2D[] contacts = new ContactPoint2D[16];
 
@@ -49,6 +51,10 @@ namespace PainterJourney.Player
         private bool canCutJump;
         private bool jumpedSincePhysicsStep;
         private float platformSpeed;
+        private bool hasStood;
+        private float airTime;
+        private float runTime;
+        private bool isFalling;
 
         /// <summary>The side the player faces: 1 = right, -1 = left.</summary>
         public int Facing => facing;
@@ -100,7 +106,9 @@ namespace PainterJourney.Player
             {
                 // Back at the start first, so a fall that kills shows the dead player there.
                 ResetToStart();
+                isFalling = true;
                 health.TakeDamage(config.fallDamage);
+                isFalling = false;
                 return;
             }
 
@@ -111,6 +119,7 @@ namespace PainterJourney.Player
             {
                 platformSpeed = groundSpeed;
             }
+            ListenForLanding(grounded);
 
             int direction = ReadMoveDirection();
             if (direction != 0)
@@ -135,6 +144,7 @@ namespace PainterJourney.Player
                 velocity.y = JumpTakeOffSpeed();
                 canCutJump = true;
                 jumpedSincePhysicsStep = true;
+                sounds.Play(Sound.Jump);
             }
 
             // Releasing W while rising cuts the upward speed once.
@@ -153,15 +163,17 @@ namespace PainterJourney.Player
             // Against a wall and in the air the picture stands still.
             bool isRunning = grounded && velocity.y <= RisingSpeed && direction != 0 && velocity.x != 0f;
             art.Walk(isRunning, config.bobPixels, config.bobsPerSecond);
+            MakeFootsteps(isRunning);
         }
 
         private void OnHealthChanged(int current, int max)
         {
-            // Only a hit that leaves the player alive flashes. Heals and the killing hit don't.
+            // Only a hit that leaves the player alive flashes and hurts. Heals and the killing hit don't.
             if (current < lastHealth && current > 0)
             {
                 // A hit during the flash restarts it, so the color lasts until after the last hit.
                 art.Flash(HitColor, config.hitFlashDuration);
+                sounds.Play(isFalling ? Sound.Fall : Sound.Hurt);
             }
             lastHealth = current;
         }
@@ -170,10 +182,41 @@ namespace PainterJourney.Player
         {
             isDead = true;
             art.ShowStill(deadPicture);
+            sounds.Play(Sound.JingleLose);
 
             // Stop in place, also in mid-air: no falling, no sliding.
             rb.linearVelocity = Vector2.zero;
             rb.constraints = RigidbodyConstraints2D.FreezeAll;
+        }
+
+        /// <summary>Counts the time in the air. A moment without contact, such as on a moving platform, isn't a landing.</summary>
+        private void ListenForLanding(bool grounded)
+        {
+            if (grounded)
+            {
+                if (airTime >= sounds.landMinAirTime)
+                {
+                    sounds.Play(Sound.Land);
+                }
+                airTime = 0f;
+                hasStood = true;
+            }
+            else if (hasStood)
+            {
+                // Not before it has stood once: at the start of a room there is no contact yet.
+                airTime += Time.deltaTime;
+            }
+        }
+
+        /// <summary>One footstep each time a bob of the picture is back on the ground.</summary>
+        private void MakeFootsteps(bool isRunning)
+        {
+            int stepsBefore = Mathf.FloorToInt(runTime * config.bobsPerSecond);
+            runTime = isRunning ? runTime + Time.deltaTime : 0f;
+            if (Mathf.FloorToInt(runTime * config.bobsPerSecond) > stepsBefore)
+            {
+                sounds.Play(Sound.Footstep);
+            }
         }
 
         private float JumpTakeOffSpeed()
@@ -248,6 +291,8 @@ namespace PainterJourney.Player
             rb.linearVelocity = Vector2.zero;
             canCutJump = false;
             platformSpeed = 0f;
+            hasStood = false;
+            airTime = 0f;
             SetFacing(1);
         }
     }

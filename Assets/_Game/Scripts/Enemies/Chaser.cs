@@ -13,7 +13,7 @@ namespace PainterJourney.Enemies
     /// can't hurt. The player passes through it (its collider is a trigger). It listens to its
     /// Health: a short flash on a hit that doesn't kill it, and at 0 HP it disappears. Its picture,
     /// the child Art, turns toward where it goes and bobs while it walks.
-    /// The room reload brings it back. All numbers come from ChaserConfig.
+    /// The room reload brings it back. All numbers come from ChaserConfig, and the sounds from SoundConfig.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(BoxCollider2D))]
@@ -39,6 +39,7 @@ namespace PainterJourney.Enemies
         [SerializeField] private CharacterArt art;
         [Tooltip("The pieces of floor it can jump between. Leave it empty in a room without a gap.")]
         [SerializeField] private Collider2D[] floors = new Collider2D[0];
+        [SerializeField] private SoundConfig sounds;
 
         private Rigidbody2D rb;
         private Health health;
@@ -90,6 +91,7 @@ namespace PainterJourney.Enemies
             if (!isChasing && Mathf.Abs(toPlayer) <= config.noticeRange)
             {
                 isChasing = true;
+                sounds.Play(Sound.DuckNotices);
             }
 
             if (IsPausing)
@@ -160,6 +162,7 @@ namespace PainterJourney.Enemies
 
             // Land with the whole body on the other floor, at its closest edge.
             isJumping = true;
+            sounds.Play(Sound.DuckJumps);
             floor = playerFloor;
             jumpFromX = rb.position.x;
             jumpToX = KeepOn(floor, jumpFromX);
@@ -222,12 +225,14 @@ namespace PainterJourney.Enemies
             {
                 // A hit during the flash restarts it.
                 art.Flash(HitColor, config.hitFlashDuration);
+                sounds.Play(Sound.BrushHit);
             }
             lastHealth = current;
         }
 
         private void OnDied()
         {
+            sounds.Play(Sound.DuckDies);
             gameObject.SetActive(false);
         }
     }

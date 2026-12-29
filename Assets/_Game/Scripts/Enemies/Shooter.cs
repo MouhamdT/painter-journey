@@ -10,7 +10,7 @@ namespace PainterJourney.Enemies
     /// Touching it is harmless (its collider is a trigger). It listens to its Health: a short
     /// flash on a hit that doesn't kill it, and at 0 HP it disappears and stops firing.
     /// Its picture, the child Art, turns toward the player and shakes shortly before every shot.
-    /// The room reload brings it back. All numbers come from ShooterConfig.
+    /// The room reload brings it back. All numbers come from ShooterConfig, and the sounds from SoundConfig.
     /// </summary>
     [RequireComponent(typeof(BoxCollider2D))]
     [RequireComponent(typeof(Health))]
@@ -29,6 +29,7 @@ namespace PainterJourney.Enemies
         [SerializeField] private CharacterArt art;
         [Tooltip("The blob prefab, created once per shot.")]
         [SerializeField] private PaintBlob blobPrefab;
+        [SerializeField] private SoundConfig sounds;
 
         private Health health;
         private int lastHealth;
@@ -82,6 +83,7 @@ namespace PainterJourney.Enemies
 
             PaintBlob blob = Instantiate(blobPrefab, origin, Quaternion.identity);
             blob.Launch(direction * config.blobSpeed, config.blobSize, config.blobDamage);
+            sounds.Play(Sound.PotShoots);
         }
 
         private void FacePlayer()
@@ -101,6 +103,7 @@ namespace PainterJourney.Enemies
             {
                 // A hit during the flash restarts it.
                 art.Flash(HitColor, config.hitFlashDuration);
+                sounds.Play(Sound.BrushHit);
             }
             lastHealth = current;
         }
@@ -108,6 +111,7 @@ namespace PainterJourney.Enemies
         private void OnDied()
         {
             // Blobs already in the air are not its children, so they keep flying.
+            sounds.Play(Sound.PotDies);
             gameObject.SetActive(false);
         }
     }
