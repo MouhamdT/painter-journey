@@ -1380,3 +1380,34 @@ I chose the image. The AI put it into Room 4 as a test, without saving the scene
 I chose the image, looked at the test pictures and asked for new curtains. The AI put it into the boss room as a test, without saving the scene, and hung the painting on the wall to check that it fits between the curtains. It isn't in the game yet.
 
 **Time spent:** About 20 minutes
+
+
+## 2026-12-29 · Session 41 · Background for the menu and the painting screens (HA04)
+
+**Goal:** Generate the studio, the last of the seven images.
+
+**Model:** Gemini for the image, Claude Opus 5.6 (Claude Code desktop app) for the prompt, the changes and the test in Unity.
+
+**Key prompts (summarised):**
+* The saved prompt `bg-studio` (style v1) with the enlarged painter as the reference image.
+* Check the image I downloaded for the studio.
+* Rework the studio in code and show it again.
+
+**What the AI produced:**
+* The studio corner from Gemini.
+* Two versions for the game, 640 × 360 pixels: first the corrected image, then a new drawing in code. Pictures of both behind the menu, the painting screen and the Ending, with the painting in its frame.
+
+**Accepted:**
+* The layout of the image I chose: window and covered canvas on the left, lamp on the right, and an empty middle for the painting and the texts.
+
+**Changed (and why):**
+* The whole corner is drawn new in code with the same layout. The pixels have the same size as in the bigger rooms now, the window is straight and the light around the lamp is soft.
+* The floor line is higher, because "Press Space to continue" was hard to read on it.
+
+**Rejected (and why):**
+* The first corrected version of the image. I asked for a rework.
+
+**How I verified it:**
+I chose the image, looked at the test pictures and asked for a rework. The AI put the new version behind the three screens as a test, without saving the scenes, and checked that the texts, the buttons and the painting fit. It isn't in the game yet.
+
+**Time spent:** About 20 minutes
