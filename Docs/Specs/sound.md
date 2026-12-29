@@ -8,7 +8,7 @@ The game gets its sound: one music track, 28 sound effects and two jingles. The 
 
 | Element | Decision |
 |---|---|
-| Music | One track, `music-rooms`, from Stable Audio. It loops and never starts from the beginning again when a scene loads |
+| Music | One track, `music-rooms`: "Lonelyhood" by yd from OpenGameArt, CC0, 1:45 long. It is calm and gloomy, without a melody that gets annoying. It loops and never starts from the beginning again when a scene loads |
 | Music on the menu, the painting screen and the Ending | Quiet and muffled, as if it came from another room |
 | Music in Rooms 1 to 4 | Normal |
 | Music in the boss room | 10 % faster. It also sounds a little higher |
@@ -25,8 +25,9 @@ All numbers are in the new config `Assets/_Game/Config/SoundConfig.asset`:
 
 | Field | Value | Meaning |
 |---|---|---|
-| `musicVolume` | 0.5 | Music in the rooms and the boss room |
-| `quietVolume` | 0.35 | Music on the menu, the painting screen and the Ending |
+| `music` | `music-rooms.ogg` | The track |
+| `musicVolume` | 1 | Music in the rooms and the boss room |
+| `quietVolume` | 0.7 | Music on the menu, the painting screen and the Ending |
 | `quietCutoff` | 900 | Hz. Above this the quiet music is muffled |
 | `bossSpeed` | 1.1 | Speed of the music in the boss room |
 | `moodFade` | 0.5 | Seconds for a change between these three |
@@ -71,7 +72,7 @@ The sounds. "Longest" is the time that the game leaves for it:
 
 ## Acceptance criteria
 
-1. When I open the game, music plays on the menu at volume 0.35 and muffled at 900 Hz. When I press Start, it is at 0.5 and clear within 0.6 seconds, and it goes on from the same place in the track.
+1. When I open the game, music plays on the menu at volume 0.7 and muffled at 900 Hz. When I press Start, it is at 1 and clear within 0.6 seconds, and it goes on from the same place in the track.
 2. When I walk from the painting screen into BossRoom, the music is at speed 1.1 within 0.6 seconds. On the Ending it is back at speed 1, quiet and muffled.
 3. When the track ends, it starts again without a gap or a click that I can hear.
 4. When I run in Room01 for 2 seconds, I hear about 10 footsteps, together with the bobbing. Standing, pushing against a wall and flying through the air make no footsteps.
@@ -129,4 +130,6 @@ What this spec changes in older documents:
 - `HLD.md`: "calm music between rooms and faster music in fights" becomes one track that is muffled between the rooms, normal in the rooms and faster in the boss room.
 - `ArtStyle.md`: three boss warnings instead of one.
 
-Checked on 2026-12-29 on stableaudio.com/pricing: the free plan has a commercial licence, 50 credits a month (about 12 tracks) and unlimited downloads, and "you own what you create". The page doesn't name the file formats.
+Changed on 2026-12-29 while building task 6:
+- The track is a free CC0 track and not made in Stable Audio. The agent can't use Stable Audio for me, because its terms don't allow automated use, and the assignment also allows a CC0 track.
+- The volumes are 1 and 0.7 instead of 0.5 and 0.35. The track is very quiet, and the ratio between the two stays the same.

@@ -1803,3 +1803,38 @@ I tested the sounds of the boss fight, and they are fine. The AI first ran the n
 I tested the sounds of the menu, the painting screen and the Ending, and they are fine. The AI ran all 51 sound checks and the older checks for the double Enter, the core loop and the backgrounds: 180 of 180 pass with a clean Console. All hit boxes and configs are the same as before. The sound of the Quit button isn't checked, because Quit stops the game at once. The AI can't hear the game.
 
 **Time spent:** About 25 minutes
+
+
+## 2026-12-29 · Session 55 · The music (HA04)
+
+**Goal:** Build task 6 of the sound plan, the last one: find a track and make it the music of the whole game.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Use my Chrome to make the track in Stable Audio.
+* Find a free CC0 track instead, and send me two or three links before any download.
+* These are annoying. Find something creepy that isn't.
+* Download "Lonelyhood" and build the music with it.
+
+**What the AI produced:**
+* Six suggestions with their licence and length. For the second three it also measured how many clear notes per minute a track has.
+* The music in the game: quiet and muffled on the screens, normal in the rooms, 10 % faster in the boss room, and quiet during the two jingles. It goes on from the same place after a restart.
+* 13 new checks for the music.
+
+**Accepted:**
+* "Lonelyhood" by yd (CC0). It is calm and gloomy, and its loop stays uncut.
+* The AI didn't click in Stable Audio for me, because its terms don't allow automated use.
+
+**Changed (and why):**
+* The track is a free one and not made by an AI tool, so the prompt `music-rooms` isn't used.
+* The music volumes are 1 and 0.7 instead of 0.5 and 0.35, because the track is very quiet.
+* An older check mutes the music now. With music it would always have passed.
+
+**Rejected (and why):**
+* "Creepy Ambient Loop", "Ruined City Theme" and "Abandoned Castle Music": annoying after a while.
+
+**How I verified it:**
+I listened to the place where the track starts again, and I keep it as it is. I also tested the music in the game, and it is fine. The AI ran all nine checks files: 423 of 423 checks pass with a clean Console, 64 of them for sound and music. The music goes on from the same place after a restart, and it loses no time at the loop. All hit boxes are the same as before the first sound was built, and in the configs only the music numbers are new. The AI can't hear the game.
+
+**Time spent:** About 1 hour

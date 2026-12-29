@@ -12,6 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25000cec751ab423c89f615c9459648d, type: 3}
   m_Name: SoundConfig
   m_EditorClassIdentifier: Assembly-CSharp::PainterJourney.Core.SoundConfig
+  music: {fileID: 8300000, guid: 70b9a41ab0a384a49bb6c1ee3dc49490, type: 3}
+  musicVolume: 1
+  quietVolume: 0.7
+  quietCutoff: 900
+  bossSpeed: 1.1
+  moodFade: 0.5
+  jingleMusicVolume: 0.2
+  jingleFadeDown: 0.1
+  jingleFadeUp: 0.5
   sameSoundGap: 0.05
   landMinAirTime: 0.1
   sounds:

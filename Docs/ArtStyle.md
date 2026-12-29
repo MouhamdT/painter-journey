@@ -99,7 +99,7 @@ Backgrounds stay darker and simpler than the platforms. Only the floor and the p
 
 **Generate** is made in an image or music tool, **code** is made by the agent, and **pack** comes from a free pack.
 
-### Generate: 11 images and 1 track
+### Generate: 11 images
 
 | Asset | Size in px | Used in | Tool |
 |---|---|---|---|
@@ -114,7 +114,6 @@ Backgrounds stay darker and simpler than the platforms. Only the floor and the p
 | `bg-room04` | 704 × 368 | Room 4 | Gemini |
 | `bg-hall` | 704 × 368 | Boss room, behind `painting` and its frame | Gemini |
 | `bg-studio` | 640 × 360 | Menu, painting screen, Ending, credits | Gemini |
-| `music-rooms` | 60 to 90 s loop, `.ogg` | Rooms and boss | Stable Audio |
 
 **Cutting to size:** the painting is one picture of 190 × 114, scaled in Unity, and divides into 5 equal parts of 38 pixels. Backgrounds are scaled to their full width, and the extra rows are cut from the top only (32 for Room 1, 28 for the other rooms and the hall). The floor begins at the bottom edge, so never cut there.
 
@@ -123,7 +122,6 @@ Backgrounds stay darker and simpler than the platforms. Only the floor and the p
 1. `painter` first, 4 tries, because every other prompt attaches it.
 2. `duck` in Retro Diffusion. On 2026-12-25, one RD Lite image used 7% of the free usage. Then `paint-pot` and `grey` in ChatGPT, 2 to 4 tries each. ChatGPT makes large images that aren't on our pixel grid, so code scales them down, snaps them to the palette and removes the background. If that doesn't look right, go back to RD Lite.
 3. The 7 Gemini images, 3 to 4 tries each, so 21 to 28. Start with `painting`. Google doesn't publish the limit. It resets every 5 hours up to a weekly cap, and guides say about 20 images a day, so plan at least two days.
-4. `music-rooms`, 3 to 4 tries of about 12 a month in Stable Audio.
 
 The other numbers are from Lesson 10 (December 2026). Check them in the tool first.
 
@@ -158,6 +156,7 @@ The other numbers are from Lesson 10 (December 2026). Check them in the tool fir
 
 | Asset | Licence needed |
 |---|---|
+| `music-rooms`: "Lonelyhood" by yd, OpenGameArt, 1:45, `.ogg` | CC0 |
 | One pixel font for all text | CC0 or OFL |
 
 ## Prompts
@@ -298,7 +297,7 @@ One full scene that fills the whole image to the edges. No living people or anim
 
 ### `music-rooms` (style v1)
 
-Paste it into Stable Audio. There is no image to attach.
+Not used. The game has the CC0 track "Lonelyhood" instead, see the prompt notes.
 
 ```text
 Instrumental background music for a dark 2D side-view game in an abandoned house. Slow music box melody over a low, soft drone and a quiet, steady pulse. Dark, tense, with a little hope. 80 BPM, minor key, same volume from start to end, no intro, no fade out, no drum fills, no vocals, so it can loop.
@@ -322,7 +321,7 @@ Each note says what drifted and what fixed it.
 - **`bg-room04`, chosen image (2026-12-29):** Gemini followed the prompt: three covered statues without eyes, flat arches, shelves, only greys. The image is really 256 × 144 pixels and is shown at 2×. Its arches repeat every 87 pixels, so the missing wall could be added without a seam. The new wall has a fourth arch, and the third one is empty, so there are still three statues and the duck stands in front of plain bricks.
 - **`bg-hall`, chosen image (2026-12-29):** the curtains and the empty wall are right, but Gemini added a golden candlestick, rubble, a red chair, a plant and coloured sparks. They stood in front of a plain wall, so they were removed in code instead of a new try. The curtains were brighter than the characters and looked like tree trunks, also after a first correction, so they were drawn new in code: tied back, with pleats and a torn hem. In the game they were still as dark grey as the Grey's cloak, so later that day they became near black, with only a few thin pleats, the edge, the cord and the hem in dark grey.
 - **`bg-studio`, chosen image (2026-12-29):** Gemini followed the prompt: empty middle, covered canvas and moonlight on the left, lamp on the right. But its pixels were bigger than in the rooms (192 × 108), the window was crooked and the light around the lamp was a hard yellow circle. So the scene was drawn new in code with the same layout, at 320 × 180 pixels shown at 2×, like Rooms 2 to 4 and the hall.
-
+- **`music-rooms` (2026-12-29):** never used. Stable Audio's terms don't allow automated use, and I chose a free CC0 track. The first three suggestions had a clear melody, 24 to 54 clear notes per minute, and I found them annoying. "Lonelyhood" has about 9.
 ## For the build steps
 
 What the first art step has to change in the game, found by comparing this guide with the scenes and scripts. No hit box may change, so run `/playtest` for every room afterwards.
@@ -350,4 +349,4 @@ What the first art step has to change in the game, found by comparing this guide
 **Sound**
 
 - Enemies, blobs and buttons disappear in the same moment as their sound, so a sound never plays from them. One audio object survives scene loads, so the music doesn't restart after every death. The sound spec decides how scenes reach it without a singleton.
-- The HLD promises calm music between rooms and faster music in fights. HA04 needs only one track, so decide this in the sound spec and update the HLD.
+- **Music:** done on 2026-12-29. One track with three moods: quiet and muffled on the screens, normal in the rooms, 10 % faster in the boss room. The HLD says the same now.

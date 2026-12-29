@@ -7,6 +7,10 @@ Health hp = null;
 // --- Listening: every sound that starts, with its time, pitch and volume --------------------
 var heard = new List<(string name, float time, float pitch, float volume)>();
 var before = new Dictionary<AudioSource, (AudioClip clip, int place, bool playing)>();
+AudioSource Music() => config.Player.transform.Find("Music").GetComponent<AudioSource>();
+float Cutoff() => Music().GetComponent<AudioLowPassFilter>().cutoffFrequency;
+string MusicState() => $"volume {Music().volume:F2}, {Cutoff():F0} Hz, speed {Music().pitch:F2}";
+bool MusicIs(float volume, float cutoff, float speed) => Music().isPlaying && Near(Music().volume, volume, 0.005f) && Near(Cutoff(), cutoff, 20f) && Near(Music().pitch, speed, 0.001f);
 AudioSource[] Voices() => config.Player.GetComponents<AudioSource>();
 void Hear(bool note = true)
 {
@@ -97,12 +101,14 @@ IEnumerator Painter()
     yield return Listen(0.4f);
     Check("C6: a swing at nothing makes only the swing sound", Only("brush-swing"), Heard());
 
-    // The sound really comes out of the camera's listener
+    // The sound really comes out of the camera's listener. Without the music, which would always be there.
+    Music().mute = true;
     var wave = new float[1024];
     float loudest = 0f;
     Hold(Key.J);
     for (float end = Time.time + 0.3f; Time.time < end;) { yield return null; AudioListener.GetOutputData(wave, 0); foreach (float s in wave) loudest = Mathf.Max(loudest, Mathf.Abs(s)); }
     Release(Key.J);
+    Music().mute = false;
     Check("The game really gives out sound", loudest > 0.01f, $"loudest {loudest:F3}");
 
     // C7: a hit and a fall
@@ -497,6 +503,110 @@ IEnumerator Screens()
     MouseAt(new Vector2(2f, 2f), false);
 }
 
+IEnumerator MusicChecks()
+{
+    // C1: from the menu into Room 1
+    MouseAt(new Vector2(2f, 2f), false);
+    yield return Open("MainMenu");
+    yield return Wait(1f);
+    Check("C1: on the menu the music is quiet and muffled", MusicIs(0.7f, 900f, 1f), MusicState());
+    float place = Music().time, pressed = Time.unscaledTime;
+    yield return Tap(Key.Enter);
+    yield return Until(() => Scene() == "Room01", 3f);
+    yield return Wait(0.6f);
+    float later = Music().time - place, passed = Time.unscaledTime - pressed;
+    Check("C1: in Room 1 it is normal within 0.6 s, and goes on from the same place", MusicIs(1f, 22000f, 1f) && Near(later, passed, 0.15f), $"{MusicState()}, {later:F2} s further after {passed:F2} s");
+
+    // C2: the boss room and the Ending
+    RunProgress.RoomCleared(4);
+    yield return Open("PaintingReveal");
+    yield return Wait(0.6f);
+    Check("C2: on the painting screen it is quiet again", MusicIs(0.7f, 900f, 1f), MusicState());
+    yield return Open("BossRoom");
+    yield return Frames(2);
+    float early = Music().pitch;
+    yield return Wait(0.6f);
+    Check("C2: in the boss room it is 10 % faster within 0.6 s, without a jump", MusicIs(1f, 22000f, 1.1f) && early < 1.09f, $"{MusicState()}, at first {early:F2}");
+    RunProgress.RoomCleared(4);
+    yield return Open("Ending");
+    yield return Wait(0.6f);
+    Check("C2: on the Ending it is slow, quiet and muffled again", MusicIs(0.7f, 900f, 1f), MusicState());
+    Check("C17: with 4 parts the music stays as it is", Near(Music().volume, 0.7f, 0.005f), MusicState());
+
+    // C17: the win jingle
+    yield return Open("MainMenu");
+    RunProgress.RoomCleared(5);
+    yield return Open("Ending");
+    yield return Wait(1f);
+    float low = Music().volume;
+    yield return Wait(3f);
+    Check("C17: the music goes quiet for the win jingle and comes back", Near(low, 0.14f, 0.005f) && Near(Music().volume, 0.7f, 0.005f), $"{low:F2}, then {Music().volume:F2}");
+
+    // C8: a death in Room 3
+    yield return Room("Room03");
+    yield return Wait(0.5f);
+    place = Music().time;
+    float died = Time.unscaledTime;
+    hp.TakeDamage(99);
+    yield return Until(() => Music().volume <= 0.201f, 1f);
+    float down = Time.unscaledTime - died;
+    var dead = body;
+    yield return Until(() => dead == null, 2f);
+    float atRestart = Music().volume;
+    yield return Wait(0.6f);
+    later = Music().time - place;
+    passed = Time.unscaledTime - died;
+    Check("C8: at 0 HP the music goes down to 0.2 within 0.1 s", down <= 0.13f, $"after {down:F2} s");
+    Check("C8: after the restart it is back, and further in the track than before", MusicIs(1f, 22000f, 1f) && atRestart < 0.6f && Near(later, passed, 0.15f), $"at the restart {atRestart:F2}, then {MusicState()}, {later:F2} s further after {passed:F2} s");
+
+    // Edge: a second death while the music comes back
+    config.Play(Sound.JingleLose);
+    yield return Until(() => Music().volume <= 0.201f, 1f);
+    yield return Until(() => Music().volume > 0.5f, 3f);
+    float half = Music().volume, highest = 0f;
+    config.Play(Sound.JingleLose);
+    float again = Time.unscaledTime;
+    while (Time.unscaledTime - again < 0.3f) { yield return null; highest = Mathf.Max(highest, Music().volume); }
+    Check("Edge: a second jingle takes the music down again from where it is", highest <= half + 0.03f && Near(Music().volume, 0.2f, 0.005f), $"from {half:F2}, never above {highest:F2}, then {Music().volume:F2}");
+    yield return Wait(1.6f);
+
+    // C3: the end of the track. The output is measured without any other sound.
+    var music = Music();
+    float length = music.clip.length;
+    music.time = length - 2f;
+    yield return Wait(0.2f);
+    float from = music.time, start = Time.unscaledTime, longest = 0f, silentSince = -1f;
+    bool plays = true;
+    var wave = new float[1024];
+    while (Time.unscaledTime - start < 4f)
+    {
+        yield return null;
+        plays &= music.isPlaying;
+        AudioListener.GetOutputData(wave, 0);
+        float loud = 0f;
+        foreach (float s in wave) loud = Mathf.Max(loud, Mathf.Abs(s));
+        if (loud > 0.0005f) silentSince = -1f;
+        else if (silentSince < 0f) silentSince = Time.unscaledTime;
+        else longest = Mathf.Max(longest, Time.unscaledTime - silentSince);
+    }
+    passed = Time.unscaledTime - start;
+    later = music.time + length - from;
+    Check("C3: at its end the track starts again by itself, without lost time", plays && music.time < 5f && Near(later, passed, 0.15f), $"{later:F2} s of music in {passed:F2} s");
+    Check("C3: the output is never silent for longer than 0.1 s at that place", longest < 0.1f, $"longest silence {longest * 1000f:F0} ms");
+
+    // C19: the import settings
+    int right = 0;
+    foreach (var entry in config.sounds)
+    {
+        var importer = (UnityEditor.AudioImporter)UnityEditor.AssetImporter.GetAtPath(UnityEditor.AssetDatabase.GetAssetPath(entry.clip));
+        var set = importer.defaultSampleSettings;
+        if (importer.assetPath.EndsWith(".wav") && entry.clip.channels == 1 && set.loadType == AudioClipLoadType.DecompressOnLoad && set.compressionFormat == AudioCompressionFormat.ADPCM) right++;
+    }
+    var track = (UnityEditor.AudioImporter)UnityEditor.AssetImporter.GetAtPath(UnityEditor.AssetDatabase.GetAssetPath(config.music));
+    var trackSet = track.defaultSampleSettings;
+    Check("C19: 30 sounds and the track have the right import settings", right == 30 && track.assetPath.EndsWith(".ogg") && trackSet.loadType == AudioClipLoadType.Streaming && trackSet.compressionFormat == AudioCompressionFormat.Vorbis, $"{right} sounds, {track.assetPath}, {trackSet.loadType}, {trackSet.compressionFormat}");
+}
+
 IEnumerator Run()
 {
     yield return Painter();
@@ -505,4 +615,5 @@ IEnumerator Run()
     yield return DoorAndLight();
     yield return BossFight();
     yield return Screens();
+    yield return MusicChecks();
 }

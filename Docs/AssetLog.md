@@ -34,6 +34,7 @@ The prompts are in [ArtStyle.md](ArtStyle.md) under Prompts. A line names the pr
 | `Assets/_Game/Audio/SFX/boss-warns-dash.wav`, `boss-warns-shots.wav`, `boss-warns-slam.wav`, `boss-dash.wav`, `boss-shot.wav`, `boss-slam.wav`, `boss-hurt.wav`, `boss-defeated.wav` (made by `ArtSource/sounds.py`) | Claude Code, as code: a Python script turns a few numbers per sound into a file | No prompt, code. Sounds of the Grey | Mine, no credit needed | None | 2026-12-29 |
 | `Assets/_Game/Audio/SFX/door-opens.wav`, `light-grows.wav`, `painting-wipe.wav`, `continue.wav`, `button-move.wav`, `button-press.wav` (made by `ArtSource/sounds.py`) | Claude Code, as code: a Python script turns a few numbers per sound into a file | No prompt, code. Sounds of the house, the painting and the buttons | Mine, no credit needed | None | 2026-12-29 |
 | `Assets/_Game/Audio/SFX/jingle-lose.wav`, `jingle-win.wav` (made by `ArtSource/sounds.py`) | Claude Code, as code: a Python script turns a few numbers per sound into a file | No prompt, code. Sounds of the two jingles | Mine, no credit needed | None | 2026-12-29 |
+| `Assets/_Game/Audio/Music/music-rooms.ogg` (original: `ArtSource/music-rooms.ogg`) | "Lonelyhood" by yd, from [OpenGameArt](https://opengameart.org/content/lonelyhood). The page also has the project file for the music program LMMS | No prompt, a free track | CC0, no credit needed. I name the musician anyway | None, only renamed | 2026-12-29 |
 
 ## References (not in the game)
 

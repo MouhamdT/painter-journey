@@ -63,9 +63,9 @@
 
 ### 6. The music
 
-- **Before it:** you paste the prompt `music-rooms` into Stable Audio and choose a track. You can do this at any time during tasks 1 to 5
-- **Files:** SoundPlayer.cs, checks/sound.cs, HLD.md, ArtStyle.md, AssetLog.md
-- **Scene or asset changes:** the original in `ArtSource/`. The track cut to a loop of whole bars, `Assets/_Game/Audio/Music/music-rooms.ogg`, Streaming and Vorbis
+- **Before it:** you choose a track. It became the CC0 track "Lonelyhood" instead of one from Stable Audio
+- **Files:** SoundPlayer.cs, SoundConfig.cs (the music numbers of the spec), checks/sound.cs, HLD.md, ArtStyle.md, AssetLog.md
+- **Scene or asset changes:** the original in `ArtSource/`. The same file as `Assets/_Game/Audio/Music/music-rooms.ogg`, Streaming and Vorbis. It isn't cut, because it fades out and in by itself. The music gets its own child in the prefab `Sound`, so that the muffling doesn't touch the effects
 - **Covers criteria:** 1, 2, 3, 8, 17, 18, 19
 - **Check:** `sound` measures the volume, the speed and the place in the track on all screens, after a death and at the end of the loop. Then every checks file, and the hit boxes and configs compared with a list from before task 2. You listen to the whole game
 - **Not in this task:** a second track
