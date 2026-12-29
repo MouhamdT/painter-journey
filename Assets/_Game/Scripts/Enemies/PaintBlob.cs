@@ -11,12 +11,16 @@ namespace PainterJourney.Enemies
     /// RoomBounds (the floor, the walls, the ceiling). It flies through everything else,
     /// such as the platform and the enemies. The brush stroke swats it: it disappears and
     /// nobody takes damage. It has no numbers of its own: whoever fires it passes them in Launch.
+    /// It splashes on the room and is washed away by the brush, each with its sound. On the player
+    /// it is silent, because the player makes the sound of the hit.
     /// On the prefab the hit box is as big as the picture, so both get the size from Launch together.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(BoxCollider2D))]
     public class PaintBlob : MonoBehaviour, ISwattable
     {
+        [SerializeField] private SoundConfig sounds;
+
         private Rigidbody2D rb;
         private BoxCollider2D box;
         private int damage;
@@ -41,6 +45,10 @@ namespace PainterJourney.Enemies
         {
             // A swat in the same frame as a touch on the player wins: the pending damage is dropped.
             pendingTarget = null;
+            if (!isGone)
+            {
+                sounds.Play(Sound.BlobWashed);
+            }
             Disappear();
         }
 
@@ -53,6 +61,7 @@ namespace PainterJourney.Enemies
 
             if (other.TryGetComponent<RoomBounds>(out _))
             {
+                sounds.Play(Sound.BlobSplash);
                 Disappear();
                 return;
             }

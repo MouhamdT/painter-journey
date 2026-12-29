@@ -1718,3 +1718,32 @@ I listened to the sounds on the page, and all of them are fine. The AI measured 
 I played the game and listened, and the sounds are fine. The AI ran the 19 sound checks and the older checks for the characters, Room 2 and the core loop: 188 of 188 pass, and the Console is clean. All hit boxes and the older configs are the same as before. The AI can't hear the game.
 
 **Time spent:** About 45 minutes
+
+
+## 2026-12-29 · Session 52 · Sounds for the enemies and the rooms (HA04)
+
+**Goal:** Build task 3 of the sound plan: the sounds of the ducks, the paint pots, the blobs, the doors and the light in Room 4.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Task 2 is committed, so build task 3. What is still left after that and after the sound feature?
+
+**What the AI produced:**
+* The sounds in the game: the duck notices me, jumps over the gap and dies, a pot shoots and dies, the brush hits something, a blob splashes or is washed away, a door opens, and the light in Room 4 grows.
+* 14 new sound checks.
+* A list of what is left for this assignment.
+
+**Accepted:**
+* Two pots that shoot at the same moment make one sound, as the spec says.
+
+**Changed (and why):**
+* Nothing. All sounds and volumes are as planned.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I tested the sounds of the enemies and the rooms, and they are fine. The AI ran all 33 sound checks and the older checks of Rooms 2, 3 and 4, and all of them pass with a clean Console. All hit boxes and configs are the same as before. The AI can't hear the game.
+
+**Time spent:** About 30 minutes

@@ -203,8 +203,140 @@ IEnumerator Player()
     Check("Every sound has its own file in the config", full, $"{config.sounds.Count} sounds");
 }
 
+List<T> All<T>() where T : Component
+{
+    var found = new List<T>();
+    foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects()) found.AddRange(root.GetComponentsInChildren<T>(false));
+    return found;
+}
+float When(string name) { foreach (var h in heard) if (h.name == name) return h.time; return -99f; }
+void PotsOff() { foreach (var pot in All<Shooter>()) pot.gameObject.SetActive(false); }
+void DucksOff() { foreach (var duck in All<Chaser>()) duck.gameObject.SetActive(false); }
+
+IEnumerator Enemies()
+{
+    // C6: three swings at a duck and two at a pot, with the real key
+    yield return Room("Room01", true);
+    PotsOff();
+    var duck = Comp<Chaser>().GetComponent<Health>();
+    Place(duck.transform.position.x - 2f, -3.25f);
+    for (int i = 0; i < 6 && !duck.IsDead; i++) { yield return Listen(0.15f); yield return Tap(Key.J); yield return Listen(0.25f); }
+    Check("C6: two hits on the duck make brush-hit, and the third makes duck-dies instead", duck.IsDead && Count("brush-hit") == 2 && Count("duck-dies") == 1 && Count("brush-swing") >= 3, Heard());
+    yield return Room("Room01", true);
+    DucksOff();
+    var pot = Comp<Shooter>().GetComponent<Health>();
+    var box = pot.GetComponent<Collider2D>().bounds;
+    Place(box.min.x - 0.7f, box.min.y + 0.76f);
+    yield return Listen(0.1f);
+    Forget();
+    for (int i = 0; i < 2; i++) { yield return Tap(Key.J); yield return Listen(0.35f); }
+    Check("C6: the first hit on the pot makes brush-hit, and the second makes pot-dies instead", pot.IsDead && Only("brush-swing", "brush-hit", "brush-swing", "pot-dies"), Heard());
+
+    // C9: two pots shoot at the same moment, and what becomes of their blobs
+    yield return Room("Room02", true);
+    DucksOff();
+    yield return ListenUntil(() => All<PaintBlob>().Count > 0, 3f);
+    yield return Listen(0.3f);
+    int shots = All<PaintBlob>().Count;
+    Check("C9: two pots shoot at the same moment and make one sound", shots == 2 && Count("pot-shoots") == 1, $"{shots} blobs, {Heard()}");
+    PotsOff();
+    var blob = All<PaintBlob>()[0].GetComponent<Rigidbody2D>();
+    foreach (var other in All<PaintBlob>()) if (other.gameObject != blob.gameObject) other.gameObject.SetActive(false);
+    blob.linearVelocity = Vector2.zero;
+    blob.position = body.position + new Vector2(1.2f, 0f);
+    blob.transform.position = blob.position;
+    yield return Listen(0.1f);
+    Forget();
+    yield return Tap(Key.J);
+    yield return Listen(0.4f);
+    Check("C9: washing a blob away makes blob-washed", Only("brush-swing", "blob-washed"), Heard());
+    yield return Room("Room02", true);
+    DucksOff();
+    yield return ListenUntil(() => All<PaintBlob>().Count > 0, 3f);
+    PotsOff();
+    Place(body.position.x, 40f);
+    body.simulated = false;
+    Forget();
+    yield return ListenUntil(() => All<PaintBlob>().Count == 0, 8f);
+    yield return Listen(0.1f);
+    Check("C9: a blob that hits the room makes blob-splash", Count("blob-splash") >= 1 && Count("blob-splash") == heard.Count, Heard());
+    yield return Room("Room02", true);
+    DucksOff();
+    yield return ListenUntil(() => All<PaintBlob>().Count > 0, 3f);
+    PotsOff();
+    Forget();
+    yield return ListenUntil(() => hp.Current < 3, 6f);
+    yield return Listen(0.02f);
+    Check("Edge: a blob on the painter makes only the hurt sound", hp.Current == 2 && Only("hurt"), $"HP {hp.Current}, {Heard()}");
+    foreach (string name in new[] { "PaintBlob", "PaintBlobBoss" })
+    {
+        var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<PaintBlob>("Assets/_Game/Prefabs/" + name + ".prefab");
+        Check(name + " knows the sounds", new UnityEditor.SerializedObject(prefab).FindProperty("sounds").objectReferenceValue == config, "checked in the prefab");
+    }
+
+    // The pots go on during the second before the restart
+    yield return Room("Room02", true);
+    DucksOff();
+    yield return Listen(1f);
+    hp.TakeDamage(99);
+    yield return Listen(0.9f);
+    Check("Edge: the pots still make their sound when the painter is dead", Only("jingle-lose", "pot-shoots"), Heard());
+
+    // C10: the duck notices once, and jumps over the gap
+    yield return Room("Room01", true);
+    PotsOff();
+    float duckX = Comp<Chaser>().transform.position.x;
+    Place(duckX - 6.5f, -3.25f);
+    yield return Listen(0.4f);
+    bool quiet = Only();
+    Place(duckX - 5.9f, -3.25f);
+    yield return Listen(0.3f);
+    bool once = Only("duck-notices");
+    Place(-10f, -3.25f);
+    yield return Listen(0.3f);
+    Place(Comp<Chaser>().transform.position.x - 5f, -3.25f);
+    yield return Listen(0.3f);
+    Check("C10: within 6 units I hear duck-notices, once in that try", quiet && once && Count("duck-notices") == 1, $"at 6.5 units quiet {quiet}, {Heard()}");
+    yield return Room("Room02", true);
+    PotsOff();
+    var jumper = Comp<Chaser>();
+    float floorY = jumper.transform.position.y, startX = body.position.x;
+    Place(jumper.transform.position.x - 1.8f, -3.25f);
+    yield return Listen(0.05f);
+    Place(startX, -3.25f);
+    yield return ListenUntil(() => jumper.transform.position.y > floorY + 0.05f, 8f);
+    float left = Time.time;
+    yield return Listen(0.3f);
+    Check("C10: the duck jumps over the gap with duck-jumps, in the same moment", Count("duck-jumps") == 1 && Near(When("duck-jumps"), left, 0.06f), $"{Heard()}, {(left - When("duck-jumps")) * 1000f:F0} ms before it is in the air");
+}
+
+IEnumerator DoorAndLight()
+{
+    yield return Room("Room01", true);
+    Forget();
+    foreach (var enemy in All<Health>()) if (enemy != hp) enemy.TakeDamage(99);
+    float cleared = Time.time;
+    yield return Listen(1.2f);
+    Check("C13: the door opens with door-opens, 0.5 s after the last enemy", Count("door-opens") == 1 && Near(When("door-opens") - cleared, 0.5f, 0.06f) && Count("duck-dies") == 1 && Count("pot-dies") == 1 && heard.Count == 3, $"{Heard()}, after {When("door-opens") - cleared:F2} s");
+
+    yield return Room("Room04", true);
+    PotsOff();
+    Comp<Chaser>().GetComponent<Health>().TakeDamage(99);
+    yield return Listen(0.4f);
+    Check("C14: in Room 4 the light grows together with the death of the enemy", Count("duck-dies") == 1 && Count("light-grows") == 1 && heard.Count == 2 && Near(When("duck-dies"), When("light-grows"), 0.02f), Heard());
+    yield return Room("Room04", true);
+    PotsOff();
+    hp.TakeDamage(99);
+    yield return Listen(0.1f);
+    Comp<Chaser>().GetComponent<Health>().TakeDamage(99);
+    yield return Listen(0.4f);
+    Check("Edge: an enemy that dies while the painter is dead makes no light-grows", Only("jingle-lose", "duck-dies"), Heard());
+}
+
 IEnumerator Run()
 {
     yield return Painter();
     yield return Player();
+    yield return Enemies();
+    yield return DoorAndLight();
 }

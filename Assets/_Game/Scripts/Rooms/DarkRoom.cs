@@ -23,6 +23,7 @@ namespace PainterJourney.Rooms
         [SerializeField] private Light2D roomLight;
         [Tooltip("The round light that follows the player.")]
         [SerializeField] private Light2D painterLight;
+        [SerializeField] private SoundConfig sounds;
 
         private LightState from;
         private LightState to;
@@ -89,6 +90,11 @@ namespace PainterJourney.Rooms
                 next.Radius = config.lightRadius + dead * config.lightPerEnemy;
             }
             ChangeTo(next);
+
+            if (!player.IsDead)
+            {
+                sounds.Play(Sound.LightGrows);
+            }
         }
 
         private void OnPlayerDied()

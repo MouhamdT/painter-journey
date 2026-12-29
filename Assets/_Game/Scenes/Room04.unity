@@ -899,6 +899,7 @@ MonoBehaviour:
   player: {fileID: 1874093977}
   roomLight: {fileID: 619394801}
   painterLight: {fileID: 399897199}
+  sounds: {fileID: 11400000, guid: 505c10c3147c2453787df11938201e17, type: 2}
 --- !u!4 &607386821
 Transform:
   m_ObjectHideFlags: 0
@@ -1414,6 +1415,7 @@ MonoBehaviour:
   player: {fileID: 1874093976}
   art: {fileID: 431439379}
   blobPrefab: {fileID: 2376894635864726282, guid: b6576cba609f444a49a6a23fffb3d208, type: 3}
+  sounds: {fileID: 11400000, guid: 505c10c3147c2453787df11938201e17, type: 2}
 --- !u!114 &791115011
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2130,6 +2132,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PainterJourney.Rooms.Door
   closedBlock: {fileID: 1873220068}
   config: {fileID: 11400000, guid: f64fd84f0db0244e1a9d58c35ff183ca, type: 2}
+  sounds: {fileID: 11400000, guid: 505c10c3147c2453787df11938201e17, type: 2}
 --- !u!4 &1082455149
 Transform:
   m_ObjectHideFlags: 0
@@ -2541,6 +2544,7 @@ MonoBehaviour:
   player: {fileID: 1874093976}
   art: {fileID: 2017084409}
   floors: []
+  sounds: {fileID: 11400000, guid: 505c10c3147c2453787df11938201e17, type: 2}
 --- !u!114 &1214984730
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3925,6 +3929,7 @@ MonoBehaviour:
   player: {fileID: 1874093976}
   art: {fileID: 814641986}
   blobPrefab: {fileID: 2376894635864726282, guid: b6576cba609f444a49a6a23fffb3d208, type: 3}
+  sounds: {fileID: 11400000, guid: 505c10c3147c2453787df11938201e17, type: 2}
 --- !u!61 &2100307205
 BoxCollider2D:
   m_ObjectHideFlags: 0
