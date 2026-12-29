@@ -319,6 +319,7 @@ Each note says what drifted and what fixed it.
 - **`bg-room02`, chosen image (2026-12-27):** Gemini followed the prompt: crooked empty frames, one crack, flat wall, only greys. The image is really 320 × 180 pixels. Scaling that to 704 would give uneven pixels, so it is shown at 2× and the missing wall is added in code instead of cutting rows at the top. All new columns are on the left, so the crack ends above the gap in the floor. Three frames moved, because they touched the paint pots.
 - **`bg-room03`, first image (2026-12-27):** Gemini added blue windows, green plants, brown wood, bricks, rubble and beams of light. Tested in Room 3 in colour and in greys only: the duck and the platforms were hard to see, and the bright stairs looked like something to climb. Not used. The prompt now says that nothing else is in the room.
 - **`bg-room03`, chosen image (2026-12-29):** with the new sentence Gemini drew only the windows and the stairs on a plain wall. The file was smaller (1408 × 792) and its pixels weren't on an even grid, so the few shapes were redrawn in code. The black area under the stairs looked like real ground, so only thin lines are left. The duck was easier to see on the black, so check it again in motion.
+- **`bg-room04`, chosen image (2026-12-29):** Gemini followed the prompt: three covered statues without eyes, flat arches, shelves, only greys. The image is really 256 × 144 pixels and is shown at 2×. Its arches repeat every 87 pixels, so the missing wall could be added without a seam. The new wall has a fourth arch, and the third one is empty, so there are still three statues and the duck stands in front of plain bricks.
 
 ## For the build steps
 
@@ -328,6 +329,7 @@ What the first art step has to change in the game, found by comparing this guide
 
 - **Characters, stroke and blobs:** done on 2026-12-27, see `Docs/Specs/characters.md`. The scale, the facing, the hit flash, the eyes in Room 4 and the Grey's eye and brush are finished.
 - **Scale:** floors, walls and platforms are still 1 × 1 squares stretched by their scale. With real sprites the scale becomes 1, the collider gets the old size, and they use Draw Mode Tiled. Two children undo their parent's scale today and change too: `ShooterRider` (Room 3) and `ClosedBlock` (the doors).
+- **Room 4:** the scene already has a plain grey `BackWall`. `bg-room04` takes its place and has to use the same lit material, or the darkness doesn't work on it.
 - **Old colours:** Unity multiplies a sprite by its colour, so that colour becomes white. The HUD and the buttons swap sprites instead of colours. The camera background becomes `#1B1A1F`, also so the gap in Room 2 is dark.
 
 **Boss room**

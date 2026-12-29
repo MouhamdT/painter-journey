@@ -1318,3 +1318,34 @@ I chose the image. The AI put it into Room 2 as a test, without saving the scene
 I compared both versions in pictures of the real room and chose one. The AI made these pictures in Unity without saving the scene. It isn't in the game yet, and it wasn't tested in motion.
 
 **Time spent:** About 20 minutes
+
+
+## 2026-12-29 · Session 39 · Background for Room 4 (HA04)
+
+**Goal:** Generate the cellar, the background of the dark Room 4.
+
+**Model:** Gemini for the image, Claude Opus 5.6 (Claude Code desktop app) for the prompt, the changes and the test in Unity.
+
+**Key prompts (summarised):**
+* The saved prompt `bg-room04` (style v1) with the enlarged painter as the reference image.
+* Check the image I downloaded for Room 4.
+
+**What the AI produced:**
+* The cellar from Gemini.
+* A version for the game, 704 × 368 pixels in three greys, and pictures of it in Room 4, with the light on and in the dark.
+
+**Accepted:**
+* The image I chose. The covered statues fit the scariest room, and they have no eyes, so they don't look like enemies.
+
+**Changed (and why):**
+* The wall is wider and higher, because the image was smaller than the room. It has a fourth arch now.
+* The third arch is empty, because the duck was hard to see in front of a statue.
+* Most light edges on the bricks are gone, so the wall is calmer.
+
+**Rejected (and why):**
+* The version with four statues, because of the duck.
+
+**How I verified it:**
+I chose the image. The AI put it into Room 4 as a test, without saving the scene, and started the game for a moment to see it with only the painter's light. The eyes and the blobs are easy to see in the dark. It isn't in the game yet.
+
+**Time spent:** About 15 minutes
