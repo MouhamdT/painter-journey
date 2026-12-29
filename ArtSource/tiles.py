@@ -1,4 +1,4 @@
-"""Draws the walls, floors, platforms, doors, paint splash, HP drops and buttons of The Painter's Journey.
+"""Draws the walls, floors, platforms, doors, paint splash, HP drops, buttons and panel of The Painter's Journey.
 
     python3 ArtSource/tiles.py
 
@@ -200,6 +200,15 @@ def button_selected():
     return framed(16, 'c', 1, 'Y')
 
 
+def panel():
+    """The dark board behind the credits, with a stud in each corner. Its 9-slice border is 8."""
+    art = framed(24, 'm', 1, '#')
+    for x in (3, 18):
+        for y in (3, 18):
+            rect(art, x, y, x + 2, y + 2, 'm')
+    return art
+
+
 # HP drops
 
 def drop_shape():
@@ -238,6 +247,7 @@ PICTURES = {
     'splash': (splash, 'Sprites', 16, 16, False, False),
     'button': (button, 'UI', 16, 16, False, False),
     'button-selected': (button_selected, 'UI', 16, 16, False, False),
+    'panel': (panel, 'UI', 24, 24, False, False),
     'hp-full': (hp_full, 'UI', 16, 16, False, False),
     'hp-empty': (hp_empty, 'UI', 16, 16, False, False),
 }

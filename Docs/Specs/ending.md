@@ -8,7 +8,7 @@ The Ending closes the HA02 prototype. It shows the painting as far as the player
 
 | Element | Decision |
 |---|---|
-| Scene | `Assets/_Game/Scenes/Ending.unity`, the placeholder from the painting spec, filled in. Last in the build list |
+| Scene | `Assets/_Game/Scenes/Ending.unity`, the placeholder from the painting spec, filled in. The last one before Credits in the build list |
 | Background | The studio, `bg-studio`, over the whole screen (backgrounds spec). The camera has size 5.625 |
 | Title | "The journey continues...", or "The painting is finished" when all 5 parts are painted (boss spec), cream, in the pixel font (tiles-and-ui spec), size 78 at 1920 × 1080, centred about 90 px from the top edge |
 | Painting | The painting in its frame, a little smaller than on the reveal screen so everything fits. Size and place: backgrounds spec. The painted panels are in colour, the others show the grey picture. The carved frame is grey. When all 5 parts are painted, it is golden. It doesn't animate |

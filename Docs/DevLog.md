@@ -1994,3 +1994,66 @@ I looked at the doors and the splash in the game, and they are fine. The AI look
 I looked at it in the game, and everything is fine. The AI looked at photos of the menu, the painting screen, the Ending and the HP drops. All ten checks files pass, 493 checks in total. The 62 hit boxes are the same as before the feature, and in the configs only `splashTime` is new. A fresh agent reviewed the whole branch and found no must-fix problem. The AI corrected its small findings: two outdated lines in older specs, and one picture that the colour check had left out.
 
 **Time spent:** About 40 minutes
+
+
+## 2026-12-29 · Session 61 · Plan the credits screen (HA04)
+
+**Goal:** Write the spec and the plan for the credits screen, the last feature of HA04.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Plan the credits screen as the last feature of HA04, and name me in it with my full name, Mouhamd Taweel.
+
+**What the AI produced:**
+* `Docs/Specs/credits.md` with the whole text of the screen and 9 criteria.
+* `Docs/Plans/credits.md` with 2 tasks.
+
+**Accepted:**
+* The credits are a scene of their own, with a button in the main menu.
+
+**Changed (and why):**
+* The plan also removes the unused emoji pictures of TextMesh Pro. Otherwise they are in every build and need a credit.
+
+**Rejected (and why):**
+* Scrolling text. Everything fits on one screen.
+
+**How I verified it:**
+The AI compared the text with the asset log: every tool, the music and the font are named.
+
+**Time spent:** About 10 minutes
+
+
+## 2026-12-29 · Session 62 · Build the credits screen (HA04)
+
+**Goal:** Build the credits screen and its button in the menu, and have both reviewed.
+
+**Model:** Claude Opus 5.6 (Claude Code desktop app)
+
+**Key prompts (summarised):**
+* Build the credits screen, run the checks and have the branch reviewed without stopping in between. Tell me when it is ready for my test.
+* Delete the unused EmojiOne files together with the setting that points to them, and correct the outdated descriptions in `MenuConfig.cs` and `double-enter.cs`.
+* The credits are fine in the game. Add my test to the Dev Log and prepare the commit and the pull request text.
+
+**What the AI produced:**
+* The scene `Credits` with the studio, the panel, the text and a Back button, and the script `CreditsScreen.cs`.
+* A Credits button in the menu, between Start and Quit.
+* The checks file `credits.cs`, with 17 checks.
+
+**Accepted:**
+* Deleting the unused emoji pictures of TextMesh Pro and the setting that used them. I agreed to this.
+* The picture `panel`, drawn by the script `ArtSource/tiles.py` like the buttons.
+
+**Changed (and why):**
+* The Back button did nothing at first. The reference to its settings file was empty, so the AI connected it.
+* The new sharpness check looks at each line by itself. Centred lines can start half a font pixel beside each other, and the text was sharp all along.
+* The checks for the menu and the sounds know the third button and the new scene.
+* A fresh agent reviewed the branch and found no must-fix problem. The AI corrected outdated lines in two documents and in the comments of three code files, and added checks for a double click on the edge of Back and for opening the scene on its own.
+
+**Rejected (and why):**
+* Nothing.
+
+**How I verified it:**
+I looked at the credits in the game, and everything is fine. The AI looked at photos of the menu and the credits. All eleven checks files passed with a clean Console, 508 checks. After the review, the credits checks ran again from the menu and from the credits scene, and all passed. After the emoji files were deleted, the four affected checks files passed too (137 checks), and nothing in the project points to the deleted files any more.
+
+**Time spent:** About 40 minutes

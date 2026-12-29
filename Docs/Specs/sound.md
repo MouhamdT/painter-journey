@@ -9,7 +9,7 @@ The game gets its sound: one music track, 28 sound effects and two jingles. The 
 | Element | Decision |
 |---|---|
 | Music | One track, `music-rooms`: "Lonelyhood" by yd from OpenGameArt, CC0, 1:45 long. It is calm and gloomy, without a melody that gets annoying. It loops and never starts from the beginning again when a scene loads |
-| Music on the menu, the painting screen and the Ending | Quiet and muffled, as if it came from another room |
+| Music on the menu, the painting screen, the Ending and the credits | Quiet and muffled, as if it came from another room |
 | Music in Rooms 1 to 4 | Normal |
 | Music in the boss room | 10 % faster. It also sounds a little higher |
 | Sound effects | Made in code from numbers: soft and dark retro sounds, low swishes, wet plops and dull thuds. The jingles use music-box notes |
@@ -27,7 +27,7 @@ All numbers are in the new config `Assets/_Game/Config/SoundConfig.asset`:
 |---|---|---|
 | `music` | `music-rooms.ogg` | The track |
 | `musicVolume` | 1 | Music in the rooms and the boss room |
-| `quietVolume` | 0.7 | Music on the menu, the painting screen and the Ending |
+| `quietVolume` | 0.7 | Music on the menu, the painting screen, the Ending and the credits |
 | `quietCutoff` | 900 | Hz. Above this the quiet music is muffled |
 | `bossSpeed` | 1.1 | Speed of the music in the boss room |
 | `moodFade` | 0.5 | Seconds for a change between these three |
@@ -87,7 +87,7 @@ The sounds. "Longest" is the time that the game leaves for it:
 13. When the boss reaches 0 HP, I hear `boss-defeated`, no `boss-hurt` and no `blob-washed`. 0.5 seconds later I hear `door-opens`.
 14. When an enemy in Room04 dies and I'm alive, I hear `light-grows` together with its death.
 15. When the painting screen opens, `painting-wipe` starts with the wipe after 0.5 seconds. Space after the prompt makes `continue`, and it isn't cut off by the next room. Space during the wipe makes no sound.
-16. When the menu opens, no button makes a sound. S or the mouse to Quit makes `button-move` once. Enter on Start makes `button-press` once, also when I press it twice quickly.
+16. When the menu opens, no button makes a sound. S, or the mouse on Quit, makes `button-move` once. Enter on Start makes `button-press` once, also when I press it twice quickly.
 17. When the Ending opens with 5 of 5 parts, I hear `jingle-win` once and the music goes quiet for it. With 4 parts there is no jingle.
 18. When I play the whole game, every hit box, speed and time is the same as before, all older criteria still pass, and there are no errors or warnings in the Console.
 19. When I look at the files, every sound is a mono `.wav` with Decompress On Load and ADPCM, the music is an `.ogg` with Streaming and Vorbis, and each file has its line in the asset log.
