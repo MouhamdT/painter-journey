@@ -155,7 +155,7 @@ IEnumerator Player()
     var first = config.Player;
     string moods = "";
     bool one = true, silent = true;
-    foreach (string scene in new[] { "MainMenu", "Room01", "Room02", "Room03", "Room04", "BossRoom", "PaintingReveal", "Ending" })
+    foreach (string scene in new[] { "MainMenu", "Room01", "Room02", "Room03", "Room04", "BossRoom", "PaintingReveal", "Ending", "Credits" })
     {
         yield return Open(scene);
         Forget();
@@ -164,7 +164,7 @@ IEnumerator Player()
         one &= config.Player == first && Object.FindObjectsByType<SoundPlayer>(FindObjectsSortMode.None).Length == 1;
         moods += config.Player.Mood + " ";
     }
-    Check("One sound player for all scenes, which knows the mood of each one", one && moods == "Quiet Normal Normal Normal Normal Fast Quiet Quiet ", moods);
+    Check("One sound player for all scenes, which knows the mood of each one", one && moods == "Quiet Normal Normal Normal Normal Fast Quiet Quiet Quiet ", moods);
     Check("Edge: no landing sound when a room opens", silent, $"silent {silent}");
 
     // A scene load doesn't cut a sound off
@@ -418,7 +418,7 @@ IEnumerator Screens()
     Check("C16: the menu opens without a sound", Only() && Selected() == "StartButton", $"{Heard()}, selected {Selected()}");
     yield return Tap(Key.S);
     yield return Listen(0.3f);
-    bool one = Only("button-move") && Selected() == "QuitButton";
+    bool one = Only("button-move") && Selected() == "CreditsButton";
     yield return Tap(Key.W);
     yield return Listen(0.3f);
     Check("C16: S makes button-move once, and W back once more", one && Only("button-move", "button-move") && Selected() == "StartButton", $"{Heard()}, selected {Selected()}");

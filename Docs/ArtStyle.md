@@ -333,6 +333,7 @@ What the first art step has to change in the game, found by comparing this guide
 - **Light line:** done on 2026-12-29. The bright edge is part of `floor`, `platform` and `platform-moving`. The old objects `LightLine` and `OutsideWalls` are gone.
 - **Doors and splash:** done on 2026-12-29. `door-closed` is on `ClosedBlock` and `door-open` on `Door`, both exactly as big as their hit box. The splash uses the material `Glow` like the blobs, so it is also bright in Room 4. `drip` is off the list: falling orange-red drops would look like shots.
 - **HP drops and buttons:** done on 2026-12-29. The canvases use 96 Reference Pixels Per Unit, so one art pixel is 3 screen pixels at 1920 × 1080. The buttons are 9-slice with a border of 4 pixels and swap their picture when they are selected.
+- **Panel:** done on 2026-12-29. `panel` is 24 × 24 px, 9-slice with a border of 8 pixels, and lies behind the text of the credits.
 - **Font:** done on 2026-12-29. Text sizes are only 39 or 78, so one font pixel is 3 or 6 screen pixels. The font asset is 13 px, without smoothing, and its measurements are rounded to whole pixels, because the font file has 0.99 instead of 1. Every text stands 0.25 off a whole pixel on purpose: an edge exactly between two screen pixels would make letters uneven. "…" isn't in the font: write three dots.
 - **`Square.png`:** only the invisible mask of the wipe on the painting screen, in `Art/Sprites/`.
 - **Room 4:** done on 2026-12-29. `bg-room04` is on `BackWall` and uses the lit material, so the darkness works on it.

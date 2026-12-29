@@ -559,14 +559,16 @@ IEnumerator Buttons(string scene, string firstName, Vector2 size, float firstY, 
         else UnityEngine.EventSystems.ExecuteEvents.Execute(button.gameObject, e, UnityEngine.EventSystems.ExecuteEvents.pointerExitHandler);
     }
     string opened = Look();
-    yield return Tap(Key.S);
+    // In the menu, Credits is between Start and Quit
+    int steps = All<UnityEngine.UI.Button>().Count - 1;
+    for (int i = 0; i < steps; i++) yield return Tap(Key.S);
     string down = Look();
-    yield return Tap(Key.W);
+    for (int i = 0; i < steps; i++) yield return Tap(Key.W);
     string up = Look();
     Mouse(true, second);
     yield return Frames(2);
     string mouse = Look();
-    yield return Tap(Key.W);
+    for (int i = 0; i < steps; i++) yield return Tap(Key.W);
     string resting = Look();
     Mouse(false, second);
     yield return Frames(2);
@@ -649,7 +651,7 @@ IEnumerator HpDrops()
 IEnumerator NothingPlain()
 {
     string plain = "";
-    foreach (var scene in new[] { "MainMenu", "Room01", "Room02", "Room03", "Room04", "BossRoom", "PaintingReveal", "Ending" })
+    foreach (var scene in new[] { "MainMenu", "Room01", "Room02", "Room03", "Room04", "BossRoom", "PaintingReveal", "Ending", "Credits" })
     {
         yield return Open(scene);
         foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
@@ -670,7 +672,7 @@ IEnumerator NothingPlain()
                 foreach (var pixel in File(folder + "/" + System.IO.Path.GetFileNameWithoutExtension(path), out _, out _))
                     if (pixel.a != 0 && (pixel.a != 255 || !palette.Exists(c => c.r == pixel.r && c.g == pixel.g && c.b == pixel.b))) { bad += " " + path; break; }
             }
-    Check("C18: the pictures have only palette colours and no half-transparent pixels", files == 11 && bad == "", $"{files} pictures{bad}");
+    Check("C18: the pictures have only palette colours and no half-transparent pixels", files == 12 && bad == "", $"{files} pictures{bad}");
     int old = UnityEditor.AssetDatabase.FindAssets("LiberationSans").Length;
     Check("C15: the new font is the standard font, and the old one is gone", TMP_Settings.defaultFontAsset && TMP_Settings.defaultFontAsset.name == "NotJamNovel13" && old == 0, $"standard {(TMP_Settings.defaultFontAsset ? TMP_Settings.defaultFontAsset.name : "none")}, {old} old files");
 }
@@ -689,10 +691,10 @@ IEnumerator Run()
     yield return Doors("Room04", 1);
     yield return Doors("BossRoom", 1);
     yield return SplashChecks();
-    yield return Texts("MainMenu", 4);
+    yield return Texts("MainMenu", 5);
     yield return Texts("PaintingReveal", 2, "Part 1234567890 of 5");
     yield return Texts("Ending", 4, "The painting is finished", "The journey continues...", "0 of 5 parts painted");
-    yield return Buttons("MainMenu", "StartButton", new Vector2(324f, 84f), -201f, -309f);
+    yield return Buttons("MainMenu", "StartButton", new Vector2(324f, 84f), -180f, -378f);
     yield return Buttons("Ending", "MainMenuButton", new Vector2(300f, 66f), -300f, -390f);
     yield return HpDrops();
     yield return NothingPlain();

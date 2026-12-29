@@ -1,5 +1,5 @@
 // Bug: on the Ending, pressing Enter twice quickly opens the menu and then starts Room01.
-// A double click on the Ending's Main Menu button lands on the menu's Quit button instead.
+// A double click on the Ending's Main Menu button lands on the menu's Credits button instead.
 // Expected: the menu opens and waits for a new press or click. Run it from Ending.
 IEnumerator DoubleEnter(float gap, string when)
 {
@@ -31,7 +31,7 @@ void Mouse1(Vector2 at, bool down)
 }
 IEnumerator Click(Vector2 at) { Mouse1(at, true); yield return Frames(2); Mouse1(at, false); }
 
-// If the second click reaches Quit, Play Mode stops and the run ends with "ENDED".
+// If the second click reaches Credits, the credits screen opens and the check fails.
 IEnumerator DoubleClick()
 {
     SceneManager.LoadScene("Ending");
@@ -91,6 +91,6 @@ IEnumerator Run()
     yield return Until(() => Scene() == "Room01", 2f);
     Check("Menu: Enter 0.4 s after the menu opens starts Room01", Scene() == "Room01", "scene " + Scene());
 
-    // Last, because a failure here stops Play Mode.
+    // Last, because a failure here leaves the menu.
     yield return DoubleClick();
 }

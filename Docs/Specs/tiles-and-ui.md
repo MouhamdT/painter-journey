@@ -55,7 +55,7 @@ All other sizes are part of the pictures and the layout.
 **Screens**
 
 12. When a room starts with 3 HP, I see three blue drops in the top left corner. When I lose 1 HP, the right-most blue drop becomes an empty outline. After a restart all three are blue again.
-13. When I open the menu, Start is yellow with near-black text, and Quit is dark grey with cream text. When I press S, they swap. The mouse does the same.
+13. When I open the menu, Start is yellow with near-black text, and Quit is dark grey with cream text. When I press S until Quit is selected, they swap (since the credits spec, Credits is between them). The mouse does the same.
 14. When I open the Ending, its two buttons look and work the same way.
 15. When I look at any text in the game, it is in the new font, with sharp pixels and no missing characters. That includes "A/D move · W jump · Space brush" and "The journey continues...".
 16. When I resize the Game view to 1280 × 720, texts and buttons stay centred, and nothing overlaps.
